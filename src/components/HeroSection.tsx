@@ -19,7 +19,6 @@ export function HeroSection() {
 
     const ctx = gsap.context(() => {
       if (prefersReducedMotion) {
-        gsap.set("[data-hero-curtain]", { display: "none" });
         gsap.set("[data-hero-line], [data-hero-fade], [data-hero-panel]", {
           opacity: 1,
           yPercent: 0,
@@ -31,51 +30,37 @@ export function HeroSection() {
 
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      // 1. Reveal warm ivory canvas by sweeping away opening architectural curtain
+      // 1. Subtle grid & nav entrance
       tl.fromTo(
-        "[data-hero-curtain]",
-        { clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" },
-        {
-          clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",
-          duration: 0.55,
-          ease: "power3.inOut",
-          onComplete: () => {
-            gsap.set("[data-hero-curtain]", { display: "none" });
-          },
-        }
+        "[data-hero-grid]",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.65 }
       )
         .fromTo(
-          "[data-hero-grid]",
-          { opacity: 0 },
-          { opacity: 1, duration: 0.65 },
-          "-=0.35"
-        )
-        // 2. Nav & eyebrow entrance
-        .fromTo(
           "[data-hero-nav]",
-          { y: -18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65 },
+          { y: -14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6 },
           "-=0.45"
         )
         .fromTo(
           "[data-hero-eyebrow]",
-          { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55 },
+          { y: 14, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5 },
           "-=0.4"
         )
-        // 3. Headline line-by-line reveal
+        // 2. Headline line-by-line reveal
         .fromTo(
           "[data-hero-line]",
           { yPercent: 108, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.11 },
+          { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.1 },
           "-=0.35"
         )
-        // 4. Full-height slanted image bands clip-path reveal
+        // 3. Full-height 2 slanted image bands clip-path reveal
         .fromTo(
           "[data-hero-panel='1']",
-          { clipPath: "polygon(72% 0%, 85% 0%, 85% 0%, 72% 0%)", opacity: 0.4 },
+          { clipPath: "polygon(66% 0%, 84% 0%, 84% 0%, 66% 0%)", opacity: 0.5 },
           {
-            clipPath: "polygon(72% 0%, 85% 0%, 57% 100%, 41% 100%)",
+            clipPath: "polygon(66% 0%, 84% 0%, 56% 100%, 38% 100%)",
             opacity: 1,
             duration: 1.0,
           },
@@ -83,27 +68,27 @@ export function HeroSection() {
         )
         .fromTo(
           "[data-hero-panel='2']",
-          { clipPath: "polygon(100% 15%, 100% 15%, 100% 100%, 100% 100%)", opacity: 0.4 },
+          { clipPath: "polygon(100% 9%, 100% 9%, 100% 100%, 100% 100%)", opacity: 0.5 },
           {
-            clipPath: "polygon(100% 15%, 100% 100%, 59% 100%)",
+            clipPath: "polygon(100% 9%, 100% 100%, 60% 100%)",
             opacity: 1,
             duration: 0.95,
           },
-          "-=0.75"
+          "-=0.72"
         )
-        // 5. Golden trajectory line draw across hero
+        // 4. Golden trajectory line draw across hero
         .fromTo(
           "[data-hero-trajectory]",
           { strokeDashoffset: 2000 },
-          { strokeDashoffset: 0, duration: 1.2, ease: "power3.inOut" },
+          { strokeDashoffset: 0, duration: 1.15, ease: "power3.inOut" },
           "-=0.65"
         )
-        // 6. Subtitle, play CTA & technical annotations
+        // 5. Subtitle, play CTA & technical annotations
         .fromTo(
           "[data-hero-fade]",
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 },
-          "-=0.7"
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, stagger: 0.07 },
+          "-=0.65"
         );
     }, section);
 
@@ -112,18 +97,26 @@ export function HeroSection() {
     let cleanupMouse: (() => void) | undefined;
 
     if (isDesktop && !prefersReducedMotion) {
-      const q1X = layer1Ref.current ? gsap.quickTo(layer1Ref.current, "x", { duration: 0.9, ease: "power3.out" }) : null;
-      const q1Y = layer1Ref.current ? gsap.quickTo(layer1Ref.current, "y", { duration: 0.9, ease: "power3.out" }) : null;
-      const q2X = layer2Ref.current ? gsap.quickTo(layer2Ref.current, "x", { duration: 0.95, ease: "power3.out" }) : null;
-      const q2Y = layer2Ref.current ? gsap.quickTo(layer2Ref.current, "y", { duration: 0.95, ease: "power3.out" }) : null;
+      const q1X = layer1Ref.current
+        ? gsap.quickTo(layer1Ref.current, "x", { duration: 0.9, ease: "power3.out" })
+        : null;
+      const q1Y = layer1Ref.current
+        ? gsap.quickTo(layer1Ref.current, "y", { duration: 0.9, ease: "power3.out" })
+        : null;
+      const q2X = layer2Ref.current
+        ? gsap.quickTo(layer2Ref.current, "x", { duration: 0.95, ease: "power3.out" })
+        : null;
+      const q2Y = layer2Ref.current
+        ? gsap.quickTo(layer2Ref.current, "y", { duration: 0.95, ease: "power3.out" })
+        : null;
 
       const handleMouseMove = (e: MouseEvent) => {
         const rect = section.getBoundingClientRect();
         const nx = (e.clientX - rect.left) / rect.width - 0.5;
         const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
-        q1X?.(nx * -14);
-        q1Y?.(ny * -10);
+        q1X?.(nx * -12);
+        q1Y?.(ny * -8);
         q2X?.(nx * 16);
         q2Y?.(ny * 12);
       };
@@ -144,15 +137,6 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-24 pb-12 lg:py-0 flex items-center"
     >
-      {/* Pre-reveal Warm Ivory Architectural Curtain (prevents initial hydration pop) */}
-      <div
-        data-hero-curtain
-        className="pointer-events-none fixed inset-0 z-50 bg-[var(--color-ivory)] flex items-center justify-center"
-        aria-hidden="true"
-      >
-        <div className="h-[1.5px] w-24 bg-[var(--color-gold)] -rotate-45" />
-      </div>
-
       {/* Fine Architectural Grid Layer */}
       <div
         data-hero-grid
@@ -168,46 +152,64 @@ export function HeroSection() {
         <div className="absolute -top-2.5 left-1/4 h-2 w-[1px] bg-[var(--color-charcoal)]/25" />
         <div className="absolute -top-2.5 left-1/2 h-3 w-[1px] bg-[var(--color-gold)]/75" />
         <div className="absolute -top-2.5 left-3/4 h-2 w-[1px] bg-[var(--color-charcoal)]/25" />
-        <span className="absolute bottom-3 left-4 font-mono text-[9px] tracking-[0.22em] uppercase text-[var(--color-charcoal)]/45">
-          45°00&apos;N // 00°45&apos;E • SCALE 1:1
-        </span>
       </div>
 
-      {/* DESKTOP FULL-BLEED 2 SLANTED DIAGONAL IMAGE BANDS (Extending behind Navbar to top & bottom edges) */}
+      {/* Faint Technical Compass Circle behind Center */}
+      <svg
+        data-hero-grid
+        className="pointer-events-none absolute left-[34%] top-[10%] h-[560px] w-[560px] hidden lg:block opacity-45 z-10"
+        viewBox="0 0 560 560"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="280" cy="280" r="225" stroke="rgba(23,24,27,0.09)" strokeWidth="1" />
+        <circle
+          cx="280"
+          cy="280"
+          r="160"
+          stroke="rgba(23,24,27,0.08)"
+          strokeWidth="1"
+          strokeDasharray="4 6"
+        />
+        <line x1="280" y1="20" x2="280" y2="540" stroke="rgba(23,24,27,0.07)" strokeWidth="1" />
+        <line x1="20" y1="280" x2="540" y2="280" stroke="rgba(23,24,27,0.07)" strokeWidth="1" />
+      </svg>
+
+      {/* DESKTOP FULL-BLEED 2 SLANTED DIAGONAL IMAGE BANDS */}
       <div
         className="pointer-events-none absolute inset-0 hidden lg:block z-10"
         aria-hidden="true"
       >
-        {/* Slanted Band 1: Creative Media (Full height from top behind navbar to bottom) */}
+        {/* Slanted Band 1: Creative Media (Mountain Peak top + Smoothly Blended Cinema Lens) */}
         <div
           data-hero-panel="1"
           style={{
-            clipPath: "polygon(72% 0%, 85% 0%, 57% 100%, 41% 100%)",
+            clipPath: "polygon(66% 0%, 84% 0%, 56% 100%, 38% 100%)",
           }}
-          className="absolute inset-0 overflow-hidden bg-[var(--color-charcoal)]"
+          className="absolute inset-0 overflow-hidden bg-[#9B96A4]"
         >
           <div ref={layer1Ref} className="relative h-full w-full scale-[1.03]">
-            {/* Top Mountain Ridge sized specifically to sit inside the slanted band */}
-            <div className="absolute top-0 left-[41%] w-[45%] h-[52%] overflow-hidden">
+            {/* Top Mountain Ridge positioned cleanly in upper third of slanted band */}
+            <div className="absolute top-0 left-[44%] w-[44%] h-[48%] overflow-hidden">
               <Image
                 src="/images/hero-landscape.jpg"
                 alt="Atmospheric mountain ridge under twilight mist"
                 fill
                 priority
-                sizes="45vw"
-                className="object-cover object-center photo-treatment-creative"
+                sizes="44vw"
+                className="object-cover object-[28%_44%] photo-treatment-creative"
               />
-              <div className="absolute inset-0 bg-[var(--color-creative)]/35 mix-blend-color" />
+              <div className="absolute inset-0 bg-[var(--color-creative)]/45 mix-blend-color" />
             </div>
 
-            {/* Center/Lower Cinema Camera Lens sized cleanly inside the slanted band */}
+            {/* Center/Lower Cinema Camera Lens seamlessly blended over the mist */}
             <div
-              className="absolute bottom-0 left-[39%] w-[46%] h-[74%] overflow-hidden"
+              className="absolute bottom-[4%] left-[37%] w-[48%] h-[72%] overflow-hidden"
               style={{
                 maskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+                  "linear-gradient(to bottom, transparent 0%, black 24%, black 82%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 22%, black 100%)",
+                  "linear-gradient(to bottom, transparent 0%, black 24%, black 82%, transparent 100%)",
               }}
             >
               <Image
@@ -215,11 +217,14 @@ export function HeroSection() {
                 alt="Professional cinema camera with anamorphic prime lens"
                 fill
                 priority
-                sizes="46vw"
-                className="object-cover object-[48%_46%] photo-treatment-creative"
+                sizes="48vw"
+                className="object-cover object-[42%_48%] photo-treatment-creative"
               />
-              <div className="absolute inset-0 bg-[var(--color-creative)]/20 mix-blend-color" />
+              <div className="absolute inset-0 bg-[var(--color-creative)]/22 mix-blend-color" />
             </div>
+
+            {/* Soft Lavender Mist Bottom Wash */}
+            <div className="absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-t from-[#A59FAA]/75 via-[#A59FAA]/25 to-transparent" />
           </div>
         </div>
 
@@ -227,94 +232,92 @@ export function HeroSection() {
         <div
           data-hero-panel="2"
           style={{
-            clipPath: "polygon(100% 15%, 100% 100%, 59% 100%)",
+            clipPath: "polygon(100% 9%, 100% 100%, 60% 100%)",
           }}
-          className="absolute inset-0 overflow-hidden bg-[var(--color-technology)]"
+          className="absolute inset-0 overflow-hidden bg-[#48576D] z-10"
         >
           <div ref={layer2Ref} className="relative h-full w-full scale-[1.03]">
-            <div className="absolute bottom-0 right-0 w-[44%] h-[86%] overflow-hidden">
+            {/* Slate Blue Sky Backdrop */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#627999] via-[#48576D] to-[#263345]" />
+            {/* Laptop Interface seamlessly masked into the right wedge */}
+            <div
+              className="absolute bottom-0 right-0 w-[44%] h-[88%] overflow-hidden"
+              style={{
+                maskImage:
+                  "radial-gradient(ellipse 84% 78% at 62% 62%, black 46%, transparent 96%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 84% 78% at 62% 62%, black 46%, transparent 96%)",
+              }}
+            >
               <Image
                 src="/images/hero-laptop.jpg"
                 alt="Minimalist laptop displaying architectural digital interface"
                 fill
                 priority
                 sizes="44vw"
-                className="object-cover object-[58%_54%] photo-treatment-tech"
+                className="object-cover object-center photo-treatment-tech"
               />
-              <div className="absolute inset-0 bg-[var(--color-technology)]/42 mix-blend-color" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-ink)]/45 via-transparent to-[var(--color-technology-light)]/20" />
+              <div className="absolute inset-0 bg-[var(--color-technology)]/35 mix-blend-color" />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Diagonal Golden Trajectory SVG across Desktop Hero (passing cleanly along Band 2 seam) */}
+      {/* Diagonal Golden Trajectory SVG across Desktop Hero */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full z-20 hidden lg:block"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
+        {/* Main Golden Beam from bottom-left through lens flare up to Band 2 upper edge */}
         <line
           data-hero-trajectory
           x1="252"
           y1="900"
           x2="1440"
-          y2="135"
-          stroke="#B69553"
+          y2="81"
+          stroke="#C8A763"
           strokeWidth="1.6"
           strokeDasharray="2000"
           strokeDashoffset="0"
         />
+        {/* Pulsing Intersection Node on Lens */}
         <circle
           data-hero-fade
-          cx="252"
-          cy="900"
-          r="3.5"
-          fill="#B69553"
-        />
-        <circle
-          data-hero-fade
-          cx="676"
-          cy="626"
+          cx="688"
+          cy="598"
           r="9"
           fill="none"
-          stroke="#B69553"
+          stroke="#C8A763"
           strokeWidth="1"
-          strokeOpacity="0.45"
+          strokeOpacity="0.5"
         >
           <animate
             attributeName="r"
-            values="5;14;5"
-            dur="3.8s"
+            values="5;15;5"
+            dur="3.6s"
             repeatCount="indefinite"
           />
           <animate
             attributeName="stroke-opacity"
-            values="0.55;0;0.55"
-            dur="3.8s"
+            values="0.65;0;0.65"
+            dur="3.6s"
             repeatCount="indefinite"
           />
         </circle>
         <circle
           data-hero-fade
-          cx="676"
-          cy="626"
+          cx="688"
+          cy="598"
           r="3.5"
           fill="#F3E5D5"
-          stroke="#B69553"
+          stroke="#C8A763"
           strokeWidth="1.5"
-        />
-        <circle
-          data-hero-fade
-          cx="1440"
-          cy="135"
-          r="3.5"
-          fill="#B69553"
         />
       </svg>
 
-      {/* Corner Technical Annotations & Crosshairs (Desktop) */}
+      {/* Corner & Band Technical Annotations (Desktop) */}
       <div
         data-hero-fade
         className="pointer-events-none absolute top-24 left-10 z-20 hidden lg:flex items-center gap-3"
@@ -322,42 +325,45 @@ export function HeroSection() {
         <CrosshairMarker variant="dark" label="REF 01 // 45.00°" />
       </div>
 
+      {/* CREATIVE MEDIA label over Warm Ivory right of Band 1 */}
       <div
         data-hero-fade
-        className="pointer-events-none absolute top-[18%] right-[7%] z-30 hidden lg:flex items-center gap-2 bg-[var(--color-ivory)]/92 backdrop-blur-sm border border-[var(--color-charcoal)]/20 px-3 py-1.5 shadow-sm"
+        className="pointer-events-none absolute top-[18%] right-[11%] z-30 hidden lg:flex items-center gap-3"
       >
-        <span className="h-1.5 w-1.5 bg-[var(--color-creative)]" />
-        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)]">
-          CREATIVE MEDIA
+        <span className="h-[1px] w-7 bg-[var(--color-charcoal)]/30" />
+        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)]/85 leading-snug">
+          CREATIVE
+          <br />
+          MEDIA
+        </span>
+      </div>
+
+      {/* TECHNOLOGY SOLUTIONS label inside Band 2 */}
+      <div
+        data-hero-fade
+        className="pointer-events-none absolute bottom-[12%] right-[6%] z-30 hidden lg:flex items-center gap-3"
+      >
+        <span className="h-[1px] w-8 bg-[var(--color-ivory)]/45" />
+        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--color-ivory)]/90 leading-snug">
+          TECHNOLOGY
+          <br />
+          SOLUTIONS
         </span>
       </div>
 
       <div
         data-hero-fade
-        className="pointer-events-none absolute bottom-[12%] right-[5%] z-30 hidden lg:flex items-center gap-2 bg-[var(--color-ink)]/92 backdrop-blur-sm border border-[var(--color-gold)]/40 px-3 py-1.5 shadow-md"
+        className="pointer-events-none absolute bottom-9 left-10 z-20 hidden lg:flex items-center gap-3"
       >
-        <span className="h-1.5 w-1.5 bg-[var(--color-technology-light)]" />
-        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--color-ivory)]">
-          TECHNOLOGY SOLUTIONS
-        </span>
+        <CrosshairMarker variant="dark" label="45°" />
       </div>
 
-      <div
-        data-hero-fade
-        className="pointer-events-none absolute bottom-9 right-10 z-20 hidden lg:flex items-center gap-3"
-      >
-        <CrosshairMarker variant="gold" label="TRAJECTORY VECTOR 45°" />
-      </div>
-
-      {/* Main Grid Container */}
+      {/* Main Content Container */}
       <div className="relative z-30 mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6">
-          {/* LEFT COLUMN: Editorial Typography & Play Trigger (Exact previous design) */}
+          {/* LEFT COLUMN: Original Editorial Typography & Play Trigger */}
           <div className="lg:col-span-6 relative z-30 pt-4 lg:pt-0">
-            <div
-              data-hero-eyebrow
-              className="mb-6 flex items-center gap-3"
-            >
+            <div data-hero-eyebrow className="mb-6 flex items-center gap-3">
               <span className="h-[1px] w-7 bg-[var(--color-gold)]" />
               <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.26em] uppercase text-[var(--color-charcoal)]/80">
                 CREATIVE × TECHNOLOGY
