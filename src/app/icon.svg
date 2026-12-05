@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#17181B"/>
+  <rect x="4" y="4" width="56" height="56" stroke="#F3E5D5" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="10" y1="54" x2="54" y2="10" stroke="#B69553" stroke-width="3.5"/>
+  <circle cx="54" cy="10" r="3.8" fill="#B69553"/>
+  <text x="12" y="29" fill="#F3E5D5" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="18" letter-spacing="-0.8">45°</text>
+</svg>

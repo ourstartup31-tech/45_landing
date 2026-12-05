@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  --color-ivory: #F3E5D5;
+  --color-paper: #DFD5CC;
+  --color-charcoal: #17181B;
+  --color-ink: #1A1F26;
+  --color-technology: #48576D;
+  --color-technology-light: #546783;
+  --color-creative: #A19FA9;
+  --color-taupe: #C3B0A9;
+  --color-gold: #B69553;
+  --color-gold-bright: #C8A763;
+}
+
+@theme {
+  --color-ivory: #F3E5D5;
+  --color-paper: #DFD5CC;
+  --color-charcoal: #17181B;
+  --color-ink: #1A1F26;
+  --color-technology: #48576D;
+  --color-technology-light: #546783;
+  --color-creative: #A19FA9;
+  --color-taupe: #C3B0A9;
+  --color-gold: #B69553;
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle warm cotton-paper grain texture for ivory & paper surfaces */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.048;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fine architectural grid overlay (Hero) */
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 24, 27, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 24, 27, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Vertical architectural column hairlines + dual-tone ambient split (Domains) */
+.bg-domains-pattern {
+  background-image:
+    radial-gradient(circle at 22% 55%, rgba(161, 159, 169, 0.14), transparent 52%),
+    radial-gradient(circle at 78% 45%, rgba(72, 87, 109, 0.22), transparent 55%),
+    linear-gradient(to right, rgba(243, 229, 213, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 25% 100%;
+}
+
+/* Gallery datum tracks without box grids (Selected Work) */
+.bg-gallery-rails {
+  background-image:
+    linear-gradient(to bottom, rgba(23, 24, 27, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 24, 27, 0.05) 1px, transparent 1px);
+  background-size: 100% 1px, 100% 1px;
+  background-position: 0 180px, 0 calc(100% - 96px);
+  background-repeat: no-repeat;
+}
+
+/* Dual-scale engineering blueprint drafting grid (Approach) */
+.bg-blueprint-drafting {
+  background-image:
+    linear-gradient(to right, rgba(243, 229, 213, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 229, 213, 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgba(243, 229, 213, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 229, 213, 0.045) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* Subtle nocturnal twilight glow (Contact & Dark Modals) */
+.architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(243, 229, 213, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 229, 213, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.bg-connect-atmosphere {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 62% 82%, rgba(182, 149, 83, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 15% 20%, rgba(84, 103, 131, 0.16), transparent 60%);
+}
+
+/* Converging 45° dual-vector atmosphere (The 45° Intersection) */
+.bg-intersection-vectors {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(243, 229, 213, 0.18), transparent 58%),
+    linear-gradient(135deg, rgba(23, 24, 27, 0.06) 25%, transparent 25%);
+  background-size: 100% 100%, 100% 100%;
+}
+
+/* Minimal horizontal architectural ledger rules (Engagement Models on Deep Ink) */
+.bg-ledger-rules {
+  background-image: linear-gradient(to bottom,
+      rgba(243, 229, 213, 0.065) 1px,
+      transparent 1px);
+  background-size: 100% 136px;
+}
+
+/* Left margin editorial index rail (Common Questions FAQ) */
+.bg-faq-margin {
+  background-image: linear-gradient(to right,
+      transparent 0,
+      transparent 12%,
+      rgba(23, 24, 27, 0.09) 12%,
+      rgba(23, 24, 27, 0.09) calc(12% + 1px),
+      transparent calc(12% + 1px));
+}
+
+/* Domain-specific editorial photographic treatments */
+.photo-treatment-creative {
+  filter: saturate(0.62) contrast(1.06) brightness(0.96);
+}
+
+.photo-treatment-tech {
+  filter: saturate(0.55) contrast(1.08) brightness(0.94);
+}
+
+/* Clean custom scrollbar for horizontal Selected Work rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+section[id] {
+  scroll-margin-top: 68px;
+}
+
+/* Responsive diagonal clip-paths (clean on mobile, dramatic interlock on desktop) */
+.domain-clip-creative {
+  clip-path: polygon(0 0, 93% 0, 100% 7%, 100% 100%, 0 100%);
+}
+
+.domain-clip-technology {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 7% 100%, 0 93%);
+}
+
+.split-diagonal-right {
+  clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 1024px) {
+  .domain-clip-creative {
+    clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
+  }
+
+  .domain-clip-technology {
+    clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .split-diagonal-right {
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
+/* Editorial CTA arrow animation */
+.cta-arrow-trigger .cta-arrow-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-arrow-trigger:hover .cta-arrow-icon {
+  transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
