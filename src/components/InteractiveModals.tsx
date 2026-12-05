@@ -25,11 +25,9 @@ export function InteractiveModals() {
     closeContactDrawer,
   } = useSite();
 
-  // Approach Reel Showcase state
   const [reelChapter, setReelChapter] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
-  // Contact Inquiry form state
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -50,7 +48,6 @@ export function InteractiveModals() {
     closeApproachModal();
   };
 
-  // Auto-advance chapters when Approach Reel modal is open & playing
   useEffect(() => {
     if (!approachModalOpen || !isPlaying) return;
     const timer = window.setInterval(() => {
@@ -59,7 +56,6 @@ export function InteractiveModals() {
     return () => window.clearInterval(timer);
   }, [approachModalOpen, isPlaying]);
 
-  // Escape key closes active overlay
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -83,7 +79,6 @@ export function InteractiveModals() {
 
   return (
     <>
-      {/* 1. WATCH OUR APPROACH — CINEMATIC TRAJECTORY MODAL */}
       <AnimatePresence>
         {approachModalOpen && (
           <motion.div
@@ -120,14 +115,12 @@ export function InteractiveModals() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-4xl border border-[var(--color-ivory)]/20 bg-[var(--color-ink)] text-[var(--color-ivory)] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
             >
-              {/* Animated Golden Top Trajectory Accent */}
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
               />
-              {/* Top Film Header Bar */}
               <div className="flex items-center justify-between border-b border-[var(--color-ivory)]/15 px-6 py-4">
                 <div className="flex items-center gap-3">
                   <span className="h-2 w-2 bg-[var(--color-gold)] animate-pulse" />
@@ -145,9 +138,7 @@ export function InteractiveModals() {
                 </button>
               </div>
 
-              {/* Animated Stage Viewport */}
               <div className="relative min-h-[360px] sm:min-h-[420px] p-8 sm:p-12 flex flex-col justify-between architectural-grid-dark overflow-hidden">
-                {/* Diagonal Animated Trajectory Line */}
                 <svg
                   className="pointer-events-none absolute inset-0 h-full w-full"
                   viewBox="0 0 900 420"
@@ -211,7 +202,6 @@ export function InteractiveModals() {
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Controls & Chapter Timeline */}
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--color-ivory)]/15 pt-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -260,7 +250,6 @@ export function InteractiveModals() {
         )}
       </AnimatePresence>
 
-      {/* 2. DOMAIN CAPABILITIES TOP-CENTER MODAL */}
       <AnimatePresence>
         {activeDomain && (
           <motion.div
@@ -297,7 +286,6 @@ export function InteractiveModals() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-4xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(23,24,27,0.45)] overflow-hidden"
             >
-              {/* Animated Golden Top Trajectory Accent */}
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
@@ -306,7 +294,6 @@ export function InteractiveModals() {
               />
 
               <div className="relative z-10 p-6 sm:p-9 lg:p-10">
-                {/* Top Header */}
                 <div className="flex items-center justify-between border-b border-[var(--color-charcoal)]/15 pb-4">
                   <div className="flex items-center gap-3">
                     <CrosshairMarker variant="gold" size={14} />
@@ -324,9 +311,7 @@ export function InteractiveModals() {
                   </button>
                 </div>
 
-                {/* Two-Column Architectural Layout */}
                 <div className="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-start">
-                  {/* Left Visual + Philosophy */}
                   <div className="lg:col-span-5 space-y-5">
                     <motion.div
                       initial={{ opacity: 0, scale: 1.04 }}
@@ -355,7 +340,6 @@ export function InteractiveModals() {
                     </p>
                   </div>
 
-                  {/* Right Headline + Capabilities */}
                   <div className="lg:col-span-7 flex flex-col justify-between">
                     <div>
                       <motion.h3
@@ -428,7 +412,6 @@ export function InteractiveModals() {
         )}
       </AnimatePresence>
 
-      {/* 3. PROJECT SPECIFICATION MODAL */}
       <AnimatePresence>
         {activeProject && (
           <motion.div
@@ -550,7 +533,6 @@ export function InteractiveModals() {
         )}
       </AnimatePresence>
 
-      {/* 4. ABOUT 45° STUDIO DOSSIER MODAL */}
       <AnimatePresence>
         {aboutModalOpen && (
           <motion.div
@@ -606,11 +588,11 @@ export function InteractiveModals() {
                   </button>
                 </div>
 
-              <h3 className="mt-6 font-display text-2xl sm:text-4xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
-                CREATIVE THINKING<span className="text-[var(--color-gold)]">.</span>
-                <br />
-                ENGINEERED PRECISION<span className="text-[var(--color-gold)]">.</span>
-              </h3>
+                <h3 className="mt-6 font-display text-2xl sm:text-4xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
+                  CREATIVE THINKING<span className="text-[var(--color-gold)]">.</span>
+                  <br />
+                  ENGINEERED PRECISION<span className="text-[var(--color-gold)]">.</span>
+                </h3>
 
                 <p className="mt-5 text-base leading-relaxed text-[var(--color-ink)]/85">
                   45° combines creative thinking, visual storytelling and software engineering to transform ambitious ideas into measurable outcomes. Rather than treating brand film and digital systems as separate vendors, we architect both disciplines from one shared trajectory.
@@ -656,7 +638,6 @@ export function InteractiveModals() {
         )}
       </AnimatePresence>
 
-      {/* 5. START A CONVERSATION / LET'S TALK TOP-CENTER MODAL */}
       <AnimatePresence>
         {contactDrawerOpen && (
           <motion.div
@@ -693,7 +674,6 @@ export function InteractiveModals() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-2xl bg-[var(--color-ink)] architectural-grid-dark text-[var(--color-ivory)] border border-[var(--color-ivory)]/20 shadow-[0_32px_90px_rgba(0,0,0,0.55)] overflow-hidden"
             >
-              {/* Animated Golden Top Trajectory Accent */}
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}

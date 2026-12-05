@@ -30,7 +30,6 @@ export function HeroSection() {
 
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
-      // 1. Subtle grid & nav entrance
       tl.fromTo(
         "[data-hero-grid]",
         { opacity: 0 },
@@ -48,14 +47,12 @@ export function HeroSection() {
           { y: 0, opacity: 1, duration: 0.5 },
           "-=0.4"
         )
-        // 2. Headline line-by-line reveal
         .fromTo(
           "[data-hero-line]",
           { yPercent: 108, opacity: 0 },
           { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.1 },
           "-=0.35"
         )
-        // 3. Full-height 2 slanted image bands clip-path reveal
         .fromTo(
           "[data-hero-panel='1']",
           { clipPath: "polygon(66% 0%, 84% 0%, 84% 0%, 66% 0%)", opacity: 0.5 },
@@ -76,14 +73,12 @@ export function HeroSection() {
           },
           "-=0.72"
         )
-        // 4. Golden trajectory line draw across hero
         .fromTo(
           "[data-hero-trajectory]",
           { strokeDashoffset: 2000 },
           { strokeDashoffset: 0, duration: 1.15, ease: "power3.inOut" },
           "-=0.65"
         )
-        // 5. Subtitle, play CTA & technical annotations
         .fromTo(
           "[data-hero-fade]",
           { y: 16, opacity: 0 },
@@ -92,7 +87,6 @@ export function HeroSection() {
         );
     }, section);
 
-    // Subtle mouse parallax for desktop viewports
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     let cleanupMouse: (() => void) | undefined;
 
@@ -137,14 +131,12 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-24 pb-12 lg:py-0 flex items-center"
     >
-      {/* Fine Architectural Grid Layer */}
       <div
         data-hero-grid
         className="pointer-events-none absolute inset-0 architectural-grid"
         aria-hidden="true"
       />
 
-      {/* Thin Architectural Framing Lines + Measurement Ruler Ticks */}
       <div
         className="pointer-events-none absolute inset-x-6 top-20 bottom-6 border border-[var(--color-charcoal)]/10 hidden lg:block z-20"
         aria-hidden="true"
@@ -154,7 +146,6 @@ export function HeroSection() {
         <div className="absolute -top-2.5 left-3/4 h-2 w-[1px] bg-[var(--color-charcoal)]/25" />
       </div>
 
-      {/* Faint Technical Compass Circle behind Center */}
       <svg
         data-hero-grid
         className="pointer-events-none absolute left-[34%] top-[10%] h-[560px] w-[560px] hidden lg:block opacity-45 z-10"
@@ -175,12 +166,10 @@ export function HeroSection() {
         <line x1="20" y1="280" x2="540" y2="280" stroke="rgba(23,24,27,0.07)" strokeWidth="1" />
       </svg>
 
-      {/* DESKTOP FULL-BLEED 2 SLANTED DIAGONAL IMAGE BANDS */}
       <div
         className="pointer-events-none absolute inset-0 hidden lg:block z-10"
         aria-hidden="true"
       >
-        {/* Slanted Band 1: Creative Media (Mountain Peak top + Smoothly Blended Cinema Lens) */}
         <div
           data-hero-panel="1"
           style={{
@@ -189,7 +178,6 @@ export function HeroSection() {
           className="absolute inset-0 overflow-hidden bg-[#9B96A4]"
         >
           <div ref={layer1Ref} className="relative h-full w-full scale-[1.03]">
-            {/* Top Mountain Ridge positioned cleanly in upper third of slanted band */}
             <div className="absolute top-0 left-[44%] w-[44%] h-[48%] overflow-hidden">
               <Image
                 src="/images/hero-landscape.jpg"
@@ -202,7 +190,6 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-[var(--color-creative)]/45 mix-blend-color" />
             </div>
 
-            {/* Center/Lower Cinema Camera Lens seamlessly blended over the mist */}
             <div
               className="absolute bottom-[4%] left-[37%] w-[48%] h-[72%] overflow-hidden"
               style={{
@@ -223,12 +210,10 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-[var(--color-creative)]/22 mix-blend-color" />
             </div>
 
-            {/* Soft Lavender Mist Bottom Wash */}
             <div className="absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-t from-[#A59FAA]/75 via-[#A59FAA]/25 to-transparent" />
           </div>
         </div>
 
-        {/* Slanted Band 2: Technology Solutions (Full right/bottom diagonal wedge) */}
         <div
           data-hero-panel="2"
           style={{
@@ -237,9 +222,7 @@ export function HeroSection() {
           className="absolute inset-0 overflow-hidden bg-[#48576D] z-10"
         >
           <div ref={layer2Ref} className="relative h-full w-full scale-[1.03]">
-            {/* Slate Blue Sky Backdrop */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#627999] via-[#48576D] to-[#263345]" />
-            {/* Laptop Interface seamlessly masked into the right wedge */}
             <div
               className="absolute bottom-0 right-0 w-[44%] h-[88%] overflow-hidden"
               style={{
@@ -263,14 +246,12 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Diagonal Golden Trajectory SVG across Desktop Hero */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full z-20 hidden lg:block"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {/* Main Golden Beam from bottom-left through lens flare up to Band 2 upper edge */}
         <line
           data-hero-trajectory
           x1="252"
@@ -282,7 +263,6 @@ export function HeroSection() {
           strokeDasharray="2000"
           strokeDashoffset="0"
         />
-        {/* Pulsing Intersection Node on Lens */}
         <circle
           data-hero-fade
           cx="688"
@@ -317,7 +297,6 @@ export function HeroSection() {
         />
       </svg>
 
-      {/* Corner & Band Technical Annotations (Desktop) */}
       <div
         data-hero-fade
         className="pointer-events-none absolute top-24 left-10 z-20 hidden lg:flex items-center gap-3"
@@ -325,7 +304,6 @@ export function HeroSection() {
         <CrosshairMarker variant="dark" label="REF 01 // 45.00°" />
       </div>
 
-      {/* CREATIVE MEDIA label over Warm Ivory right of Band 1 */}
       <div
         data-hero-fade
         className="pointer-events-none absolute top-[18%] right-[11%] z-30 hidden lg:flex items-center gap-3"
@@ -338,7 +316,6 @@ export function HeroSection() {
         </span>
       </div>
 
-      {/* TECHNOLOGY SOLUTIONS label inside Band 2 */}
       <div
         data-hero-fade
         className="pointer-events-none absolute bottom-[12%] right-[6%] z-30 hidden lg:flex items-center gap-3"
@@ -358,10 +335,8 @@ export function HeroSection() {
         <CrosshairMarker variant="dark" label="45°" />
       </div>
 
-      {/* Main Content Container */}
       <div className="relative z-30 mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6">
-          {/* LEFT COLUMN: Original Editorial Typography & Play Trigger */}
           <div className="lg:col-span-6 relative z-30 pt-4 lg:pt-0">
             <div data-hero-eyebrow className="mb-6 flex items-center gap-3">
               <span className="h-[1px] w-7 bg-[var(--color-gold)]" />
@@ -395,7 +370,6 @@ export function HeroSection() {
               Creative Media × Technology Solutions
             </p>
 
-            {/* Animated Circular Play Button + Watch Our Approach */}
             <div data-hero-fade className="mt-9 flex items-center gap-5">
               <button
                 type="button"
@@ -404,7 +378,6 @@ export function HeroSection() {
                 className="group relative flex items-center gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] cursor-pointer"
               >
                 <span className="relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center">
-                  {/* Rotating Technical Ring */}
                   <svg
                     className="absolute inset-0 h-full w-full animate-[spin_18s_linear_infinite] group-hover:scale-105 transition-transform duration-500"
                     viewBox="0 0 64 64"
@@ -423,7 +396,6 @@ export function HeroSection() {
                     <circle cx="32" cy="2" r="2.2" fill="#B69553" />
                   </svg>
 
-                  {/* Inner Core Button */}
                   <span className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-[var(--color-charcoal)]/80 bg-[var(--color-charcoal)] text-[var(--color-ivory)] transition-all duration-300 group-hover:bg-[var(--color-gold)] group-hover:border-[var(--color-gold)] group-hover:text-[var(--color-charcoal)]">
                     <Play className="h-3.5 w-3.5 fill-current translate-x-[1px]" />
                   </span>
@@ -440,7 +412,6 @@ export function HeroSection() {
               </button>
             </div>
 
-            {/* Technical Coordinates Footer Strip on Hero Left */}
             <div
               data-hero-fade
               className="mt-12 hidden sm:flex items-center gap-6 border-t border-[var(--color-charcoal)]/12 pt-4 max-w-md font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55"
@@ -451,9 +422,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* MOBILE / TABLET 2-SLANTED-PANEL COMPOSITION */}
           <div className="lg:hidden relative h-[360px] sm:h-[440px] w-full overflow-hidden border border-[var(--color-charcoal)]/12">
-            {/* Mobile Slant 1: Creative Media */}
             <div
               style={{
                 clipPath: "polygon(24% 0%, 58% 0%, 34% 100%, 0% 100%)",
@@ -471,7 +440,6 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-[var(--color-creative)]/25 mix-blend-color" />
             </div>
 
-            {/* Mobile Slant 2: Technology Solutions */}
             <div
               style={{
                 clipPath: "polygon(100% 12%, 100% 100%, 42% 100%)",
@@ -489,7 +457,6 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-[var(--color-technology)]/38 mix-blend-color" />
             </div>
 
-            {/* Mobile Golden Trajectory Line */}
             <svg
               className="pointer-events-none absolute inset-0 h-full w-full z-20"
               viewBox="0 0 400 360"

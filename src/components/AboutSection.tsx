@@ -108,7 +108,6 @@ export function AboutSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[var(--color-ivory)] paper-grain border-t border-[var(--color-charcoal)]/12"
     >
-      {/* Clean Editorial Cotton Paper with Single 45° Diagonal Architectural Shadow Band */}
       <div
         className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[64%] bg-[var(--color-paper)]/55"
         style={{
@@ -119,7 +118,6 @@ export function AboutSection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[600px] lg:min-h-[680px]">
-          {/* LEFT: Warm Ivory Editorial Column */}
           <div
             data-about-copy
             className="lg:col-span-6 flex flex-col justify-between px-6 md:px-10 lg:px-14 py-20 lg:py-28"
@@ -194,9 +192,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* RIGHT: Large Architectural Photography with Diagonal Boundary */}
           <div className="lg:col-span-6 relative min-h-[420px] lg:min-h-full overflow-hidden">
-            {/* Diagonal Gold Trajectory Line Framing Boundary */}
             <svg
               className="pointer-events-none absolute inset-0 z-20 h-full w-full hidden lg:block"
               viewBox="0 0 720 680"
@@ -234,7 +230,6 @@ export function AboutSection() {
               <div className="absolute inset-0 bg-[var(--color-taupe)]/20 mix-blend-color" />
               <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-charcoal)]/55 via-transparent to-transparent" />
 
-              {/* Technical Crosshair Overlays */}
               <div className="absolute top-8 right-8 z-20">
                 <CrosshairMarker variant="light" label="45° STUDIO // ARCH" />
               </div>

@@ -150,7 +150,6 @@ export function ApproachSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[var(--color-technology)] text-[var(--color-ivory)] py-24 lg:py-36 border-t border-[var(--color-ivory)]/15"
     >
-      {/* Dual-Scale Blueprint Drafting Grid + Protractor Arcs */}
       <div
         className="pointer-events-none absolute inset-0 bg-blueprint-drafting"
         aria-hidden="true"
@@ -166,7 +165,6 @@ export function ApproachSection() {
         <circle cx="0" cy="600" r="540" stroke="#C8A763" strokeWidth="0.9" strokeDasharray="3 5" />
       </svg>
 
-      {/* Architectural Degree Watermark Rule */}
       <div
         className="pointer-events-none absolute top-14 right-10 hidden xl:flex items-center gap-4 font-mono text-[10px] tracking-[0.26em] uppercase text-[var(--color-ivory)]/55"
         aria-hidden="true"
@@ -177,7 +175,6 @@ export function ApproachSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Heading Block */}
         <div className="mb-14 lg:mb-10 max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
             <CrosshairMarker variant="gold" size={14} />
@@ -195,20 +192,17 @@ export function ApproachSection() {
           </h2>
         </div>
 
-        {/* Blueprint Diagonal Trajectory Canvas */}
         <div
           ref={areaRef}
           data-blueprint-stage-area
           className="relative mt-10 lg:mt-6 pt-12 pb-8"
         >
-          {/* Large Diagonal Trajectory Line SVG (Dynamically locked to stage card centers) */}
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full hidden lg:block"
             viewBox={`0 0 ${geometry.width} ${geometry.height}`}
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            {/* Subtle Dashed Guide Reference */}
             <line
               x1={geometry.x1}
               y1={geometry.y1}
@@ -218,7 +212,6 @@ export function ApproachSection() {
               strokeWidth="1"
               strokeDasharray="6 6"
             />
-            {/* Horizontal + Vertical Construction Lines */}
             <line
               x1={geometry.x1}
               y1={geometry.y1}
@@ -235,7 +228,6 @@ export function ApproachSection() {
               stroke="rgba(243,229,213,0.16)"
               strokeWidth="1"
             />
-            {/* 45° Origin Protractor Arc */}
             <path
               d={`M ${geometry.x1 + 56} ${geometry.y1} A 56 56 0 0 0 ${geometry.x1 + 48} ${geometry.y1 - 24}`}
               fill="none"
@@ -243,7 +235,6 @@ export function ApproachSection() {
               strokeWidth="1.2"
               opacity="0.7"
             />
-            {/* Stage Anchor Nodes & Exact Plumb Lines */}
             {geometry.nodes.map((pt, i) => (
               <g key={i} opacity={i <= displayedStageIndex ? 1 : 0.35}>
                 <line
@@ -265,7 +256,6 @@ export function ApproachSection() {
                 />
               </g>
             ))}
-            {/* Animated Golden Trajectory Line */}
             <line
               ref={lineRef}
               x1={geometry.x1}
@@ -277,7 +267,6 @@ export function ApproachSection() {
             />
           </svg>
 
-          {/* Four Progressive Stages Along the Trajectory */}
           <div
             ref={gridRef}
             className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 items-start"
@@ -286,7 +275,6 @@ export function ApproachSection() {
               const isActive = idx <= displayedStageIndex;
               const isCurrent = idx === displayedStageIndex;
 
-              // Progressive ascending vertical offset on desktop so cards follow the diagonal line
               const offsetClass =
                 idx === 0
                   ? "lg:mt-56"
@@ -320,13 +308,11 @@ export function ApproachSection() {
                       : "border-[var(--color-ivory)]/30 opacity-85"
                     }`}
                 >
-                  {/* Subtle Top Gold Accent Sweep on Active Stage */}
                   <span
                     className={`pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[var(--color-gold)] origin-left transition-transform duration-500 ease-out ${isCurrent ? "scale-x-100" : "scale-x-0"
                       }`}
                     aria-hidden="true"
                   />
-                  {/* Gold Node Indicator */}
                   <div className="mb-5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <span
@@ -352,7 +338,6 @@ export function ApproachSection() {
                     </span>
                   </div>
 
-                  {/* Stage Title & Short Line */}
                   <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
                     {stage.number} — {stage.title}
                   </h3>

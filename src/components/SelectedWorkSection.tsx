@@ -107,7 +107,6 @@ export function SelectedWorkSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Header Row + Category Filters */}
         <div
           data-work-header
           className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
@@ -126,7 +125,6 @@ export function SelectedWorkSection() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 lg:gap-7">
-            {/* Editorial Filter Tabs */}
             <div
               role="tablist"
               aria-label="Filter projects by domain"
@@ -147,11 +145,10 @@ export function SelectedWorkSection() {
                       setCanScrollNext(true);
                       railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                     }}
-                    className={`relative px-3.5 py-2 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${
-                      active
-                        ? "text-[var(--color-ivory)]"
-                        : "text-[var(--color-charcoal)]/70 hover:text-[var(--color-charcoal)]"
-                    }`}
+                    className={`relative px-3.5 py-2 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${active
+                      ? "text-[var(--color-ivory)]"
+                      : "text-[var(--color-charcoal)]/70 hover:text-[var(--color-charcoal)]"
+                      }`}
                   >
                     {active && (
                       <motion.span
@@ -166,7 +163,6 @@ export function SelectedWorkSection() {
               })}
             </div>
 
-            {/* Rail Navigation Controls */}
             <div className="hidden sm:flex items-center gap-2">
               <button
                 type="button"
@@ -190,7 +186,6 @@ export function SelectedWorkSection() {
           </div>
         </div>
 
-        {/* Illustrative Concepts Note */}
         <div className="mb-6 flex items-center justify-between border-b border-[var(--color-charcoal)]/12 pb-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55">
           <span>
             SHOWING {String(filteredProjects.length).padStart(2, "0")} / ILLUSTRATIVE PORTFOLIO CONCEPTS
@@ -198,7 +193,6 @@ export function SelectedWorkSection() {
           <span className="hidden sm:inline">CLICK ANY PLATE FOR SPECIFICATION</span>
         </div>
 
-        {/* Horizontal Tall-Panel Editorial Gallery */}
         <div
           ref={railRef}
           data-work-rail
@@ -275,7 +269,6 @@ export function SelectedWorkSection() {
                   }}
                   className="group relative flex-shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] snap-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
                 >
-                  {/* Tall Sharp Architectural Image Panel with Diagonal Chamfer */}
                   <div
                     style={{
                       clipPath:
@@ -294,7 +287,6 @@ export function SelectedWorkSection() {
                         }`}
                     />
 
-                    {/* Subtle Color Grade */}
                     <div
                       className={`absolute inset-0 mix-blend-color ${isCreative
                         ? "bg-[var(--color-creative)]/35"
@@ -303,7 +295,6 @@ export function SelectedWorkSection() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-charcoal)]/80 via-transparent to-[var(--color-charcoal)]/20" />
 
-                    {/* Top Left Index Tag */}
                     <div className="absolute top-4 left-4 flex items-center gap-2 bg-[var(--color-ivory)]/92 px-2.5 py-1">
                       <span
                         className="h-1.5 w-1.5"
@@ -316,7 +307,6 @@ export function SelectedWorkSection() {
                       </span>
                     </div>
 
-                    {/* Precision SVG Chamfered Corner Accent */}
                     <svg
                       className="pointer-events-none absolute inset-0 h-full w-full opacity-65 group-hover:opacity-100 transition-opacity duration-300"
                       viewBox="0 0 100 133"
@@ -333,7 +323,6 @@ export function SelectedWorkSection() {
                       />
                     </svg>
 
-                    {/* Bottom Hover Reveal Action */}
                     <div className="absolute inset-x-5 bottom-5 flex items-center justify-between border-t border-[var(--color-ivory)]/25 pt-3">
                       <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/80">
                         {project.angleTag}
@@ -345,7 +334,6 @@ export function SelectedWorkSection() {
                     </div>
                   </div>
 
-                  {/* Editorial Metadata Below Image */}
                   <div className="mt-4 border-l-2 border-[var(--color-charcoal)]/20 pl-4 transition-colors duration-300 group-hover:border-[var(--color-gold)]">
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -372,7 +360,6 @@ export function SelectedWorkSection() {
           </AnimatePresence>
         </div>
 
-        {/* Horizontal Gallery Progress Indicator */}
         <div className="mt-4 flex items-center justify-between gap-6">
           <div className="relative h-[2px] flex-1 bg-[var(--color-charcoal)]/15 overflow-hidden">
             <div

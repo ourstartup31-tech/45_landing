@@ -46,14 +46,12 @@ export function EngagementSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[var(--color-ink)] text-[var(--color-ivory)] py-24 lg:py-32 border-t border-[var(--color-ivory)]/12"
     >
-      {/* Minimal Horizontal Ledger Lines */}
       <div
         className="pointer-events-none absolute inset-0 bg-ledger-rules"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Section Header */}
         <div className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <div className="mb-4 flex items-center gap-3">
@@ -75,7 +73,6 @@ export function EngagementSection() {
           </p>
         </div>
 
-        {/* Architectural Ledger Rows */}
         <div className="border-t border-[var(--color-ivory)]/18">
           {ENGAGEMENT_MODELS.map((model) => (
             <div
@@ -83,14 +80,12 @@ export function EngagementSection() {
               data-engage-row
               className="group relative border-b border-[var(--color-ivory)]/18 py-8 sm:py-10 transition-colors duration-300 hover:bg-[var(--color-charcoal)]/65 px-2 sm:px-6"
             >
-              {/* Left Active Hover Bar */}
               <span
                 className="pointer-events-none absolute left-0 top-0 bottom-0 w-[3px] bg-[var(--color-gold)] scale-y-0 origin-top transition-transform duration-300 group-hover:scale-y-100"
                 aria-hidden="true"
               />
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start lg:items-center">
-                {/* Index & Title */}
                 <div className="lg:col-span-4">
                   <span className="font-mono text-xs tracking-[0.22em] uppercase text-[var(--color-gold)]">
                     {model.index} / MODEL
@@ -103,14 +98,12 @@ export function EngagementSection() {
                   </p>
                 </div>
 
-                {/* Description */}
                 <div className="lg:col-span-4">
                   <p className="text-sm sm:text-base leading-relaxed text-[var(--color-ivory)]/80">
                     {model.description}
                   </p>
                 </div>
 
-                {/* Scope Highlights + Action */}
                 <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-center lg:items-start xl:items-center justify-between gap-5">
                   <ul className="space-y-1.5 font-mono text-[11px] tracking-[0.06em] text-[var(--color-ivory)]/82">
                     {model.scopeHighlights.map((item) => (

@@ -20,7 +20,6 @@ export function FaqSection() {
       id="faq"
       className="relative overflow-hidden bg-[var(--color-paper)] paper-grain text-[var(--color-charcoal)] py-24 lg:py-32 border-t border-[var(--color-charcoal)]/15"
     >
-      {/* Left Margin Vertical Index Rail */}
       <div
         className="pointer-events-none absolute inset-0 bg-faq-margin"
         aria-hidden="true"
@@ -28,7 +27,6 @@ export function FaqSection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* LEFT: Editorial Heading */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="mb-4 flex items-center gap-3">
               <CrosshairMarker variant="dark" size={14} />
@@ -62,7 +60,6 @@ export function FaqSection() {
             </div>
           </div>
 
-          {/* RIGHT: Hairline Accordion Rows */}
           <div className="lg:col-span-7 border-t border-[var(--color-charcoal)]/20">
             {FAQ_ITEMS.map((item) => {
               const isOpen = openIndex === item.index;

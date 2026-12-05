@@ -92,7 +92,6 @@ export function ContactSection() {
         className="pointer-events-none absolute inset-0 bg-connect-atmosphere"
         aria-hidden="true"
       />
-      {/* Subtle Horizontal Horizon Rule */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-[132px] h-[1px] bg-[var(--color-ivory)]/10"
         aria-hidden="true"
@@ -100,7 +99,6 @@ export function ContactSection() {
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[600px] lg:min-h-[660px]">
-          {/* LEFT: Deep Ink Copy & Contact Channels */}
           <div
             data-connect-content
             className="lg:col-span-6 flex flex-col justify-between px-6 md:px-10 lg:px-14 py-20 lg:py-28 relative z-20"
@@ -140,7 +138,6 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Direct Email & Social Placeholders */}
             <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-[var(--color-ivory)]/15 pt-8">
               <div>
                 <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/45">
@@ -203,9 +200,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* RIGHT: Dramatic Diagonal Architectural & Sky Photography */}
           <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-full overflow-hidden">
-            {/* Diagonal Gold Seam */}
             <svg
               className="pointer-events-none absolute inset-0 z-20 h-full w-full hidden lg:block"
               viewBox="0 0 720 660"

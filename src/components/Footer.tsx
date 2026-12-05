@@ -19,7 +19,6 @@ export function Footer() {
     <footer className="relative bg-[var(--color-charcoal)] text-[var(--color-ivory)] border-t border-[var(--color-ivory)]/12">
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--color-ivory)]/12">
-          {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
             <BrandMark inverted />
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--color-ivory)]/70">
@@ -30,7 +29,6 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Navigation */}
           <div className="md:col-span-3 space-y-3">
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
               NAVIGATION
@@ -62,7 +60,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Practice Areas */}
           <div className="md:col-span-4 space-y-3">
             <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
               PRACTICE AREAS

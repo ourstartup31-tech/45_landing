@@ -68,7 +68,6 @@ export function DomainSection() {
         }
       );
 
-      // Subtle background image scrub parallax
       gsap.utils.toArray<HTMLElement>("[data-domain-parallax]").forEach((el) => {
         gsap.fromTo(
           el,
@@ -100,7 +99,6 @@ export function DomainSection() {
         className="pointer-events-none absolute inset-0 bg-domains-pattern"
         aria-hidden="true"
       />
-      {/* Subtle 45° Architectural Split Beam Behind Panels */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
         viewBox="0 0 1440 900"
@@ -119,7 +117,6 @@ export function DomainSection() {
       </svg>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Section Header */}
         <div
           data-domain-header
           className="mb-14 lg:mb-18 flex flex-col md:flex-row md:items-end justify-between gap-6"
@@ -149,7 +146,6 @@ export function DomainSection() {
           </div>
         </div>
 
-        {/* Side-by-Side Diagonal Visual Panels */}
         <div
           data-domain-grid
           className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 items-stretch"
@@ -174,7 +170,6 @@ export function DomainSection() {
                   : "domain-clip-technology bg-[var(--color-technology)] lg:-ml-[3.5%] z-10"
                   }`}
               >
-                {/* Background Image with Parallax & Hover Zoom */}
                 <div
                   data-domain-parallax
                   className="absolute -inset-6 overflow-hidden"
@@ -191,7 +186,6 @@ export function DomainSection() {
                   />
                 </div>
 
-                {/* Editorial Color Treatment Layer */}
                 <div
                   className={`absolute inset-0 mix-blend-color transition-opacity duration-500 ${isCreative
                     ? "bg-[var(--color-creative)]/45 group-hover:opacity-75"
@@ -199,7 +193,6 @@ export function DomainSection() {
                     }`}
                 />
 
-                {/* Strong Editorial Readability Scrim */}
                 <div
                   className={`absolute inset-0 ${isCreative
                     ? "bg-gradient-to-t from-[var(--color-charcoal)]/92 via-[var(--color-charcoal)]/45 to-[var(--color-charcoal)]/15"
@@ -207,7 +200,6 @@ export function DomainSection() {
                     }`}
                 />
 
-                {/* Mathematically Matched Diagonal Gold Edge Accent */}
                 <svg
                   className="pointer-events-none absolute inset-0 h-full w-full hidden lg:block opacity-60 group-hover:opacity-100 transition-opacity duration-500"
                   viewBox="0 0 100 100"
@@ -224,12 +216,10 @@ export function DomainSection() {
                   />
                 </svg>
 
-                {/* Content Layer */}
                 <div
                   className={`relative z-20 flex h-full flex-col justify-between p-8 sm:p-11 lg:p-14 ${isCreative ? "lg:pr-20" : "lg:pl-20"
                     }`}
                 >
-                  {/* Top Index Badge */}
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2.5 border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/55 backdrop-blur-sm px-3.5 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-ivory)]">
                       <span
@@ -242,7 +232,6 @@ export function DomainSection() {
                     <CrosshairMarker variant="light" size={14} />
                   </div>
 
-                  {/* Bottom Copy & Animated CTA */}
                   <div className="mt-auto pt-16 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
                     <div className="mb-3 flex items-center gap-2.5">
                       <span className="h-[1px] w-4 bg-[var(--color-gold)] transition-all duration-500 group-hover:w-10" />
@@ -268,7 +257,6 @@ export function DomainSection() {
                   </div>
                 </div>
 
-                {/* Mobile/Small Screen Fallback Clip Path Override via CSS helper */}
                 <span className="sr-only">
                   Open {domain.label} capabilities ({idx + 1})
                 </span>

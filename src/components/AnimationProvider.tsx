@@ -79,7 +79,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Refresh ScrollTrigger measurements once fonts and layout stabilize
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
     }, 300);
@@ -89,7 +88,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Lock body scroll when any modal/drawer is open
   useEffect(() => {
     const anyOpen =
       approachModalOpen ||

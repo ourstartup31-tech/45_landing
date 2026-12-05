@@ -45,7 +45,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle warm cotton-paper grain texture for ivory & paper surfaces */
 .paper-grain {
   position: relative;
 }
@@ -61,7 +60,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Fine architectural grid overlay (Hero) */
 .architectural-grid {
   background-image:
     linear-gradient(to right, rgba(23, 24, 27, 0.055) 1px, transparent 1px),
@@ -69,7 +67,6 @@ body {
   background-size: 96px 96px;
 }
 
-/* Vertical architectural column hairlines + dual-tone ambient split (Domains) */
 .bg-domains-pattern {
   background-image:
     radial-gradient(circle at 22% 55%, rgba(161, 159, 169, 0.14), transparent 52%),
@@ -78,7 +75,6 @@ body {
   background-size: 100% 100%, 100% 100%, 25% 100%;
 }
 
-/* Gallery datum tracks without box grids (Selected Work) */
 .bg-gallery-rails {
   background-image:
     linear-gradient(to bottom, rgba(23, 24, 27, 0.07) 1px, transparent 1px),
@@ -88,7 +84,6 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Dual-scale engineering blueprint drafting grid (Approach) */
 .bg-blueprint-drafting {
   background-image:
     linear-gradient(to right, rgba(243, 229, 213, 0.11) 1px, transparent 1px),
@@ -98,7 +93,6 @@ body {
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
 }
 
-/* Subtle nocturnal twilight glow (Contact & Dark Modals) */
 .architectural-grid-dark {
   background-image:
     linear-gradient(to right, rgba(243, 229, 213, 0.055) 1px, transparent 1px),
@@ -112,7 +106,6 @@ body {
     radial-gradient(ellipse 50% 60% at 15% 20%, rgba(84, 103, 131, 0.16), transparent 60%);
 }
 
-/* Converging 45° dual-vector atmosphere (The 45° Intersection) */
 .bg-intersection-vectors {
   background-image:
     radial-gradient(circle at 50% 50%, rgba(243, 229, 213, 0.18), transparent 58%),
@@ -120,7 +113,6 @@ body {
   background-size: 100% 100%, 100% 100%;
 }
 
-/* Minimal horizontal architectural ledger rules (Engagement Models on Deep Ink) */
 .bg-ledger-rules {
   background-image: linear-gradient(to bottom,
       rgba(243, 229, 213, 0.065) 1px,
@@ -128,7 +120,6 @@ body {
   background-size: 100% 136px;
 }
 
-/* Left margin editorial index rail (Common Questions FAQ) */
 .bg-faq-margin {
   background-image: linear-gradient(to right,
       transparent 0,
@@ -138,7 +129,6 @@ body {
       transparent calc(12% + 1px));
 }
 
-/* Domain-specific editorial photographic treatments */
 .photo-treatment-creative {
   filter: saturate(0.62) contrast(1.06) brightness(0.96);
 }
@@ -147,7 +137,6 @@ body {
   filter: saturate(0.55) contrast(1.08) brightness(0.94);
 }
 
-/* Clean custom scrollbar for horizontal Selected Work rail */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -161,7 +150,6 @@ section[id] {
   scroll-margin-top: 68px;
 }
 
-/* Responsive diagonal clip-paths (clean on mobile, dramatic interlock on desktop) */
 .domain-clip-creative {
   clip-path: polygon(0 0, 93% 0, 100% 7%, 100% 100%, 0 100%);
 }
@@ -188,7 +176,6 @@ section[id] {
   }
 }
 
-/* Editorial CTA arrow animation */
 .cta-arrow-trigger .cta-arrow-icon {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }

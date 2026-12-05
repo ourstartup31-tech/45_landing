@@ -79,7 +79,6 @@ export function Navbar() {
           }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-10 lg:px-14">
-          {/* Top-left 45° logo */}
           <a
             href="#hero"
             onClick={(e) => {
@@ -92,12 +91,10 @@ export function Navbar() {
             <BrandMark />
           </a>
 
-          {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:flex items-center gap-8 lg:gap-10"
           >
-            {/* Domains Dropdown */}
             <div ref={dropdownRef} className="relative">
               <button
                 type="button"
@@ -207,11 +204,10 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
-                  className={`group relative py-1 font-sans text-xs tracking-[0.14em] uppercase transition-colors ${
-                    isActive
-                      ? "text-[var(--color-charcoal)] font-bold"
-                      : "font-semibold text-[var(--color-charcoal)]/75 hover:text-[var(--color-charcoal)]"
-                  }`}
+                  className={`group relative py-1 font-sans text-xs tracking-[0.14em] uppercase transition-colors ${isActive
+                    ? "text-[var(--color-charcoal)] font-bold"
+                    : "font-semibold text-[var(--color-charcoal)]/75 hover:text-[var(--color-charcoal)]"
+                    }`}
                 >
                   {item.label}
                   <span
@@ -223,7 +219,6 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right CTA + Mobile Toggle */}
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -246,7 +241,6 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Hairline Golden Scroll Progress Bar */}
         <div
           className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1.5px] bg-[var(--color-gold)] origin-left transition-transform duration-150 ease-out"
           style={{
@@ -257,7 +251,6 @@ export function Navbar() {
         />
       </header>
 
-      {/* Mobile Fullscreen Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div

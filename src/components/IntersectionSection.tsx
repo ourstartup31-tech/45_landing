@@ -65,7 +65,6 @@ export function IntersectionSection() {
       ref={sectionRef}
       className="relative overflow-hidden bg-[var(--color-creative)] text-[var(--color-charcoal)] py-24 lg:py-32 border-t border-[var(--color-charcoal)]/15"
     >
-      {/* Converging 45° Dual-Vector Background */}
       <div
         className="pointer-events-none absolute inset-0 bg-intersection-vectors"
         aria-hidden="true"
@@ -114,7 +113,6 @@ export function IntersectionSection() {
       </svg>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        {/* Header */}
         <div
           data-intersection-reveal
           className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6"
@@ -139,9 +137,7 @@ export function IntersectionSection() {
           </p>
         </div>
 
-        {/* Interactive Convergence Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Selector Track */}
           <div data-intersection-reveal className="lg:col-span-5 flex flex-col gap-3">
             {INTERSECTION_TRACKS.map((track, idx) => {
               const isSelected = idx === activeIndex;
@@ -179,7 +175,6 @@ export function IntersectionSection() {
             })}
           </div>
 
-          {/* Right Active Architectural Convergence Plate */}
           <div data-intersection-reveal className="lg:col-span-7">
             <div
               style={{
@@ -212,7 +207,6 @@ export function IntersectionSection() {
                     </p>
                   </div>
 
-                  {/* Dual Discipline Convergence Columns */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-[var(--color-ivory)]/15 py-6">
                     <div>
                       <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-creative)] mb-3">
