@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowUp } from "lucide-react";
 import { BrandMark } from "./TechnicalOverlay";
 
 export function Footer() {
@@ -24,7 +23,7 @@ export function Footer() {
   return (
     <footer className="relative bg-[var(--color-charcoal)] text-[var(--color-ivory)] border-t border-[var(--color-ivory)]/12">
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-12 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--color-ivory)]/12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-5 space-y-4">
             <Link href="/" aria-label="45 degrees home">
               <BrandMark inverted />
@@ -34,6 +33,9 @@ export function Footer() {
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--color-ivory)]/60">
               We study every angle, find the right trajectory and take ideas further.
+            </p>
+            <p className="pt-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/45">
+              © 2026 45° — ALL TRAJECTORIES RESERVED.
             </p>
           </div>
 
@@ -85,22 +87,6 @@ export function Footer() {
                 02 / Technology Solutions &rarr;
               </Link>
             </div>
-          </div>
-        </div>
-
-        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/45">
-          <span>© 2026 45° — ALL TRAJECTORIES RESERVED.</span>
-          <div className="flex items-center gap-6">
-            <span>45.00° ANGLE // PRECISION BUILT</span>
-            <button
-              type="button"
-              onClick={() => scrollTo("hero")}
-              aria-label="Back to top"
-              className="inline-flex items-center gap-1.5 text-[var(--color-ivory)]/70 hover:text-[var(--color-gold)] transition-colors cursor-pointer"
-            >
-              <span>TOP</span>
-              <ArrowUp className="h-3.5 w-3.5" />
-            </button>
           </div>
         </div>
       </div>

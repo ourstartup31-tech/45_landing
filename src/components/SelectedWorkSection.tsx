@@ -2,10 +2,11 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite, type WorkFilter } from "./AnimationProvider";
@@ -17,15 +18,12 @@ export function SelectedWorkSection() {
     prefersReducedMotion,
     workFilter,
     setWorkFilter,
-    openProjectModal,
   } = useSite();
 
   const sectionRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const dragState = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
   const [railProgress, setRailProgress] = useState(0);
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(true);
 
   const filteredProjects = useMemo(() => {
     if (workFilter === "ALL") return PROJECTS;
@@ -37,8 +35,6 @@ export function SelectedWorkSection() {
     if (!rail) return;
     const max = rail.scrollWidth - rail.clientWidth;
     setRailProgress(max > 0 ? Math.min(1, Math.max(0, rail.scrollLeft / max)) : 1);
-    setCanScrollPrev(rail.scrollLeft > 8);
-    setCanScrollNext(max > 0 ? rail.scrollLeft < max - 8 : false);
   };
 
   useEffect(() => {
@@ -124,65 +120,40 @@ export function SelectedWorkSection() {
             </h2>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5 lg:gap-7">
-            <div
-              role="tablist"
-              aria-label="Filter projects by domain"
-              className="flex flex-wrap items-center gap-2 border border-[var(--color-charcoal)]/15 bg-[var(--color-ivory)]/80 p-1.5"
-            >
-              {FILTERS.map((filter) => {
-                const active = workFilter === filter;
-                return (
-                  <button
-                    key={filter}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      setWorkFilter(filter);
-                      setRailProgress(0);
-                      setCanScrollPrev(false);
-                      setCanScrollNext(true);
-                      railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
-                    }}
-                    className={`relative px-3.5 py-2 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${active
-                      ? "text-[var(--color-ivory)]"
-                      : "text-[var(--color-charcoal)]/70 hover:text-[var(--color-charcoal)]"
-                      }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="activeWorkFilterBg"
-                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0 bg-[var(--color-charcoal)]"
-                      />
-                    )}
-                    <span className="relative z-10">{filter}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="hidden sm:flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollRail("prev")}
-                disabled={!canScrollPrev}
-                aria-label="Scroll projects left"
-                className="flex h-10 w-10 items-center justify-center border border-[var(--color-charcoal)]/25 bg-[var(--color-ivory)] text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollRail("next")}
-                disabled={!canScrollNext}
-                aria-label="Scroll projects right"
-                className="flex h-10 w-10 items-center justify-center border border-[var(--color-charcoal)]/25 bg-[var(--color-ivory)] text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+          <div
+            role="tablist"
+            aria-label="Filter projects by domain"
+            className="flex flex-wrap items-center gap-2 border border-[var(--color-charcoal)]/15 bg-[var(--color-ivory)]/80 p-1.5"
+          >
+            {FILTERS.map((filter) => {
+              const active = workFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setWorkFilter(filter);
+                    setRailProgress(0);
+                    railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+                  }}
+                  className={`relative px-3.5 py-2 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${active
+                    ? "text-[var(--color-ivory)]"
+                    : "text-[var(--color-charcoal)]/70 hover:text-[var(--color-charcoal)]"
+                    }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="activeWorkFilterBg"
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 bg-[var(--color-charcoal)]"
+                    />
+                  )}
+                  <span className="relative z-10">{filter}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -252,23 +223,19 @@ export function SelectedWorkSection() {
                     delay: index * 0.04,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  onClick={() => {
-                    if (dragState.current.moved) {
-                      dragState.current.moved = false;
-                      return;
-                    }
-                    openProjectModal(project);
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openProjectModal(project);
-                    }
-                  }}
-                  className="group relative flex-shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] snap-start cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+                  className="group relative flex-shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] snap-start"
                 >
+                  <Link
+                    href={`/work/${project.id}`}
+                    draggable={false}
+                    onClick={(e) => {
+                      if (dragState.current.moved) {
+                        dragState.current.moved = false;
+                        e.preventDefault();
+                      }
+                    }}
+                    className="block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+                  >
                   <div
                     style={{
                       clipPath:
@@ -295,18 +262,6 @@ export function SelectedWorkSection() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-charcoal)]/80 via-transparent to-[var(--color-charcoal)]/20" />
 
-                    <div className="absolute top-4 left-4 flex items-center gap-2 bg-[var(--color-ivory)]/92 px-2.5 py-1">
-                      <span
-                        className="h-1.5 w-1.5"
-                        style={{
-                          backgroundColor: isCreative ? "#A19FA9" : "#48576D",
-                        }}
-                      />
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-[var(--color-charcoal)]">
-                        {project.code}
-                      </span>
-                    </div>
-
                     <svg
                       className="pointer-events-none absolute inset-0 h-full w-full opacity-65 group-hover:opacity-100 transition-opacity duration-300"
                       viewBox="0 0 100 133"
@@ -323,10 +278,7 @@ export function SelectedWorkSection() {
                       />
                     </svg>
 
-                    <div className="absolute inset-x-5 bottom-5 flex items-center justify-between border-t border-[var(--color-ivory)]/25 pt-3">
-                      <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/80">
-                        {project.angleTag}
-                      </span>
+                    <div className="absolute inset-x-5 bottom-5 flex items-center justify-end border-t border-[var(--color-ivory)]/25 pt-3">
                       <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--color-gold)] translate-y-1 opacity-85 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
                         INSPECT
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -354,6 +306,7 @@ export function SelectedWorkSection() {
                       {project.description}
                     </p>
                   </div>
+                  </Link>
                 </motion.article>
               );
             })}
@@ -368,7 +321,7 @@ export function SelectedWorkSection() {
             />
           </div>
           <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55">
-            DRAG OR USE ARROWS
+            DRAG OR SCROLL
           </span>
         </div>
       </div>

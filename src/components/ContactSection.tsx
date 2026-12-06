@@ -133,7 +133,7 @@ export function ContactSection() {
 
                 <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/65">
                   <span className="h-2 w-2 rounded-full bg-[var(--color-gold)] animate-pulse" />
-                  OPEN FOR SELECT PROJECTS
+                  OPEN FOR CUSTOM PROJECTS
                 </span>
               </div>
             </div>
@@ -178,7 +178,6 @@ export function ContactSection() {
                   {[
                     { name: "Instagram", href: "#contact" },
                     { name: "LinkedIn", href: "#contact" },
-                    { name: "Vimeo", href: "#contact" },
                     { name: "GitHub", href: "#contact" },
                   ].map((social) => (
                     <li key={social.name}>
@@ -237,10 +236,6 @@ export function ContactSection() {
               <div className="absolute inset-0 bg-[var(--color-technology)]/32 mix-blend-color" />
               <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-ink)]/75 via-[var(--color-ink)]/20 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/70 via-transparent to-transparent" />
-
-              <div className="absolute top-8 right-8 z-20">
-                <CrosshairMarker variant="gold" label="TRAJECTORY READY" />
-              </div>
             </div>
           </div>
         </div>

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { APPROACH_STAGES } from "@/data/siteData";
-import { CrosshairMarker, MeasurementTickBar } from "./TechnicalOverlay";
+import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
 
 interface BlueprintGeometry {
@@ -165,15 +165,6 @@ export function ApproachSection() {
         <circle cx="0" cy="600" r="540" stroke="#C8A763" strokeWidth="0.9" strokeDasharray="3 5" />
       </svg>
 
-      <div
-        className="pointer-events-none absolute top-14 right-10 hidden xl:flex items-center gap-4 font-mono text-[10px] tracking-[0.26em] uppercase text-[var(--color-ivory)]/55"
-        aria-hidden="true"
-      >
-        <span>BLUEPRINT // SEC-04</span>
-        <span className="h-[1px] w-14 bg-[var(--color-ivory)]/30" />
-        <span>SLOPE 45.00°</span>
-      </div>
-
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="mb-14 lg:mb-10 max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
@@ -313,28 +304,22 @@ export function ApproachSection() {
                       }`}
                     aria-hidden="true"
                   />
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                  <div className="mb-5 flex items-center gap-3">
+                    <span
+                      className={`flex h-4 w-4 items-center justify-center rotate-45 border transition-colors duration-400 ${isActive
+                        ? "border-[var(--color-gold)] bg-[var(--color-gold)]"
+                        : "border-[var(--color-charcoal)]/35 bg-transparent"
+                        }`}
+                    >
                       <span
-                        className={`flex h-4 w-4 items-center justify-center rotate-45 border transition-colors duration-400 ${isActive
-                          ? "border-[var(--color-gold)] bg-[var(--color-gold)]"
-                          : "border-[var(--color-charcoal)]/35 bg-transparent"
+                        className={`h-1 w-1 ${isActive
+                          ? "bg-[var(--color-charcoal)]"
+                          : "bg-[var(--color-charcoal)]/40"
                           }`}
-                      >
-                        <span
-                          className={`h-1 w-1 ${isActive
-                            ? "bg-[var(--color-charcoal)]"
-                            : "bg-[var(--color-charcoal)]/40"
-                            }`}
-                        />
-                      </span>
-                      <span className="font-mono text-xs font-semibold tracking-[0.22em] text-[var(--color-charcoal)]">
-                        {stage.number}
-                      </span>
-                    </div>
-
-                    <span className="font-mono text-[10px] tracking-[0.18em] text-[var(--color-gold)]">
-                      {stage.degree}
+                      />
+                    </span>
+                    <span className="font-mono text-xs font-semibold tracking-[0.22em] text-[var(--color-charcoal)]">
+                      {stage.number}
                     </span>
                   </div>
 
@@ -358,14 +343,6 @@ export function ApproachSection() {
             })}
           </div>
         </div>
-
-        <MeasurementTickBar
-          variant="light"
-          className="mt-12"
-          leftLabel="STAGE 01 / STUDY"
-          centerLabel="ASCENDING 45.00° METHODOLOGY"
-          rightLabel="STAGE 04 / DELIVER"
-        />
       </div>
     </section>
   );

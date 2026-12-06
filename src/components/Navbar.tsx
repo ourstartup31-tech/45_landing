@@ -90,6 +90,7 @@ export function Navbar() {
               { label: "Selected Work", id: "work" },
               { label: "Approach", id: "approach" },
               { label: "About", id: "about" },
+              { label: "FAQs", id: "faq" },
             ].map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -177,7 +178,8 @@ export function Navbar() {
                 { label: "Selected Work", id: "work", index: "02" },
                 { label: "Our Approach", id: "approach", index: "03" },
                 { label: "About 45°", id: "about", index: "04" },
-                { label: "Let's Connect", id: "contact", index: "05" },
+                { label: "FAQs", id: "faq", index: "05" },
+                { label: "Let's Connect", id: "contact", index: "06" },
               ].map((link) => (
                 <button
                   key={link.id}

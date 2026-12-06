@@ -230,10 +230,6 @@ export function AboutSection() {
               <div className="absolute inset-0 bg-[var(--color-taupe)]/20 mix-blend-color" />
               <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-charcoal)]/55 via-transparent to-transparent" />
 
-              <div className="absolute top-8 right-8 z-20">
-                <CrosshairMarker variant="light" label="45° STUDIO // ARCH" />
-              </div>
-
               <div className="absolute bottom-8 right-8 z-20 border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/65 backdrop-blur-sm px-4 py-2.5">
                 <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
                   STUDIO PERSPECTIVE

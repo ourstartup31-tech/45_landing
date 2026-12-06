@@ -142,7 +142,7 @@ export function DomainSection() {
               DUAL-DISCIPLINE ARCHITECTURE
             </p>
             <p className="text-sm leading-relaxed text-[var(--color-paper)]/85">
-              Visual storytelling and custom engineering operating along a single trajectory—never in silos.
+              Visual storytelling and custom engineering operating in two distinct directions, united by one shared philosophy.
             </p>
           </div>
         </div>
@@ -243,9 +243,11 @@ export function DomainSection() {
                       {domain.description}
                     </p>
 
-                    <div className="mt-6 inline-flex items-center gap-3 border-b border-[var(--color-gold)] pb-1.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] group-hover:text-[var(--color-gold)] transition-colors">
+                    <div className="mt-7 inline-flex items-center gap-3.5 border border-[var(--color-gold)] bg-[var(--color-gold)] px-6 py-3.5 font-sans text-xs sm:text-[13px] font-bold tracking-[0.15em] uppercase text-[var(--color-charcoal)] shadow-[0_10px_28px_-6px_rgba(182,149,83,0.5)] transition-all duration-300 group-hover:bg-[var(--color-ivory)] group-hover:border-[var(--color-ivory)] group-hover:shadow-[0_14px_32px_-6px_rgba(243,229,213,0.45)]">
                       <span>{domain.cta}</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 text-[var(--color-gold)]" />
+                      <span className="inline-flex h-6 w-6 items-center justify-center bg-[var(--color-charcoal)] text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
                     </div>
                   </div>
                 </div>

@@ -15,8 +15,6 @@ export function InteractiveModals() {
     activeDomain,
     closeDomainDrawer,
     navigateToWorkWithFilter,
-    activeProject,
-    closeProjectModal,
     aboutModalOpen,
     closeAboutModal,
     contactDrawerOpen,
@@ -61,7 +59,6 @@ export function InteractiveModals() {
       if (e.key !== "Escape") return;
       handleCloseApproach();
       closeDomainDrawer();
-      closeProjectModal();
       closeAboutModal();
       handleCloseContact();
     };
@@ -404,127 +401,6 @@ export function InteractiveModals() {
                         <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
                       </button>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {activeProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeProject.title}
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--color-charcoal)]/80 backdrop-blur-md px-4 pt-8 pb-10 sm:pt-14 sm:px-6"
-            onClick={closeProjectModal}
-          >
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: -36,
-                scale: 0.97,
-                clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-              }}
-              exit={{
-                opacity: 0,
-                y: -24,
-                scale: 0.98,
-                clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",
-              }}
-              transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 overflow-hidden shadow-[0_32px_90px_rgba(23,24,27,0.45)]"
-            >
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
-              />
-              <div className="grid grid-cols-1 md:grid-cols-12">
-                <div className="md:col-span-5 relative min-h-[260px] md:min-h-[460px] bg-[var(--color-ink)]">
-                  <Image
-                    src={activeProject.image}
-                    alt={activeProject.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 340px"
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="md:col-span-7 p-6 sm:p-9 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)] font-semibold">
-                        {activeProject.code} {"//"} {activeProject.category}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={closeProjectModal}
-                        aria-label="Close project details"
-                        className="border border-[var(--color-charcoal)]/20 p-1.5 hover:border-[var(--color-charcoal)] cursor-pointer"
-                      >
-                        <X className="h-4 w-4" />
-                      </button>
-                    </div>
-
-                    <h3 className="mt-4 font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.015em] leading-[1.05]">
-                      {activeProject.title}
-                    </h3>
-                    <p className="mt-2 font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--color-charcoal)]/60">
-                      {activeProject.subtitle}
-                    </p>
-
-                    <p className="mt-5 text-sm sm:text-base leading-relaxed text-[var(--color-ink)]/85">
-                      {activeProject.description}
-                    </p>
-
-                    <div className="mt-6 border-t border-[var(--color-charcoal)]/12 pt-4">
-                      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55 mb-2.5">
-                        DELIVERABLES
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {activeProject.deliverables.map((d) => (
-                          <span
-                            key={d}
-                            className="border border-[var(--color-charcoal)]/20 bg-[var(--color-paper)]/60 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase"
-                          >
-                            {d}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <p className="mt-5 border-l-2 border-[var(--color-gold)] pl-3.5 text-xs sm:text-sm text-[var(--color-ink)]/75">
-                      {activeProject.trajectoryNote}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 flex items-center justify-between border-t border-[var(--color-charcoal)]/12 pt-5">
-                    <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--color-charcoal)]/50">
-                      {activeProject.angleTag}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => openContactDrawer(activeProject.category)}
-                      className="inline-flex items-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-5 py-2.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
-                    >
-                      <span>Start Similar Brief</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
                   </div>
                 </div>
               </div>

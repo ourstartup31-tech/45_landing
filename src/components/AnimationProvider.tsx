@@ -10,7 +10,7 @@ import React, {
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { DomainCategory, DomainItem, ProjectItem } from "@/data/siteData";
+import type { DomainCategory, DomainItem } from "@/data/siteData";
 import { DOMAINS } from "@/data/siteData";
 
 export type WorkFilter = "ALL" | DomainCategory;
@@ -26,9 +26,6 @@ interface SiteContextValue {
   activeDomain: DomainItem | null;
   openDomainDrawer: (id: "creative" | "technology") => void;
   closeDomainDrawer: () => void;
-  activeProject: ProjectItem | null;
-  openProjectModal: (project: ProjectItem) => void;
-  closeProjectModal: () => void;
   aboutModalOpen: boolean;
   openAboutModal: () => void;
   closeAboutModal: () => void;
@@ -71,7 +68,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   const [workFilter, setWorkFilter] = useState<WorkFilter>("ALL");
   const [approachModalOpen, setApproachModalOpen] = useState(false);
   const [activeDomain, setActiveDomain] = useState<DomainItem | null>(null);
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [contactDrawerOpen, setContactDrawerOpen] = useState(false);
   const [contactDefaultTopic, setContactDefaultTopic] = useState("Creative × Technology");
@@ -92,7 +88,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
     const anyOpen =
       approachModalOpen ||
       Boolean(activeDomain) ||
-      Boolean(activeProject) ||
       aboutModalOpen ||
       contactDrawerOpen;
 
@@ -103,7 +98,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   }, [
     approachModalOpen,
     activeDomain,
-    activeProject,
     aboutModalOpen,
     contactDrawerOpen,
   ]);
@@ -126,7 +120,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
     setContactDefaultTopic(topic);
     setActiveDomain(null);
     setAboutModalOpen(false);
-    setActiveProject(null);
     setApproachModalOpen(false);
     setContactDrawerOpen(true);
   }, []);
@@ -144,9 +137,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
         activeDomain,
         openDomainDrawer,
         closeDomainDrawer: () => setActiveDomain(null),
-        activeProject,
-        openProjectModal: (project) => setActiveProject(project),
-        closeProjectModal: () => setActiveProject(null),
         aboutModalOpen,
         openAboutModal: () => setAboutModalOpen(true),
         closeAboutModal: () => setAboutModalOpen(false),
