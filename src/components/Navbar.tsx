@@ -76,7 +76,7 @@ export function Navbar() {
               scrollToSection("hero");
             }}
             aria-label="45 degrees home"
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
+            className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
           >
             <BrandMark />
           </a>

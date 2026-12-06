@@ -62,52 +62,20 @@ export function BrandMark({
   inverted?: boolean;
   className?: string;
 }) {
-  if (!inverted) {
-    return (
-      <span className={`inline-flex items-center select-none ${className}`}>
-        <Image
-          src="/images/45 Logo.png"
-          alt="45°"
-          width={926}
-          height={590}
-          priority
-          className="h-8 sm:h-9 w-auto object-contain mix-blend-multiply"
-        />
-      </span>
-    );
-  }
-
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <svg
-        width="26"
-        height="26"
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <rect
-          x="1"
-          y="1"
-          width="26"
-          height="26"
-          stroke="rgba(243,229,213,0.3)"
-          strokeWidth="1"
-        />
-        <line
-          x1="4"
-          y1="24"
-          x2="24"
-          y2="4"
-          stroke="#B69553"
-          strokeWidth="1.6"
-        />
-        <circle cx="24" cy="4" r="1.8" fill="#B69553" />
-      </svg>
-      <span className="font-display text-lg font-bold tracking-[-0.03em] leading-none text-[var(--color-ivory)]">
-        45<span className="text-[var(--color-gold)]">°</span>
-      </span>
+    <span className={`inline-flex items-center select-none ${className}`}>
+      <Image
+        src="/images/45 Logo.png"
+        alt="45°"
+        width={1492}
+        height={708}
+        priority
+        className={`w-auto object-contain ${
+          inverted
+            ? "h-10 sm:h-11 translate-y-[2px] invert hue-rotate-180"
+            : "h-11 sm:h-12 translate-y-[3px] sm:translate-y-[4px]"
+        }`}
+      />
     </span>
   );
 }
