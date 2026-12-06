@@ -28,7 +28,7 @@ function buildExponentialCurve(
   last: { x: number; y: number; cardTop: number },
   measured: Array<{ x: number; y: number; cardTop: number }>
 ): BlueprintGeometry {
-  const k = 3.4;
+  const k = 3.2;
   const span = Math.max(1, x2 - x1);
   const t0 = (first.x - x1) / span;
   const t3 = (last.x - x1) / span;
@@ -67,15 +67,15 @@ function buildExponentialCurve(
 }
 
 const DEFAULT_NODES = [
-  { x: 155, y: 352, cardTop: 376 },
-  { x: 492, y: 328, cardTop: 352 },
-  { x: 828, y: 269, cardTop: 293 },
-  { x: 1165, y: 128, cardTop: 152 },
+  { x: 155, y: 210, cardTop: 234 },
+  { x: 492, y: 195, cardTop: 219 },
+  { x: 828, y: 159, cardTop: 183 },
+  { x: 1165, y: 78, cardTop: 102 },
 ];
 
 const DEFAULT_GEOMETRY: BlueprintGeometry = buildExponentialCurve(
   1320,
-  620,
+  500,
   16,
   1304,
   DEFAULT_NODES[0],
@@ -204,10 +204,14 @@ export function ApproachSection() {
     <section
       id="approach"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[var(--color-technology)] text-[var(--color-ivory)] py-24 lg:py-36 border-t border-[var(--color-ivory)]/15"
+      className="relative overflow-hidden bg-[var(--color-charcoal)] text-[var(--color-ivory)] py-20 lg:py-24 border-t border-[var(--color-ivory)]/12"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-blueprint-drafting"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 22% 55%, rgba(161, 159, 169, 0.14), transparent 52%), radial-gradient(circle at 78% 45%, rgba(72, 87, 109, 0.22), transparent 55%)",
+        }}
         aria-hidden="true"
       />
       <svg
@@ -222,7 +226,7 @@ export function ApproachSection() {
       </svg>
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="mb-14 lg:mb-10 max-w-2xl">
+        <div className="relative z-20 mb-8 lg:mb-0 max-w-xl">
           <div className="mb-4 flex items-center gap-3">
             <CrosshairMarker variant="gold" size={14} />
             <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-ivory)]/80">
@@ -242,7 +246,7 @@ export function ApproachSection() {
         <div
           ref={areaRef}
           data-blueprint-stage-area
-          className="relative mt-10 lg:mt-6 pt-20 pb-8"
+          className="relative mt-4 lg:-mt-36 pt-24 pb-4"
         >
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full hidden lg:block"
@@ -256,22 +260,6 @@ export function ApproachSection() {
               stroke="rgba(243,229,213,0.28)"
               strokeWidth="1.2"
               strokeDasharray="6 6"
-            />
-            <line
-              x1={geometry.x1}
-              y1={geometry.y1}
-              x2={geometry.x2}
-              y2={geometry.y1}
-              stroke="rgba(243,229,213,0.2)"
-              strokeWidth="1"
-            />
-            <line
-              x1={geometry.x1}
-              y1={geometry.y2}
-              x2={geometry.x1}
-              y2={geometry.y1}
-              stroke="rgba(243,229,213,0.2)"
-              strokeWidth="1"
             />
             {geometry.nodes.map((pt, i) => (
               <g key={i} opacity={i <= displayedStageIndex ? 1 : 0.45}>
@@ -288,7 +276,7 @@ export function ApproachSection() {
                   cx={pt.x}
                   cy={pt.y}
                   r={i === displayedStageIndex ? 5.5 : 3.8}
-                  fill={i <= displayedStageIndex ? "#C8A763" : "#48576D"}
+                  fill={i <= displayedStageIndex ? "#C8A763" : "#17181B"}
                   stroke="#F3E5D5"
                   strokeWidth="1.4"
                 />
@@ -314,12 +302,12 @@ export function ApproachSection() {
 
               const offsetClass =
                 idx === 0
-                  ? "lg:mt-[296px]"
+                  ? "lg:mt-[138px]"
                   : idx === 1
-                    ? "lg:mt-[272px]"
+                    ? "lg:mt-[122px]"
                     : idx === 2
-                      ? "lg:mt-[213px]"
-                      : "lg:mt-[72px]";
+                      ? "lg:mt-[87px]"
+                      : "lg:mt-[6px]";
 
               return (
                 <div

@@ -178,7 +178,6 @@ export function ContactSection() {
                   {[
                     { name: "Instagram", href: "#contact" },
                     { name: "LinkedIn", href: "#contact" },
-                    { name: "GitHub", href: "#contact" },
                   ].map((social) => (
                     <li key={social.name}>
                       <a
