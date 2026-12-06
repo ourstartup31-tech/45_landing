@@ -26,9 +26,6 @@ interface SiteContextValue {
   activeDomain: DomainItem | null;
   openDomainDrawer: (id: "creative" | "technology") => void;
   closeDomainDrawer: () => void;
-  aboutModalOpen: boolean;
-  openAboutModal: () => void;
-  closeAboutModal: () => void;
   contactDrawerOpen: boolean;
   contactDefaultTopic: string;
   openContactDrawer: (topic?: string) => void;
@@ -68,7 +65,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   const [workFilter, setWorkFilter] = useState<WorkFilter>("ALL");
   const [approachModalOpen, setApproachModalOpen] = useState(false);
   const [activeDomain, setActiveDomain] = useState<DomainItem | null>(null);
-  const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const [contactDrawerOpen, setContactDrawerOpen] = useState(false);
   const [contactDefaultTopic, setContactDefaultTopic] = useState("Creative × Technology");
 
@@ -88,7 +84,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
     const anyOpen =
       approachModalOpen ||
       Boolean(activeDomain) ||
-      aboutModalOpen ||
       contactDrawerOpen;
 
     document.body.style.overflow = anyOpen ? "hidden" : "";
@@ -98,7 +93,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   }, [
     approachModalOpen,
     activeDomain,
-    aboutModalOpen,
     contactDrawerOpen,
   ]);
 
@@ -119,7 +113,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   const openContactDrawer = useCallback((topic = "Creative × Technology") => {
     setContactDefaultTopic(topic);
     setActiveDomain(null);
-    setAboutModalOpen(false);
     setApproachModalOpen(false);
     setContactDrawerOpen(true);
   }, []);
@@ -137,9 +130,6 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
         activeDomain,
         openDomainDrawer,
         closeDomainDrawer: () => setActiveDomain(null),
-        aboutModalOpen,
-        openAboutModal: () => setAboutModalOpen(true),
-        closeAboutModal: () => setAboutModalOpen(false),
         contactDrawerOpen,
         contactDefaultTopic,
         openContactDrawer,

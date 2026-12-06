@@ -63,10 +63,10 @@ export function IntersectionSection() {
     <section
       id="intersection"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[var(--color-creative)] text-[var(--color-charcoal)] py-24 lg:py-32 border-t border-[var(--color-charcoal)]/15"
+      className="relative overflow-hidden bg-[var(--color-paper)] paper-grain text-[var(--color-charcoal)] pt-10 pb-24 lg:pt-12 lg:pb-28"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-intersection-vectors"
+        className="pointer-events-none absolute inset-0 bg-gallery-rails"
         aria-hidden="true"
       />
       <svg
@@ -128,7 +128,7 @@ export function IntersectionSection() {
             <h2 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.025em] leading-[0.96] text-[clamp(1.95rem,3.4vw,3.15rem)]">
               WHERE STORY
               <br />
-              MEETS SYSTEM<span className="text-[var(--color-ivory)]">.</span>
+              MEETS SYSTEM<span className="text-[var(--color-gold)]">.</span>
             </h2>
           </div>
 
@@ -148,7 +148,7 @@ export function IntersectionSection() {
                   onClick={() => setActiveIndex(idx)}
                   className={`group relative w-full text-left p-6 border transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isSelected
                     ? "border-[var(--color-charcoal)] bg-[var(--color-charcoal)] text-[var(--color-ivory)] shadow-xl"
-                    : "border-[var(--color-charcoal)]/25 bg-[var(--color-ivory)]/55 text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)]/80"
+                    : "border-[var(--color-charcoal)]/20 bg-[var(--color-ivory)]/80 text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)]"
                     }`}
                 >
                   <div className="flex items-center justify-between">

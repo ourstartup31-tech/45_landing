@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Pause, Play, X } from "lucide-react";
-import { APPROACH_STAGES, DOMAINS } from "@/data/siteData";
+import { APPROACH_STAGES } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
 
@@ -15,8 +15,6 @@ export function InteractiveModals() {
     activeDomain,
     closeDomainDrawer,
     navigateToWorkWithFilter,
-    aboutModalOpen,
-    closeAboutModal,
     contactDrawerOpen,
     contactDefaultTopic,
     openContactDrawer,
@@ -59,7 +57,6 @@ export function InteractiveModals() {
       if (e.key !== "Escape") return;
       handleCloseApproach();
       closeDomainDrawer();
-      closeAboutModal();
       handleCloseContact();
     };
     window.addEventListener("keydown", onKeyDown);
@@ -402,111 +399,6 @@ export function InteractiveModals() {
                       </button>
                     </div>
                   </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {aboutModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="About 45 degrees Studio Dossier"
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--color-charcoal)]/80 backdrop-blur-md px-4 pt-8 pb-10 sm:pt-14 sm:px-6"
-            onClick={closeAboutModal}
-          >
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: -36,
-                scale: 0.97,
-                clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
-              }}
-              exit={{
-                opacity: 0,
-                y: -24,
-                scale: 0.98,
-                clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)",
-              }}
-              transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(23,24,27,0.45)] overflow-hidden"
-            >
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
-              />
-              <div className="p-6 sm:p-10">
-                <div className="flex items-center justify-between border-b border-[var(--color-charcoal)]/15 pb-4">
-                  <CrosshairMarker variant="gold" label="45° STUDIO DOSSIER" />
-                  <button
-                    type="button"
-                    onClick={closeAboutModal}
-                    aria-label="Close about dossier"
-                    className="border border-[var(--color-charcoal)]/25 p-1.5 hover:border-[var(--color-charcoal)] cursor-pointer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-
-                <h3 className="mt-6 font-display text-2xl sm:text-4xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
-                  CREATIVE THINKING<span className="text-[var(--color-gold)]">.</span>
-                  <br />
-                  ENGINEERED PRECISION<span className="text-[var(--color-gold)]">.</span>
-                </h3>
-
-                <p className="mt-5 text-base leading-relaxed text-[var(--color-ink)]/85">
-                  45° combines creative thinking, visual storytelling and software engineering to transform ambitious ideas into measurable outcomes. Rather than treating brand film and digital systems as separate vendors, we architect both disciplines from one shared trajectory.
-                </p>
-
-                <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-[var(--color-charcoal)]/15 pt-6">
-                  {DOMAINS.map((domain) => (
-                    <div
-                      key={domain.id}
-                      className="border border-[var(--color-charcoal)]/15 bg-[var(--color-paper)]/45 p-5"
-                    >
-                      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-gold)] font-semibold">
-                        {domain.index} / {domain.label}
-                      </p>
-                      <ul className="mt-3 space-y-1.5 text-sm text-[var(--color-ink)]/85">
-                        {domain.services.map((s) => (
-                          <li key={s} className="flex items-center gap-2">
-                            <span className="h-1 w-1 bg-[var(--color-charcoal)]/50" />
-                            <span>{s}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--color-charcoal)]/15 pt-6">
-                  <p className="font-mono text-xs text-[var(--color-charcoal)]/65">
-                    &ldquo;We study every angle, find the right trajectory and take ideas further.&rdquo;
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => openContactDrawer("Creative × Technology")}
-                    className="inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-6 py-3 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
-                  >
-                    <span>Start a Conversation</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </button>
                 </div>
               </div>
             </motion.div>

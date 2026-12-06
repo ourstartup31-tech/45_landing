@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -9,7 +10,7 @@ import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
 
 export function AboutSection() {
-  const { prefersReducedMotion, openAboutModal } = useSite();
+  const { prefersReducedMotion } = useSite();
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -177,14 +178,13 @@ export function AboutSection() {
             </div>
 
             <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--color-charcoal)]/12 pt-7">
-              <button
-                type="button"
-                onClick={openAboutModal}
-                className="cta-arrow-trigger inline-flex items-center gap-3 border border-[var(--color-charcoal)] bg-transparent px-6 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] cursor-pointer"
+              <Link
+                href="/about"
+                className="cta-arrow-trigger inline-flex items-center gap-3 border border-[var(--color-charcoal)] bg-transparent px-6 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)]"
               >
                 <span>Know More</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4 text-[var(--color-gold)]" />
-              </button>
+              </Link>
 
               <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-charcoal)]/50">
                 PRECISION • CLARITY • CRAFT

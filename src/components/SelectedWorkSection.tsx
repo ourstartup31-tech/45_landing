@@ -95,7 +95,7 @@ export function SelectedWorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[var(--color-paper)] paper-grain py-24 lg:py-32 border-t border-[var(--color-charcoal)]/15"
+      className="relative overflow-hidden bg-[var(--color-paper)] paper-grain pt-24 pb-12 lg:pt-28 lg:pb-14 border-t border-[var(--color-charcoal)]/15"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-gallery-rails"
