@@ -42,12 +42,6 @@ export function HeroSection() {
           "-=0.45"
         )
         .fromTo(
-          "[data-hero-eyebrow]",
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5 },
-          "-=0.4"
-        )
-        .fromTo(
           "[data-hero-line]",
           { yPercent: 108, opacity: 0 },
           { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.1 },
@@ -247,7 +241,7 @@ export function HeroSection() {
       </div>
 
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full z-20 hidden lg:block"
+        className="pointer-events-none absolute inset-0 h-full w-full z-[5] hidden lg:block"
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
         aria-hidden="true"
@@ -265,8 +259,8 @@ export function HeroSection() {
         />
         <circle
           data-hero-fade
-          cx="688"
-          cy="598"
+          cx="676"
+          cy="606"
           r="9"
           fill="none"
           stroke="#C8A763"
@@ -288,8 +282,8 @@ export function HeroSection() {
         </circle>
         <circle
           data-hero-fade
-          cx="688"
-          cy="598"
+          cx="676"
+          cy="606"
           r="3.5"
           fill="#F3E5D5"
           stroke="#C8A763"
@@ -301,19 +295,10 @@ export function HeroSection() {
         data-hero-fade
         className="pointer-events-none absolute top-24 left-10 z-20 hidden lg:flex items-center gap-3"
       >
-        <CrosshairMarker variant="dark" label="REF 01 // 45.00°" />
-      </div>
-
-      <div
-        data-hero-fade
-        className="pointer-events-none absolute top-[18%] right-[11%] z-30 hidden lg:flex items-center gap-3"
-      >
-        <span className="h-[1px] w-7 bg-[var(--color-charcoal)]/30" />
-        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)]/85 leading-snug">
-          CREATIVE
-          <br />
-          MEDIA
-        </span>
+        <CrosshairMarker
+          variant="dark"
+          label="Creative Media × Technology Solutions"
+        />
       </div>
 
       <div
@@ -338,11 +323,11 @@ export function HeroSection() {
       <div className="relative z-30 mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6">
           <div className="lg:col-span-6 relative z-30 pt-4 lg:pt-0">
-            <div data-hero-eyebrow className="mb-6 flex items-center gap-3">
-              <span className="h-[1px] w-7 bg-[var(--color-gold)]" />
-              <span className="font-mono text-[11px] sm:text-xs font-medium tracking-[0.26em] uppercase text-[var(--color-charcoal)]/80">
-                CREATIVE × TECHNOLOGY
-              </span>
+            <div data-hero-fade className="mb-4 flex lg:hidden items-center">
+              <CrosshairMarker
+                variant="dark"
+                label="Creative Media × Technology Solutions"
+              />
             </div>
 
             <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.95] text-[clamp(2.35rem,4.5vw,4.25rem)]">
@@ -362,13 +347,6 @@ export function HeroSection() {
                 </span>
               </span>
             </h1>
-
-            <p
-              data-hero-fade
-              className="mt-6 max-w-md text-[15px] sm:text-base font-medium tracking-[-0.01em] text-[var(--color-ink)]/85"
-            >
-              Creative Media × Technology Solutions
-            </p>
 
             <div data-hero-fade className="mt-9 flex items-center gap-5">
               <button
@@ -405,20 +383,8 @@ export function HeroSection() {
                   <span className="font-sans text-xs font-bold tracking-[0.16em] uppercase text-[var(--color-charcoal)] group-hover:text-[var(--color-gold)] transition-colors">
                     WATCH OUR APPROACH
                   </span>
-                  <span className="mt-0.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--color-charcoal)]/55">
-                    00:45 STUDIO TRAJECTORY REEL
-                  </span>
                 </span>
               </button>
-            </div>
-
-            <div
-              data-hero-fade
-              className="mt-12 hidden sm:flex items-center gap-6 border-t border-[var(--color-charcoal)]/12 pt-4 max-w-md font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55"
-            >
-              <span>ANGLE 45.0°</span>
-              <span className="h-2.5 w-[1px] bg-[var(--color-charcoal)]/20" />
-              <span>FILM + DIGITAL SYSTEMS</span>
             </div>
           </div>
 
@@ -427,7 +393,7 @@ export function HeroSection() {
               style={{
                 clipPath: "polygon(24% 0%, 58% 0%, 34% 100%, 0% 100%)",
               }}
-              className="absolute inset-0 overflow-hidden bg-[var(--color-charcoal)]"
+              className="absolute inset-0 z-10 overflow-hidden bg-[var(--color-charcoal)]"
             >
               <Image
                 src="/images/hero-camera.jpg"
@@ -444,7 +410,7 @@ export function HeroSection() {
               style={{
                 clipPath: "polygon(100% 12%, 100% 100%, 42% 100%)",
               }}
-              className="absolute inset-0 overflow-hidden bg-[var(--color-technology)]"
+              className="absolute inset-0 z-10 overflow-hidden bg-[var(--color-technology)]"
             >
               <Image
                 src="/images/hero-laptop.jpg"
@@ -458,7 +424,7 @@ export function HeroSection() {
             </div>
 
             <svg
-              className="pointer-events-none absolute inset-0 h-full w-full z-20"
+              className="pointer-events-none absolute inset-0 h-full w-full z-[5]"
               viewBox="0 0 400 360"
               preserveAspectRatio="none"
               aria-hidden="true"

@@ -1,7 +1,14 @@
 export type DomainCategory = "CREATIVE MEDIA" | "TECHNOLOGY SOLUTIONS";
 
+export interface DomainServiceDetail {
+  title: string;
+  summary: string;
+  focus: string;
+}
+
 export interface DomainItem {
   id: "creative" | "technology";
+  slug: "creative-media" | "technology-solutions";
   index: string;
   label: DomainCategory;
   headline: string;
@@ -11,6 +18,7 @@ export interface DomainItem {
   imageAlt: string;
   accentColor: string;
   services: string[];
+  serviceDetails: DomainServiceDetail[];
   philosophyNote: string;
 }
 
@@ -40,6 +48,7 @@ export interface ApproachStage {
 export const DOMAINS: DomainItem[] = [
   {
     id: "creative",
+    slug: "creative-media",
     index: "01",
     label: "CREATIVE MEDIA",
     headline: "Shape how the world sees you.",
@@ -59,11 +68,49 @@ export const DOMAINS: DomainItem[] = [
       "Motion graphics and visual effects",
       "Creative visual storytelling",
     ],
+    serviceDetails: [
+      {
+        title: "Professional video editing",
+        summary: "Precision narrative assembly, rhythmic pacing, and structural storytelling from raw selects to final picture lock.",
+        focus: "Editorial Craft",
+      },
+      {
+        title: "Video post-production",
+        summary: "End-to-end finishing including DI color grading, sound design, mixing, and theatrical or digital mastering.",
+        focus: "Finishing & Grade",
+      },
+      {
+        title: "Cinematic video production",
+        summary: "Full-scale direction, lighting architecture, and camera production crafted with cinema optics.",
+        focus: "Production",
+      },
+      {
+        title: "Brand and product films",
+        summary: "Flagship launch films and product reveals designed to articulate positioning and elevate perception.",
+        focus: "Flagship Media",
+      },
+      {
+        title: "Short-form content",
+        summary: "Modular vertical and widescreen cuts built from master shoots for social, campaign, and launch velocity.",
+        focus: "Campaign Systems",
+      },
+      {
+        title: "Motion graphics and visual effects",
+        summary: "Typographic telemetry, 2D/3D design systems, and seamless VFX compositing integrated into live footage.",
+        focus: "Motion & VFX",
+      },
+      {
+        title: "Creative visual storytelling",
+        summary: "Concept development, visual treatments, and art direction turning abstract brand goals into memorable imagery.",
+        focus: "Visual Direction",
+      },
+    ],
     philosophyNote:
       "Every frame is composed with architectural intent—pacing rhythm, tonal grading, and sound design into films that command attention.",
   },
   {
     id: "technology",
+    slug: "technology-solutions",
     index: "02",
     label: "TECHNOLOGY SOLUTIONS",
     headline: "Build what moves business.",
@@ -80,6 +127,33 @@ export const DOMAINS: DomainItem[] = [
       "Software development",
       "Business-specific digital solutions",
       "Custom technology solutions based on client requirements",
+    ],
+    serviceDetails: [
+      {
+        title: "Website design and development",
+        summary: "Editorial digital flagships and high-performance brand platforms built with custom motion and architectural precision.",
+        focus: "Web Flagships",
+      },
+      {
+        title: "Custom web applications",
+        summary: "Interactive client portals, operational dashboards, and browser-native software tailored to real workflows.",
+        focus: "Web Apps",
+      },
+      {
+        title: "Software development",
+        summary: "Resilient full-stack systems, APIs, and scalable architecture built cleanly for long-term maintainability.",
+        focus: "Engineering",
+      },
+      {
+        title: "Business-specific digital solutions",
+        summary: "Internal tools, workflow automation, and specialized digital platforms mapped directly to company operations.",
+        focus: "Operational Systems",
+      },
+      {
+        title: "Custom technology solutions based on client requirements",
+        summary: "Bespoke technical R&D, system integrations, and tailored builds engineered around exact commercial constraints.",
+        focus: "Custom Architecture",
+      },
     ],
     philosophyNote:
       "We architect resilient digital systems from first principles—pairing refined front-end craft with software tailored directly to operational reality.",
@@ -213,15 +287,6 @@ export interface IntersectionTrack {
   outcome: string;
 }
 
-export interface EngagementModel {
-  index: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  scopeHighlights: string[];
-  topicValue: string;
-}
-
 export interface FaqItem {
   index: string;
   question: string;
@@ -282,48 +347,6 @@ export const INTERSECTION_TRACKS: IntersectionTrack[] = [
       "Custom Technology Architecture",
     ],
     outcome: "Creative momentum supported by durable technical infrastructure.",
-  },
-];
-
-export const ENGAGEMENT_MODELS: EngagementModel[] = [
-  {
-    index: "01",
-    title: "FOCUSED SPRINT",
-    subtitle: "Single-Discipline Production or Build",
-    description:
-      "Designed for a clearly defined deliverable—whether a brand film, post-production package, flagship website, or scoped custom web application.",
-    scopeHighlights: [
-      "Clear milestone schedule",
-      "Creative Media OR Technology Solutions",
-      "Dedicated senior execution",
-    ],
-    topicValue: "Focused Sprint Inquiry",
-  },
-  {
-    index: "02",
-    title: "INTEGRATED TRAJECTORY",
-    subtitle: "Creative Media × Technology Solutions",
-    description:
-      "Our flagship engagement unifying visual storytelling, film production, and custom digital engineering into one coordinated launch.",
-    scopeHighlights: [
-      "Shared direction across film & code",
-      "Unified design & motion system",
-      "Full 4-stage execution",
-    ],
-    topicValue: "Creative × Technology",
-  },
-  {
-    index: "03",
-    title: "DEDICATED PARTNER",
-    subtitle: "Ongoing Creative & Engineering Retainer",
-    description:
-      "Continuous creative media output and evolving custom software development for teams scaling campaigns, products, and internal digital systems.",
-    scopeHighlights: [
-      "Ongoing editing, VFX & film cuts",
-      "Iterative software & platform builds",
-      "Priority advisory & roadmap alignment",
-    ],
-    topicValue: "Dedicated Partner Retainer",
   },
 ];
 

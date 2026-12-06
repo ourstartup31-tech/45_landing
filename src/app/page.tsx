@@ -5,7 +5,6 @@ import { DomainSection } from "@/components/DomainSection";
 import { SelectedWorkSection } from "@/components/SelectedWorkSection";
 import { IntersectionSection } from "@/components/IntersectionSection";
 import { ApproachSection } from "@/components/ApproachSection";
-import { EngagementSection } from "@/components/EngagementSection";
 import { AboutSection } from "@/components/AboutSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -23,7 +22,6 @@ export default function Home() {
           <SelectedWorkSection />
           <IntersectionSection />
           <ApproachSection />
-          <EngagementSection />
           <AboutSection />
           <FaqSection />
           <ContactSection />

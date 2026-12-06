@@ -1,14 +1,20 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ArrowUp } from "lucide-react";
 import { BrandMark } from "./TechnicalOverlay";
-import { useSite } from "./AnimationProvider";
 
 export function Footer() {
-  const { openDomainDrawer } = useSite();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const scrollTo = (id: string) => {
+    if (pathname !== "/") {
+      router.push(id === "hero" ? "/" : `/#${id}`);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -20,7 +26,9 @@ export function Footer() {
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--color-ivory)]/12">
           <div className="md:col-span-5 space-y-4">
-            <BrandMark inverted />
+            <Link href="/" aria-label="45 degrees home">
+              <BrandMark inverted />
+            </Link>
             <p className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--color-ivory)]/70">
               CREATIVE MEDIA × TECHNOLOGY SOLUTIONS
             </p>
@@ -39,14 +47,13 @@ export function Footer() {
                 { label: "Selected Work", id: "work" },
                 { label: "45° Intersection", id: "intersection" },
                 { label: "Our Approach", id: "approach" },
-                { label: "Engagement Models", id: "engage" },
                 { label: "About 45°", id: "about" },
                 { label: "Common Questions", id: "faq" },
                 { label: "Let's Connect", id: "contact" },
               ].map((link) => (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
+                    href={`/#${link.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       scrollTo(link.id);
@@ -65,20 +72,18 @@ export function Footer() {
               PRACTICE AREAS
             </p>
             <div className="space-y-2.5">
-              <button
-                type="button"
-                onClick={() => openDomainDrawer("creative")}
-                className="block text-left font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+              <Link
+                href="/domains/creative-media"
+                className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 01 / Creative Media &rarr;
-              </button>
-              <button
-                type="button"
-                onClick={() => openDomainDrawer("technology")}
-                className="block text-left font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+              </Link>
+              <Link
+                href="/domains/technology-solutions"
+                className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 02 / Technology Solutions &rarr;
-              </button>
+              </Link>
             </div>
           </div>
         </div>

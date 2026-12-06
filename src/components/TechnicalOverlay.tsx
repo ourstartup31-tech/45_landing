@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 
 interface CrosshairProps {
   className?: string;
@@ -61,9 +62,20 @@ export function BrandMark({
   inverted?: boolean;
   className?: string;
 }) {
-  const textColor = inverted
-    ? "text-[var(--color-ivory)]"
-    : "text-[var(--color-charcoal)]";
+  if (!inverted) {
+    return (
+      <span className={`inline-flex items-center select-none ${className}`}>
+        <Image
+          src="/images/45 Logo.png"
+          alt="45°"
+          width={926}
+          height={590}
+          priority
+          className="h-8 sm:h-9 w-auto object-contain mix-blend-multiply"
+        />
+      </span>
+    );
+  }
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
@@ -80,7 +92,7 @@ export function BrandMark({
           y="1"
           width="26"
           height="26"
-          stroke={inverted ? "rgba(243,229,213,0.3)" : "rgba(23,24,27,0.28)"}
+          stroke="rgba(243,229,213,0.3)"
           strokeWidth="1"
         />
         <line
@@ -93,9 +105,7 @@ export function BrandMark({
         />
         <circle cx="24" cy="4" r="1.8" fill="#B69553" />
       </svg>
-      <span
-        className={`font-display text-lg font-bold tracking-[-0.03em] leading-none ${textColor}`}
-      >
+      <span className="font-display text-lg font-bold tracking-[-0.03em] leading-none text-[var(--color-ivory)]">
         45<span className="text-[var(--color-gold)]">°</span>
       </span>
     </span>

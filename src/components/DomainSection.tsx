@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
@@ -10,7 +11,7 @@ import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
 
 export function DomainSection() {
-  const { prefersReducedMotion, openDomainDrawer } = useSite();
+  const { prefersReducedMotion } = useSite();
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -150,22 +151,14 @@ export function DomainSection() {
           data-domain-grid
           className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-0 items-stretch"
         >
-          {DOMAINS.map((domain, idx) => {
+          {DOMAINS.map((domain) => {
             const isCreative = domain.id === "creative";
             return (
-              <article
+              <Link
                 key={domain.id}
+                href={`/domains/${domain.slug}`}
                 data-domain-panel={domain.id}
-                onClick={() => openDomainDrawer(domain.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openDomainDrawer(domain.id);
-                  }
-                }}
-                className={`group relative min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] overflow-hidden cursor-pointer transition-transform duration-500 ease-out hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
+                className={`group relative block min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] overflow-hidden cursor-pointer transition-transform duration-500 ease-out hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
                   ? "domain-clip-creative bg-[var(--color-creative)] lg:-mr-[3.5%] z-10"
                   : "domain-clip-technology bg-[var(--color-technology)] lg:-ml-[3.5%] z-10"
                   }`}
@@ -256,11 +249,7 @@ export function DomainSection() {
                     </div>
                   </div>
                 </div>
-
-                <span className="sr-only">
-                  Open {domain.label} capabilities ({idx + 1})
-                </span>
-              </article>
+              </Link>
             );
           })}
         </div>
