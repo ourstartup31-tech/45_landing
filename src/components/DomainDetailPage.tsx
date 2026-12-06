@@ -95,7 +95,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={`object-cover ${
+                    className={`object-cover object-[center_36%] scale-[1.06] ${
                       isCreative
                         ? "photo-treatment-creative"
                         : "photo-treatment-tech"

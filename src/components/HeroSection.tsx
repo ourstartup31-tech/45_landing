@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { Play } from "lucide-react";
-import { CrosshairMarker } from "./TechnicalOverlay";
+import { BrushHighlightStroke, CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
 
 export function HeroSection() {
@@ -49,9 +49,9 @@ export function HeroSection() {
         )
         .fromTo(
           "[data-hero-panel='1']",
-          { clipPath: "polygon(66% 0%, 84% 0%, 84% 0%, 66% 0%)", opacity: 0.5 },
+          { clipPath: "polygon(62% 0%, 88% 0%, 88% 0%, 62% 0%)", opacity: 0.5 },
           {
-            clipPath: "polygon(66% 0%, 84% 0%, 56% 100%, 38% 100%)",
+            clipPath: "polygon(62% 0%, 88% 0%, 58% 100%, 32% 100%)",
             opacity: 1,
             duration: 1.0,
           },
@@ -59,9 +59,9 @@ export function HeroSection() {
         )
         .fromTo(
           "[data-hero-panel='2']",
-          { clipPath: "polygon(100% 9%, 100% 9%, 100% 100%, 100% 100%)", opacity: 0.5 },
+          { clipPath: "polygon(100% 8%, 100% 8%, 100% 100%, 100% 100%)", opacity: 0.5 },
           {
-            clipPath: "polygon(100% 9%, 100% 100%, 60% 100%)",
+            clipPath: "polygon(100% 8%, 100% 100%, 60% 100%)",
             opacity: 1,
             duration: 0.95,
           },
@@ -123,7 +123,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-24 pb-12 lg:py-0 flex items-center"
+      className="relative lg:min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-24 pb-10 lg:py-0 flex items-center"
     >
       <div
         data-hero-grid
@@ -167,74 +167,66 @@ export function HeroSection() {
         <div
           data-hero-panel="1"
           style={{
-            clipPath: "polygon(66% 0%, 84% 0%, 56% 100%, 38% 100%)",
+            clipPath: "polygon(62% 0%, 88% 0%, 58% 100%, 32% 100%)",
           }}
-          className="absolute inset-0 overflow-hidden bg-[#9B96A4]"
+          className="absolute inset-0 overflow-hidden bg-[#14161A]"
         >
           <div ref={layer1Ref} className="relative h-full w-full scale-[1.03]">
-            <div className="absolute top-0 left-[44%] w-[44%] h-[48%] overflow-hidden">
-              <Image
-                src="/images/hero-landscape.jpg"
-                alt="Atmospheric mountain ridge under twilight mist"
-                fill
-                priority
-                sizes="44vw"
-                className="object-cover object-[28%_44%] photo-treatment-creative"
-              />
-              <div className="absolute inset-0 bg-[var(--color-creative)]/45 mix-blend-color" />
-            </div>
-
             <div
-              className="absolute bottom-[4%] left-[37%] w-[48%] h-[72%] overflow-hidden"
+              className="absolute inset-y-0 left-[23%] w-[52%] overflow-hidden"
               style={{
                 maskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 24%, black 82%, transparent 100%)",
+                  "linear-gradient(to right, transparent 0%, black 10%, black 78%, transparent 100%), linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, black 24%, black 82%, transparent 100%)",
+                  "linear-gradient(to right, transparent 0%, black 10%, black 78%, transparent 100%), linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
               }}
             >
               <Image
-                src="/images/hero-camera.jpg"
-                alt="Professional cinema camera with anamorphic prime lens"
+                src="/images/hero2.png"
+                alt="Creative media studio with color grading monitor, anamorphic cinema lens, and brand typography grids"
                 fill
                 priority
-                sizes="48vw"
-                className="object-cover object-[42%_48%] photo-treatment-creative"
+                sizes="52vw"
+                className="object-cover object-[50%_50%] scale-[1.04] photo-treatment-creative"
               />
-              <div className="absolute inset-0 bg-[var(--color-creative)]/22 mix-blend-color" />
+              <div className="absolute inset-0 bg-[var(--color-creative)]/20 mix-blend-color" />
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-t from-[#A59FAA]/75 via-[#A59FAA]/25 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-[20%] bg-gradient-to-t from-[#14161A]/65 via-[#14161A]/20 to-transparent" />
           </div>
         </div>
 
         <div
           data-hero-panel="2"
           style={{
-            clipPath: "polygon(100% 9%, 100% 100%, 60% 100%)",
+            clipPath: "polygon(100% 8%, 100% 100%, 60% 100%)",
           }}
-          className="absolute inset-0 overflow-hidden bg-[#48576D] z-10"
+          className="absolute inset-0 overflow-hidden bg-[#18202B] z-10"
         >
           <div ref={layer2Ref} className="relative h-full w-full scale-[1.03]">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#627999] via-[#48576D] to-[#263345]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#3A4A60] via-[#222B38] to-[#131820]" />
             <div
-              className="absolute bottom-0 right-0 w-[44%] h-[88%] overflow-hidden"
+              className="absolute bottom-0 right-[-2%] w-[44%] h-[82%] overflow-hidden"
               style={{
                 maskImage:
-                  "radial-gradient(ellipse 84% 78% at 62% 62%, black 46%, transparent 96%)",
+                  "linear-gradient(to right, transparent 0%, black 14%, black 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 100%)",
                 WebkitMaskImage:
-                  "radial-gradient(ellipse 84% 78% at 62% 62%, black 46%, transparent 96%)",
+                  "linear-gradient(to right, transparent 0%, black 14%, black 100%), linear-gradient(to bottom, transparent 0%, black 14%, black 100%)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
               }}
             >
               <Image
-                src="/images/hero-laptop.jpg"
-                alt="Minimalist laptop displaying architectural digital interface"
+                src="/images/hero1.png"
+                alt="Minimalist laptop displaying custom analytics and workflow engineering dashboard"
                 fill
                 priority
                 sizes="44vw"
-                className="object-cover object-center photo-treatment-tech"
+                className="object-cover object-[54%_45%] scale-[1.03] photo-treatment-tech"
               />
-              <div className="absolute inset-0 bg-[var(--color-technology)]/35 mix-blend-color" />
+              <div className="absolute inset-0 bg-[var(--color-technology)]/26 mix-blend-color" />
             </div>
           </div>
         </div>
@@ -295,10 +287,13 @@ export function HeroSection() {
         data-hero-fade
         className="pointer-events-none absolute top-24 left-10 z-20 hidden lg:flex items-center gap-3"
       >
-        <CrosshairMarker
-          variant="dark"
-          label="Creative Media × Technology Solutions"
-        />
+        <CrosshairMarker variant="gold" size={14} />
+        <span className="relative inline-block px-3 py-1">
+          <BrushHighlightStroke className="absolute -inset-x-2 -inset-y-1 z-0 h-[calc(100%+8px)] w-[calc(100%+16px)]" />
+          <span className="relative z-10 font-mono text-[14px] font-medium tracking-[0.17em] uppercase text-[var(--color-charcoal)]">
+            Creative Media × Technology Solutions
+          </span>
+        </span>
       </div>
 
       <div
@@ -321,34 +316,54 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-30 mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-6">
-          <div className="lg:col-span-6 relative z-30 pt-4 lg:pt-0">
-            <div data-hero-fade className="mb-4 flex lg:hidden items-center">
-              <CrosshairMarker
-                variant="dark"
-                label="Creative Media × Technology Solutions"
-              />
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-6">
+          <div className="lg:col-span-6 relative z-30 pt-2 lg:pt-0">
+            <div data-hero-fade className="mb-4 flex lg:hidden items-center gap-2.5">
+              <CrosshairMarker variant="gold" size={13} />
+              <span className="relative inline-block px-2.5 py-0.5">
+                <BrushHighlightStroke className="absolute -inset-x-1.5 -inset-y-1 z-0 h-[calc(100%+8px)] w-[calc(100%+12px)]" />
+                <span className="relative z-10 font-mono text-[12px] sm:text-[13px] font-medium tracking-[0.14em] uppercase text-[var(--color-charcoal)]">
+                  Creative Media × Technology
+                </span>
+              </span>
             </div>
 
-            <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.95] text-[clamp(2.35rem,4.5vw,4.25rem)]">
-              <span className="block overflow-hidden pb-1">
-                <span data-hero-line className="block">
-                  IDEAS NEED
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span data-hero-line className="block">
-                  THE RIGHT
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span data-hero-line className="block">
-                  TRAJECTORY<span className="text-[var(--color-gold)]">.</span>
-                </span>
-              </span>
-            </h1>
+            <div className="relative">
+              <div
+                data-hero-fade
+                className="pointer-events-none absolute -left-6 sm:-left-10 -top-8 sm:-top-12 z-0 select-none opacity-[0.08]"
+                aria-hidden="true"
+              >
+                <Image
+                  src="/images/45 Logo.png"
+                  alt=""
+                  width={1492}
+                  height={708}
+                  priority
+                  className="w-[320px] sm:w-[420px] lg:w-[560px] h-auto object-contain"
+                />
+              </div>
 
-            <div data-hero-fade className="mt-9 flex items-center gap-5">
+              <h1 className="relative z-10 font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.95] text-[clamp(2.1rem,8.8vw,3.1rem)] lg:text-[clamp(2.35rem,4.5vw,4.25rem)]">
+                <span className="block overflow-hidden pb-1">
+                  <span data-hero-line className="block">
+                    IDEAS NEED
+                  </span>
+                </span>
+                <span className="block overflow-hidden pb-1">
+                  <span data-hero-line className="block">
+                    THE RIGHT
+                  </span>
+                </span>
+                <span className="block overflow-hidden pb-1">
+                  <span data-hero-line className="block">
+                    TRAJECTORY<span className="text-[var(--color-gold)]">.</span>
+                  </span>
+                </span>
+              </h1>
+            </div>
+
+            <div data-hero-fade className="mt-6 lg:mt-9 flex items-center gap-5">
               <button
                 type="button"
                 onClick={openApproachModal}
@@ -388,64 +403,70 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="lg:hidden relative h-[360px] sm:h-[440px] w-full overflow-hidden border border-[var(--color-charcoal)]/12">
+          <div
+            data-hero-fade
+            className="lg:hidden relative h-[280px] sm:h-[360px] w-full overflow-hidden bg-[var(--color-charcoal)]"
+          >
             <div
               style={{
-                clipPath: "polygon(24% 0%, 58% 0%, 34% 100%, 0% 100%)",
+                clipPath: "polygon(0 0, 56% 0, 44% 100%, 0 100%)",
               }}
-              className="absolute inset-0 z-10 overflow-hidden bg-[var(--color-charcoal)]"
+              className="absolute inset-0 z-10 overflow-hidden bg-[#14161A]"
             >
-              <Image
-                src="/images/hero-camera.jpg"
-                alt="Professional cinema camera with anamorphic prime lens"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover photo-treatment-creative"
-              />
-              <div className="absolute inset-0 bg-[var(--color-creative)]/25 mix-blend-color" />
+              <div className="relative h-full w-[52%] -translate-x-[6%]">
+                <Image
+                  src="/images/hero2.png"
+                  alt="Creative media studio with color grading monitor, anamorphic cinema lens, and brand typography grids"
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 55vw, 1px"
+                  className="object-cover object-center scale-[1.06] photo-treatment-creative"
+                />
+              </div>
+              <div className="absolute inset-0 bg-[var(--color-creative)]/22 mix-blend-color" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-charcoal)]/80 via-transparent to-transparent" />
             </div>
 
             <div
               style={{
-                clipPath: "polygon(100% 12%, 100% 100%, 42% 100%)",
+                clipPath: "polygon(56% 0, 100% 0, 100% 100%, 44% 100%)",
               }}
-              className="absolute inset-0 z-10 overflow-hidden bg-[var(--color-technology)]"
+              className="absolute inset-0 z-10 overflow-hidden bg-[#18202B]"
             >
-              <Image
-                src="/images/hero-laptop.jpg"
-                alt="Minimalist laptop displaying architectural digital interface"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover photo-treatment-tech"
-              />
-              <div className="absolute inset-0 bg-[var(--color-technology)]/38 mix-blend-color" />
+              <div className="ml-auto relative h-full w-[58%] translate-x-[4%]">
+                <Image
+                  src="/images/hero1.png"
+                  alt="Minimalist laptop displaying custom analytics and workflow engineering dashboard"
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 58vw, 1px"
+                  className="object-cover object-[54%_44%] scale-[1.03] photo-treatment-tech"
+                />
+              </div>
+              <div className="absolute inset-0 bg-[var(--color-technology)]/35 mix-blend-color" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/85 via-transparent to-transparent" />
             </div>
 
             <svg
-              className="pointer-events-none absolute inset-0 h-full w-full z-[5]"
-              viewBox="0 0 400 360"
+              className="pointer-events-none absolute inset-0 h-full w-full z-20"
+              viewBox="0 0 100 100"
               preserveAspectRatio="none"
               aria-hidden="true"
             >
               <line
-                data-hero-trajectory
-                x1="0"
-                y1="360"
-                x2="400"
-                y2="43"
-                stroke="#B69553"
-                strokeWidth="1.6"
-                strokeDasharray="1800"
-                strokeDashoffset="0"
+                x1="56"
+                y1="0"
+                x2="44"
+                y2="100"
+                stroke="#C8A763"
+                strokeWidth="0.6"
               />
             </svg>
 
-            <span className="absolute top-4 right-4 z-30 bg-[var(--color-ivory)]/92 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--color-charcoal)]">
+            <span className="absolute bottom-3 left-3.5 z-30 font-mono text-[9px] tracking-[0.16em] uppercase text-[var(--color-ivory)]/90">
               CREATIVE MEDIA
             </span>
-            <span className="absolute bottom-4 right-4 z-30 bg-[var(--color-ink)]/90 px-2.5 py-1 font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--color-ivory)]">
+            <span className="absolute bottom-3 right-3.5 z-30 font-mono text-[9px] tracking-[0.16em] uppercase text-[var(--color-ivory)]/90 text-right">
               TECHNOLOGY SOLUTIONS
             </span>
           </div>

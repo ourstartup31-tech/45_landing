@@ -175,7 +175,7 @@ export function DomainSection() {
                     alt={domain.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 52vw"
-                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${isCreative
+                    className={`object-cover object-[center_36%] transition-transform duration-700 ease-out group-hover:scale-105 ${isCreative
                       ? "photo-treatment-creative"
                       : "photo-treatment-tech"
                       }`}

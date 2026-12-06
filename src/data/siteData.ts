@@ -55,9 +55,9 @@ export const DOMAINS: DomainItem[] = [
     description:
       "We create visual experiences through storytelling, editing, production and creative execution.",
     cta: "Explore Creative Media",
-    image: "/images/domain-creative.jpg",
+    image: "/images/Domain1.png",
     imageAlt:
-      "Cinematographer operating a matte-black cinema camera rig in an architectural studio",
+      "Cinematographer operating a cinema camera rig alongside a color grading and brand design workstation",
     accentColor: "#A19FA9",
     services: [
       "Professional video editing",
@@ -117,9 +117,9 @@ export const DOMAINS: DomainItem[] = [
     description:
       "We design and develop websites, applications and custom software solutions around real business requirements.",
     cta: "Explore Technology Solutions",
-    image: "/images/domain-technology.jpg",
+    image: "/images/Domain 2.png",
     imageAlt:
-      "Minimalist steel and glass technology laboratory with architectural grid reflections",
+      "Software engineers collaborating over system architecture and analytics dual monitors in a glass-walled studio",
     accentColor: "#48576D",
     services: [
       "Website design and development",
