@@ -9,6 +9,7 @@ import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
+import { IntroSplash } from "@/components/IntroSplash";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full bg-[var(--color-ivory)] text-[var(--color-charcoal)] font-sans selection:bg-[var(--color-gold)] selection:text-[var(--color-charcoal)]">
+        <IntroSplash />
         {children}
       </body>
     </html>

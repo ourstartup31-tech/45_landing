@@ -384,7 +384,7 @@ export function InteractiveModals() {
                       <button
                         type="button"
                         onClick={() => navigateToWorkWithFilter(activeDomain.label)}
-                        className="cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 border border-[var(--color-charcoal)] px-5 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
+                        className="btn-trapezium cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 bg-[var(--color-paper)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
                       >
                         <span>View Related Work</span>
                         <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -392,7 +392,7 @@ export function InteractiveModals() {
                       <button
                         type="button"
                         onClick={() => openContactDrawer(activeDomain.label)}
-                        className="cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-5 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                        className="btn-trapezium cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                       >
                         <span>Discuss Project</span>
                         <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -502,7 +502,7 @@ export function InteractiveModals() {
                         setBrief("");
                         handleCloseContact();
                       }}
-                      className="mt-7 border border-[var(--color-ivory)]/25 px-5 py-2.5 font-mono text-xs tracking-[0.18em] uppercase hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+                      className="btn-trapezium mt-7 bg-[var(--color-gold)] px-7 py-3 font-mono text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
                     >
                       Return to 45°
                     </button>
@@ -631,7 +631,7 @@ export function InteractiveModals() {
 
                       <button
                         type="submit"
-                        className="cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
+                        className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-8 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
                       >
                         <span>Send Trajectory Brief</span>
                         <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

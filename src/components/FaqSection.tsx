@@ -52,10 +52,10 @@ export function FaqSection() {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Creative × Technology")}
-                className="cta-arrow-trigger inline-flex items-center gap-2.5 border border-[var(--color-charcoal)] px-5 py-3 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
+                className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
               >
                 <span>Ask Directly</span>
-                <ArrowUpRight className="cta-arrow-icon h-4 w-4 text-[var(--color-gold)]" />
+                <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
               </button>
             </div>
           </div>

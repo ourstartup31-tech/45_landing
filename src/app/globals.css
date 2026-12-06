@@ -183,6 +183,10 @@ section[id] {
   transform: translate(3px, -3px);
 }
 
+.btn-trapezium {
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

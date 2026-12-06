@@ -125,7 +125,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => openContactDrawer("Creative × Technology")}
-                  className="cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-7 py-4 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
+                  className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
                 >
                   <span>Start a Conversation</span>
                   <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

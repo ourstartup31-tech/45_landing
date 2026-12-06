@@ -243,7 +243,7 @@ export function DomainSection() {
                       {domain.description}
                     </p>
 
-                    <div className="mt-7 inline-flex items-center gap-3.5 border border-[var(--color-gold)] bg-[var(--color-gold)] px-6 py-3.5 font-sans text-xs sm:text-[13px] font-bold tracking-[0.15em] uppercase text-[var(--color-charcoal)] shadow-[0_10px_28px_-6px_rgba(182,149,83,0.5)] transition-all duration-300 group-hover:bg-[var(--color-ivory)] group-hover:border-[var(--color-ivory)] group-hover:shadow-[0_14px_32px_-6px_rgba(243,229,213,0.45)]">
+                    <div className="btn-trapezium mt-7 inline-flex items-center gap-3.5 bg-[var(--color-gold)] px-8 py-3.5 font-sans text-xs sm:text-[13px] font-bold tracking-[0.15em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
                       <span>{domain.cta}</span>
                       <span className="inline-flex h-6 w-6 items-center justify-center bg-[var(--color-charcoal)] text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-3.5 w-3.5" />

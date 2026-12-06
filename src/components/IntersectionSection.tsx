@@ -252,7 +252,7 @@ export function IntersectionSection() {
                 <button
                   type="button"
                   onClick={() => openContactDrawer("Creative × Technology")}
-                  className="cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-5 py-3 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
+                  className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
                 >
                   <span>Scope This Build</span>
                   <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

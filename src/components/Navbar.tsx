@@ -120,10 +120,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => openContactDrawer("Creative × Technology")}
-              style={{
-                clipPath: "polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%)",
-              }}
-              className="cta-arrow-trigger hidden sm:inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] cursor-pointer"
+              className="btn-trapezium cta-arrow-trigger hidden sm:inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] cursor-pointer"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />
@@ -204,7 +201,7 @@ export function Navbar() {
                   setMobileOpen(false);
                   openContactDrawer("Creative × Technology");
                 }}
-                className="w-full flex items-center justify-center gap-2 bg-[var(--color-gold)] px-5 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] cursor-pointer"
+                className="btn-trapezium w-full flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />

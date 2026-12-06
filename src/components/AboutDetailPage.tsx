@@ -72,7 +72,7 @@ function AboutDetailContent() {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Creative × Technology")}
-                className="cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-7 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

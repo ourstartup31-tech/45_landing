@@ -71,7 +71,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   <button
                     type="button"
                     onClick={() => openContactDrawer(domain.label)}
-                    className="cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-6 py-3.5 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                   >
                     <span>Discuss {domain.label}</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -79,10 +79,10 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
 
                   <Link
                     href={`/domains/${otherDomain.slug}`}
-                    className="cta-arrow-trigger inline-flex items-center gap-2 border border-[var(--color-charcoal)]/30 px-5 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] transition-colors"
+                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-paper)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors"
                   >
                     <span>Switch to {otherDomain.index}</span>
-                    <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5 text-[var(--color-gold)]" />
+                    <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
