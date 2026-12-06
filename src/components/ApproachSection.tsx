@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { APPROACH_STAGES } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
+import { handleTiltLeave, handleTiltMove } from "@/lib/tilt3d";
 
 interface BlueprintGeometry {
   width: number;
@@ -14,23 +15,73 @@ interface BlueprintGeometry {
   y1: number;
   x2: number;
   y2: number;
+  curvePath: string;
   nodes: Array<{ x: number; y: number; cardTop: number }>;
 }
 
-const DEFAULT_GEOMETRY: BlueprintGeometry = {
-  width: 1320,
-  height: 520,
-  x1: 20,
-  y1: 280,
-  x2: 1300,
-  y2: 4,
-  nodes: [
-    { x: 155, y: 251, cardTop: 280 },
-    { x: 492, y: 179, cardTop: 208 },
-    { x: 828, y: 106, cardTop: 135 },
-    { x: 1165, y: 34, cardTop: 63 },
-  ],
-};
+function buildExponentialCurve(
+  width: number,
+  height: number,
+  x1: number,
+  x2: number,
+  first: { x: number; y: number; cardTop: number },
+  last: { x: number; y: number; cardTop: number },
+  measured: Array<{ x: number; y: number; cardTop: number }>
+): BlueprintGeometry {
+  const k = 3.4;
+  const span = Math.max(1, x2 - x1);
+  const t0 = (first.x - x1) / span;
+  const t3 = (last.x - x1) / span;
+  const e0 = Math.exp(k * t0) - 1;
+  const e3 = Math.exp(k * t3) - 1;
+  const denom = Math.max(0.0001, e3 - e0);
+
+  const yAtX = (x: number) => {
+    const t = (x - x1) / span;
+    const ratio = (Math.exp(k * t) - 1 - e0) / denom;
+    return first.y + (last.y - first.y) * ratio;
+  };
+
+  const steps = 72;
+  const points: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const x = x1 + (span * i) / steps;
+    const y = yAtX(x);
+    points.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+
+  return {
+    width,
+    height,
+    x1,
+    y1: yAtX(x1),
+    x2,
+    y2: yAtX(x2),
+    curvePath: points.join(" "),
+    nodes: measured.map((pt) => ({
+      x: pt.x,
+      y: yAtX(pt.x),
+      cardTop: pt.cardTop,
+    })),
+  };
+}
+
+const DEFAULT_NODES = [
+  { x: 155, y: 352, cardTop: 376 },
+  { x: 492, y: 328, cardTop: 352 },
+  { x: 828, y: 269, cardTop: 293 },
+  { x: 1165, y: 128, cardTop: 152 },
+];
+
+const DEFAULT_GEOMETRY: BlueprintGeometry = buildExponentialCurve(
+  1320,
+  620,
+  16,
+  1304,
+  DEFAULT_NODES[0],
+  DEFAULT_NODES[3],
+  DEFAULT_NODES
+);
 
 export function ApproachSection() {
   const { prefersReducedMotion } = useSite();
@@ -38,7 +89,8 @@ export function ApproachSection() {
   const areaRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const lineRef = useRef<SVGLineElement>(null);
+  const lineRef = useRef<SVGPathElement>(null);
+  const progressRef = useRef(0);
   const [activeStageIndex, setActiveStageIndex] = useState(0);
   const [geometry, setGeometry] = useState<BlueprintGeometry>(DEFAULT_GEOMETRY);
   const displayedStageIndex = prefersReducedMotion ? 3 : activeStageIndex;
@@ -61,29 +113,19 @@ export function ApproachSection() {
           if (!card) return null;
           const x = gridOffsetLeft + card.offsetLeft + card.offsetWidth / 2;
           const cardTop = gridOffsetTop + card.offsetTop;
-          return { x, y: cardTop - 28, cardTop };
+          return { x, y: cardTop - 24, cardTop };
         })
         .filter((item): item is { x: number; y: number; cardTop: number } => item !== null);
 
       if (measured.length === 4) {
         const first = measured[0];
         const last = measured[3];
-        const dx = last.x - first.x;
-        const slope = dx !== 0 ? (last.y - first.y) / dx : 0;
         const x1 = 16;
         const x2 = width - 16;
-        const y1 = first.y + slope * (x1 - first.x);
-        const y2 = first.y + slope * (x2 - first.x);
 
-        setGeometry({
-          width,
-          height,
-          x1,
-          y1,
-          x2,
-          y2,
-          nodes: measured,
-        });
+        setGeometry(
+          buildExponentialCurve(width, height, x1, x2, first, last, measured)
+        );
       }
     };
 
@@ -95,31 +137,45 @@ export function ApproachSection() {
   }, []);
 
   useEffect(() => {
+    const line = lineRef.current;
+    if (!line) return;
+    const totalLength = line.getTotalLength();
+    if (!totalLength) return;
+    const p = prefersReducedMotion ? 1 : progressRef.current;
+    line.style.strokeDasharray = `${totalLength}`;
+    line.style.strokeDashoffset = `${totalLength * (1 - p)}`;
+  }, [geometry.curvePath, prefersReducedMotion]);
+
+  useEffect(() => {
     const section = sectionRef.current;
     const line = lineRef.current;
     if (!section || !line || prefersReducedMotion) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const ctx = gsap.context(() => {
-      const length = 1800;
-      gsap.set(line, { strokeDasharray: length, strokeDashoffset: length });
+    const applyProgress = (p: number) => {
+      progressRef.current = p;
+      const totalLength = line.getTotalLength();
+      if (totalLength) {
+        line.style.strokeDasharray = `${totalLength}`;
+        line.style.strokeDashoffset = `${totalLength * (1 - p)}`;
+      }
+      if (p >= 0.78) setActiveStageIndex(3);
+      else if (p >= 0.52) setActiveStageIndex(2);
+      else if (p >= 0.25) setActiveStageIndex(1);
+      else setActiveStageIndex(0);
+    };
 
-      gsap.to(line, {
-        strokeDashoffset: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "[data-blueprint-stage-area]",
-          start: "top 75%",
-          end: "bottom 55%",
-          scrub: 0.65,
-          onUpdate: (self) => {
-            const p = self.progress;
-            if (p >= 0.78) setActiveStageIndex(3);
-            else if (p >= 0.52) setActiveStageIndex(2);
-            else if (p >= 0.25) setActiveStageIndex(1);
-            else setActiveStageIndex(0);
-          },
+    const ctx = gsap.context(() => {
+      applyProgress(0.18);
+
+      ScrollTrigger.create({
+        trigger: "[data-blueprint-stage-area]",
+        start: "top 82%",
+        end: "center 48%",
+        scrub: 0.45,
+        onUpdate: (self) => {
+          applyProgress(Math.max(0.18, self.progress));
         },
       });
 
@@ -186,7 +242,7 @@ export function ApproachSection() {
         <div
           ref={areaRef}
           data-blueprint-stage-area
-          className="relative mt-10 lg:mt-6 pt-12 pb-8"
+          className="relative mt-10 lg:mt-6 pt-20 pb-8"
         >
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full hidden lg:block"
@@ -194,13 +250,11 @@ export function ApproachSection() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <line
-              x1={geometry.x1}
-              y1={geometry.y1}
-              x2={geometry.x2}
-              y2={geometry.y2}
-              stroke="rgba(243,229,213,0.22)"
-              strokeWidth="1"
+            <path
+              d={geometry.curvePath}
+              fill="none"
+              stroke="rgba(243,229,213,0.28)"
+              strokeWidth="1.2"
               strokeDasharray="6 6"
             />
             <line
@@ -208,53 +262,45 @@ export function ApproachSection() {
               y1={geometry.y1}
               x2={geometry.x2}
               y2={geometry.y1}
-              stroke="rgba(243,229,213,0.16)"
+              stroke="rgba(243,229,213,0.2)"
               strokeWidth="1"
             />
             <line
-              x1={geometry.x2}
-              y1={geometry.y1}
-              x2={geometry.x2}
-              y2={geometry.y2}
-              stroke="rgba(243,229,213,0.16)"
+              x1={geometry.x1}
+              y1={geometry.y2}
+              x2={geometry.x1}
+              y2={geometry.y1}
+              stroke="rgba(243,229,213,0.2)"
               strokeWidth="1"
             />
-            <path
-              d={`M ${geometry.x1 + 56} ${geometry.y1} A 56 56 0 0 0 ${geometry.x1 + 48} ${geometry.y1 - 24}`}
-              fill="none"
-              stroke="#C8A763"
-              strokeWidth="1.2"
-              opacity="0.7"
-            />
             {geometry.nodes.map((pt, i) => (
-              <g key={i} opacity={i <= displayedStageIndex ? 1 : 0.35}>
+              <g key={i} opacity={i <= displayedStageIndex ? 1 : 0.45}>
                 <line
                   x1={pt.x}
                   y1={pt.y}
                   x2={pt.x}
                   y2={pt.cardTop}
                   stroke="#C8A763"
-                  strokeWidth="1.1"
+                  strokeWidth="1.2"
                   strokeDasharray="3 3"
                 />
                 <circle
                   cx={pt.x}
                   cy={pt.y}
-                  r={i === displayedStageIndex ? 5.5 : 3.5}
+                  r={i === displayedStageIndex ? 5.5 : 3.8}
                   fill={i <= displayedStageIndex ? "#C8A763" : "#48576D"}
                   stroke="#F3E5D5"
-                  strokeWidth="1.2"
+                  strokeWidth="1.4"
                 />
               </g>
             ))}
-            <line
+            <path
               ref={lineRef}
-              x1={geometry.x1}
-              y1={geometry.y1}
-              x2={geometry.x2}
-              y2={geometry.y2}
+              d={geometry.curvePath}
+              fill="none"
               stroke="#C8A763"
-              strokeWidth="2.4"
+              strokeWidth="3"
+              strokeLinecap="round"
             />
           </svg>
 
@@ -268,12 +314,12 @@ export function ApproachSection() {
 
               const offsetClass =
                 idx === 0
-                  ? "lg:mt-56"
+                  ? "lg:mt-[296px]"
                   : idx === 1
-                    ? "lg:mt-38"
+                    ? "lg:mt-[272px]"
                     : idx === 2
-                      ? "lg:mt-20"
-                      : "lg:mt-2";
+                      ? "lg:mt-[213px]"
+                      : "lg:mt-[72px]";
 
               return (
                 <div
@@ -283,6 +329,8 @@ export function ApproachSection() {
                   }}
                   data-approach-card
                   onMouseEnter={() => setActiveStageIndex(idx)}
+                  onMouseMove={(e) => handleTiltMove(e, !prefersReducedMotion, 3.5)}
+                  onMouseLeave={handleTiltLeave}
                   onClick={() => setActiveStageIndex(idx)}
                   role="button"
                   tabIndex={0}
@@ -292,7 +340,7 @@ export function ApproachSection() {
                       setActiveStageIndex(idx);
                     }
                   }}
-                  className={`group relative border bg-[var(--color-ivory)]/96 backdrop-blur-sm p-6 sm:p-7 transition-all duration-500 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] overflow-hidden ${offsetClass} ${isCurrent
+                  className={`card-3d group relative border bg-[var(--color-ivory)]/96 backdrop-blur-sm p-6 sm:p-7 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] overflow-hidden ${offsetClass} ${isCurrent
                     ? "border-[var(--color-gold)] shadow-[0_20px_48px_rgba(23,24,27,0.28)]"
                     : isActive
                       ? "border-[var(--color-ivory)]/60"

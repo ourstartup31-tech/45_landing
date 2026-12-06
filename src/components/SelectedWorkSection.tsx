@@ -10,6 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite, type WorkFilter } from "./AnimationProvider";
+import { handleTiltLeave, handleTiltMove } from "@/lib/tilt3d";
 
 const FILTERS: WorkFilter[] = ["ALL", "CREATIVE MEDIA", "TECHNOLOGY SOLUTIONS"];
 
@@ -237,11 +238,13 @@ export function SelectedWorkSection() {
                     className="block cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
                   >
                   <div
+                    onMouseMove={(e) => handleTiltMove(e, !prefersReducedMotion, 3.5)}
+                    onMouseLeave={handleTiltLeave}
                     style={{
                       clipPath:
                         "polygon(0 0, 86% 0, 100% 11%, 100% 100%, 0 100%)",
                     }}
-                    className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-ink)]"
+                    className="card-3d relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-ink)]"
                   >
                     <Image
                       src={project.image}

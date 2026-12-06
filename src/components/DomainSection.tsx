@@ -9,6 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DOMAINS } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
+import { handleTiltLeave, handleTiltMove } from "@/lib/tilt3d";
 
 export function DomainSection() {
   const { prefersReducedMotion } = useSite();
@@ -158,7 +159,9 @@ export function DomainSection() {
                 key={domain.id}
                 href={`/domains/${domain.slug}`}
                 data-domain-panel={domain.id}
-                className={`group relative block min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] overflow-hidden cursor-pointer transition-transform duration-500 ease-out hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
+                onMouseMove={(e) => handleTiltMove(e, !prefersReducedMotion, 2)}
+                onMouseLeave={handleTiltLeave}
+                className={`card-3d group relative block min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] overflow-hidden cursor-pointer hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
                   ? "domain-clip-creative bg-[var(--color-creative)] lg:-mr-[3.5%] z-10"
                   : "domain-clip-technology bg-[var(--color-technology)] lg:-ml-[3.5%] z-10"
                   }`}

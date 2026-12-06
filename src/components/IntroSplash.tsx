@@ -37,14 +37,17 @@ export function IntroSplash() {
           className="fixed inset-0 z-[9999] bg-[var(--color-ivory)] select-none"
           aria-hidden="true"
         >
-          <div className="paper-grain flex h-full w-full items-center justify-center">
+          <div
+            style={{ perspective: "960px" }}
+            className="paper-grain flex h-full w-full items-center justify-center"
+          >
             <div className="pointer-events-none absolute inset-0 architectural-grid opacity-70" />
 
             <motion.div
-              initial={{ opacity: 1, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 1, scale: 0.93, rotateX: 12 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 0 }}
+              exit={{ opacity: 0, scale: 1.03, rotateX: -6 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 px-6"
             >
               <Image
@@ -54,7 +57,7 @@ export function IntroSplash() {
                 height={708}
                 priority
                 unoptimized
-                className="w-[240px] sm:w-[320px] md:w-[380px] h-auto object-contain"
+                className="w-[240px] sm:w-[320px] md:w-[380px] h-auto object-contain drop-shadow-[0_14px_22px_rgba(23,24,27,0.12)]"
               />
             </motion.div>
           </div>
