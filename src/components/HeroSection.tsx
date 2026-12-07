@@ -49,9 +49,9 @@ export function HeroSection() {
         )
         .fromTo(
           "[data-hero-panel='1']",
-          { clipPath: "polygon(62% 0%, 88% 0%, 88% 0%, 62% 0%)", opacity: 0.5 },
+          { clipPath: "polygon(66% 0%, 90% 0%, 90% 0%, 66% 0%)", opacity: 0.5 },
           {
-            clipPath: "polygon(62% 0%, 88% 0%, 58% 100%, 32% 100%)",
+            clipPath: "polygon(66% 0%, 90% 0%, 60% 100%, 36% 100%)",
             opacity: 1,
             duration: 1.0,
           },
@@ -59,9 +59,9 @@ export function HeroSection() {
         )
         .fromTo(
           "[data-hero-panel='2']",
-          { clipPath: "polygon(100% 8%, 100% 8%, 100% 100%, 100% 100%)", opacity: 0.5 },
+          { clipPath: "polygon(100% 12%, 100% 12%, 100% 100%, 100% 100%)", opacity: 0.5 },
           {
-            clipPath: "polygon(100% 8%, 100% 100%, 60% 100%)",
+            clipPath: "polygon(100% 12%, 100% 100%, 63% 100%)",
             opacity: 1,
             duration: 0.95,
           },
@@ -167,18 +167,18 @@ export function HeroSection() {
         <div
           data-hero-panel="1"
           style={{
-            clipPath: "polygon(62% 0%, 88% 0%, 58% 100%, 32% 100%)",
+            clipPath: "polygon(66% 0%, 90% 0%, 60% 100%, 36% 100%)",
           }}
           className="absolute inset-0 overflow-hidden bg-[#14161A]"
         >
           <div ref={layer1Ref} className="relative h-full w-full scale-[1.03]">
             <div
-              className="absolute inset-y-0 left-[23%] w-[52%] overflow-hidden"
+              className="absolute inset-y-0 left-[24%] w-[56%] overflow-hidden"
               style={{
                 maskImage:
-                  "linear-gradient(to right, transparent 0%, black 10%, black 78%, transparent 100%), linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
+                  "linear-gradient(to right, transparent 0%, black 10%, black 84%, transparent 100%), linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, black 10%, black 78%, transparent 100%), linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
+                  "linear-gradient(to right, transparent 0%, black 10%, black 84%, transparent 100%), linear-gradient(to bottom, black 0%, black 88%, transparent 100%)",
                 maskComposite: "intersect",
                 WebkitMaskComposite: "source-in",
               }}
@@ -188,8 +188,8 @@ export function HeroSection() {
                 alt="Creative media studio with color grading monitor, anamorphic cinema lens, and brand typography grids"
                 fill
                 priority
-                sizes="52vw"
-                className="object-cover object-[50%_50%] scale-[1.04] photo-treatment-creative"
+                sizes="56vw"
+                className="object-cover object-[50%_50%] scale-[1.03] photo-treatment-creative"
               />
               <div className="absolute inset-0 bg-[var(--color-creative)]/20 mix-blend-color" />
             </div>
@@ -201,7 +201,7 @@ export function HeroSection() {
         <div
           data-hero-panel="2"
           style={{
-            clipPath: "polygon(100% 8%, 100% 100%, 60% 100%)",
+            clipPath: "polygon(100% 12%, 100% 100%, 63% 100%)",
           }}
           className="absolute inset-0 overflow-hidden bg-[#18202B] z-10"
         >
@@ -331,7 +331,7 @@ export function HeroSection() {
             <div className="relative">
               <div
                 data-hero-fade
-                className="pointer-events-none absolute -left-6 sm:-left-10 -top-8 sm:-top-12 z-0 select-none opacity-[0.08]"
+                className="pointer-events-none absolute -left-28 sm:-left-40 lg:-left-52 top-2 sm:top-4 lg:top-6 z-0 select-none"
                 aria-hidden="true"
               >
                 <Image
@@ -340,7 +340,7 @@ export function HeroSection() {
                   width={1492}
                   height={708}
                   priority
-                  className="w-[320px] sm:w-[420px] lg:w-[560px] h-auto object-contain"
+                  className="w-[540px] sm:w-[720px] lg:w-[960px] max-w-none h-auto object-contain opacity-[0.07]"
                 />
               </div>
 
