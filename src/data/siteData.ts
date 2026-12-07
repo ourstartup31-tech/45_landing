@@ -400,7 +400,7 @@ export const APPROACH_STAGES: ApproachStage[] = [
       "We examine business objectives, audience nuance, technical constraints and creative opportunity from every vantage point before making a mark.",
     degree: "11.25°",
     coordinate: "AXIS 01 / DISCOVERY",
-    image: "/images/stage-01-study.jpg",
+    image: "/images/approach-01-study.jpg",
     imageAlt:
       "Two strategists collaborating at an oak studio table with handwritten discovery notes, printed research sheets, camera lens, and laptop in natural window light",
   },
@@ -412,7 +412,7 @@ export const APPROACH_STAGES: ApproachStage[] = [
       "We establish the narrative spine, visual grammar and system architecture—filtering noise until a clear 45° trajectory emerges.",
     degree: "22.50°",
     coordinate: "AXIS 02 / DIRECTION",
-    image: "/images/stage-02-shape.jpg",
+    image: "/images/approach-02-shape.jpg",
     imageAlt:
       "Warm oak studio desk and linen moodboard featuring printed storyboard frames, tactile fabric swatches, and a hand-drawn system architecture flow diagram",
   },
@@ -424,7 +424,7 @@ export const APPROACH_STAGES: ApproachStage[] = [
       "Directors, editors, designers and engineers execute in tight alignment—crafting cinema-grade media and custom software as one unified build.",
     degree: "33.75°",
     coordinate: "AXIS 03 / EXECUTION",
-    image: "/images/stage-03-create.jpg",
+    image: "/images/approach-03-create.jpg",
     imageAlt:
       "Daylight brick studio behind-the-scenes production with crew calibrating a cinema camera beside creatives reviewing film edits on a laptop",
   },
@@ -436,7 +436,7 @@ export const APPROACH_STAGES: ApproachStage[] = [
       "Every frame, interaction and deployment is calibrated for precision, performance and lasting commercial impact.",
     degree: "45.00°",
     coordinate: "AXIS 04 / LAUNCH",
-    image: "/images/stage-04-deliver.jpg",
+    image: "/images/approach-04-deliver.jpg",
     imageAlt:
       "Sunlit studio workspace with a calibrated monitor presenting a launched brand website, laptop interface wireframes, and finished print lookbooks",
   },
