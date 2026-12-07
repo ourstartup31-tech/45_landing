@@ -57,7 +57,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                   {project.subtitle}
                 </div>
 
-                <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(2.1rem,3.9vw,3.6rem)]">
+                <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(1.75rem,3vw,2.55rem)]">
                   {project.title}
                 </h1>
 

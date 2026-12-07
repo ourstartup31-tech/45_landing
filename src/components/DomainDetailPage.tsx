@@ -53,7 +53,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   {domain.index} / {domain.label}
                 </div>
 
-                <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.95] text-[clamp(2.25rem,4.3vw,3.95rem)]">
+                <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(1.75rem,3.1vw,2.65rem)]">
                   {domain.headline}
                 </h1>
 
@@ -127,7 +127,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                     CAPABILITIES SPECIFICATION
                   </span>
                 </div>
-                <h2 className="font-display font-bold uppercase text-[var(--color-ivory)] tracking-[-0.025em] leading-[0.96] text-[clamp(1.95rem,3.4vw,3.15rem)]">
+                <h2 className="font-display font-bold uppercase text-[var(--color-ivory)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
                   WHAT WE DELIVER<span className="text-[var(--color-gold)]">.</span>
                 </h2>
               </div>

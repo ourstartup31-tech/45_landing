@@ -131,7 +131,7 @@ export function DomainSection() {
               </span>
             </div>
 
-            <h2 className="font-display font-bold uppercase text-[var(--color-ivory)] tracking-[-0.025em] leading-[0.96] text-[clamp(1.95rem,3.4vw,3.15rem)]">
+            <h2 className="font-display font-bold uppercase text-[var(--color-ivory)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
               TWO DIRECTIONS<span className="text-[var(--color-gold)]">.</span>
               <br />
               ONE PHILOSOPHY<span className="text-[var(--color-gold)]">.</span>
@@ -238,7 +238,7 @@ export function DomainSection() {
                       </p>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-[1.85rem] lg:text-[2.05rem] font-bold uppercase leading-[1.06] tracking-[-0.02em] text-[var(--color-ivory)]">
+                    <h3 className="font-display text-xl sm:text-[1.5rem] lg:text-[1.65rem] font-bold uppercase leading-[1.08] tracking-[-0.02em] text-[var(--color-ivory)]">
                       {domain.headline}
                     </h3>
 

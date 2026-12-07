@@ -209,7 +209,7 @@ export function InteractiveModals() {
                     <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-gold)]">
                       STAGE {currentStage.number}
                     </span>
-                    <h3 className="mt-2 font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.025em] leading-[0.96]">
+                    <h3 className="mt-2 font-display text-2xl sm:text-4xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
                       {currentStage.title}
                       <span className="text-[var(--color-gold)]">.</span>
                     </h3>
@@ -353,7 +353,7 @@ export function InteractiveModals() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] leading-[1.02]"
+                        className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] leading-[1.04]"
                       >
                         {activeDomain.headline}
                       </motion.h3>
@@ -527,7 +527,7 @@ export function InteractiveModals() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.38, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] leading-[1.02]">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] leading-[1.04]">
                         TELL US WHAT YOU&apos;RE BUILDING
                         <span className="text-[var(--color-gold)]">.</span>
                       </h3>

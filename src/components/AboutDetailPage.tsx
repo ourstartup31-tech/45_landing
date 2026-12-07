@@ -34,7 +34,7 @@ function AboutDetailContent() {
               <CrosshairMarker variant="gold" label="45° STUDIO DOSSIER" />
             </div>
 
-            <h1 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
+            <h1 className="font-display text-2xl sm:text-[2.35rem] font-bold uppercase tracking-[-0.025em] leading-[0.98]">
               CREATIVE THINKING<span className="text-[var(--color-gold)]">.</span>
               <br />
               ENGINEERED PRECISION<span className="text-[var(--color-gold)]">.</span>
