@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Pause, Play, X } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import { APPROACH_STAGES } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
@@ -22,7 +22,7 @@ export function InteractiveModals() {
   } = useSite();
 
   const [reelChapter, setReelChapter] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [autoAdvance, setAutoAdvance] = useState(true);
 
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [name, setName] = useState("");
@@ -40,17 +40,17 @@ export function InteractiveModals() {
 
   const handleCloseApproach = () => {
     setReelChapter(0);
-    setIsPlaying(true);
+    setAutoAdvance(true);
     closeApproachModal();
   };
 
   useEffect(() => {
-    if (!approachModalOpen || !isPlaying) return;
+    if (!approachModalOpen || !autoAdvance) return;
     const timer = window.setInterval(() => {
       setReelChapter((prev) => (prev + 1) % APPROACH_STAGES.length);
     }, 3400);
     return () => window.clearInterval(timer);
-  }, [approachModalOpen, isPlaying]);
+  }, [approachModalOpen, autoAdvance]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -64,6 +64,7 @@ export function InteractiveModals() {
   });
 
   const currentStage = APPROACH_STAGES[reelChapter];
+  const isRightAligned = reelChapter % 2 === 1;
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -115,13 +116,7 @@ export function InteractiveModals() {
                 transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
               />
-              <div className="flex items-center justify-between border-b border-[var(--color-ivory)]/15 px-6 py-4">
-                <div className="flex items-center gap-3">
-                  <span className="h-2 w-2 bg-[var(--color-gold)] animate-pulse" />
-                  <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/80">
-                    45° APPROACH REEL // 00:45 TRAJECTORY
-                  </span>
-                </div>
+              <div className="flex items-center justify-end border-b border-[var(--color-ivory)]/15 px-6 py-3.5">
                 <button
                   type="button"
                   onClick={handleCloseApproach}
@@ -132,9 +127,38 @@ export function InteractiveModals() {
                 </button>
               </div>
 
-              <div className="relative min-h-[360px] sm:min-h-[420px] p-8 sm:p-12 flex flex-col justify-between architectural-grid-dark overflow-hidden">
+              <div className="relative min-h-[360px] sm:min-h-[420px] p-8 sm:p-12 flex flex-col justify-between bg-[var(--color-charcoal)] overflow-hidden">
+                <AnimatePresence mode="sync">
+                  <motion.div
+                    key={currentStage.image}
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-none absolute inset-0 z-0"
+                    aria-hidden="true"
+                  >
+                    <Image
+                      src={currentStage.image}
+                      alt={currentStage.imageAlt}
+                      fill
+                      priority
+                      sizes="(max-width: 896px) 100vw, 896px"
+                      className="object-cover object-center"
+                    />
+                    <div
+                      className={`absolute inset-0 ${
+                        isRightAligned
+                          ? "bg-gradient-to-l from-[var(--color-ink)]/80 via-[var(--color-ink)]/52 to-[var(--color-ink)]/20"
+                          : "bg-gradient-to-r from-[var(--color-ink)]/80 via-[var(--color-ink)]/52 to-[var(--color-ink)]/20"
+                      }`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink)]/75 via-transparent to-[var(--color-ink)]/30" />
+                  </motion.div>
+                </AnimatePresence>
+
                 <svg
-                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
                   viewBox="0 0 900 420"
                   preserveAspectRatio="none"
                   aria-hidden="true"
@@ -161,11 +185,11 @@ export function InteractiveModals() {
                   />
                 </svg>
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <CrosshairMarker
-                    variant="gold"
-                    label={`${currentStage.coordinate} // ${currentStage.degree}`}
-                  />
+                <div
+                  className={`relative z-10 flex items-center ${
+                    isRightAligned ? "justify-start" : "justify-end"
+                  }`}
+                >
                   <span className="font-mono text-xs tracking-[0.2em] text-[var(--color-ivory)]/55">
                     FRAME {currentStage.number} / 04
                   </span>
@@ -178,7 +202,9 @@ export function InteractiveModals() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -14 }}
                     transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative z-10 my-auto py-8 max-w-2xl"
+                    className={`relative z-10 my-auto py-8 max-w-xl ${
+                      isRightAligned ? "ml-auto text-right" : "text-left"
+                    }`}
                   >
                     <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-gold)]">
                       STAGE {currentStage.number}
@@ -190,7 +216,7 @@ export function InteractiveModals() {
                     <p className="mt-4 text-lg sm:text-xl font-medium text-[var(--color-ivory)]">
                       {currentStage.summary}
                     </p>
-                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--color-ivory)]/72">
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--color-ivory)]/78">
                       {currentStage.detail}
                     </p>
                   </motion.div>
@@ -198,26 +224,13 @@ export function InteractiveModals() {
 
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--color-ivory)]/15 pt-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setIsPlaying((p) => !p)}
-                      aria-label={isPlaying ? "Pause sequence" : "Play sequence"}
-                      className="inline-flex h-9 w-9 items-center justify-center border border-[var(--color-gold)] text-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
-                    >
-                      {isPlaying ? (
-                        <Pause className="h-3.5 w-3.5" />
-                      ) : (
-                        <Play className="h-3.5 w-3.5 fill-current" />
-                      )}
-                    </button>
-
                     {APPROACH_STAGES.map((stage, i) => (
                       <button
                         key={stage.number}
                         type="button"
                         onClick={() => {
                           setReelChapter(i);
-                          setIsPlaying(false);
+                          setAutoAdvance(false);
                         }}
                         className={`px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase border transition-colors cursor-pointer ${reelChapter === i
                           ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-semibold"
