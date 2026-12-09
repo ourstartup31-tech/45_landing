@@ -9,13 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  return (
-    <LegalDocumentPage
-      document={PRIVACY_POLICY}
-      alternateLink={{
-        href: "/terms-and-conditions",
-        label: "Terms & Conditions",
-      }}
-    />
-  );
+  return <LegalDocumentPage document={PRIVACY_POLICY} />;
 }

@@ -50,6 +50,7 @@ export default function WorkProjectPage({
         <RouteShellFallback
           backHref="/#work"
           backLabel="Back to Selected Work"
+          tone="dark"
         />
       }
     >

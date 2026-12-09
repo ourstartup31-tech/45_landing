@@ -140,12 +140,12 @@ export function AboutSection() {
               </h2>
 
               <p className="mt-6 max-w-md text-[15px] sm:text-base leading-relaxed text-[var(--color-ink)]/85">
-                We study problems from every angle, shape the right direction and build what works.
+                We study problems from every angle, pair creative direction with custom technology, and craft work people understand, feel, and remember.
               </p>
 
               <blockquote className="mt-8 border-l-2 border-[var(--color-gold)] pl-5 max-w-md">
-                <p className="font-mono text-xs sm:text-[13px] leading-relaxed tracking-[0.04em] text-[var(--color-charcoal)]/80">
-                  &ldquo;We study every angle, find the right trajectory and take ideas further.&rdquo;
+                <p className="font-mono text-xs sm:text-[13px] leading-relaxed tracking-[0.02em] text-[var(--color-charcoal)]/85">
+                  &ldquo;45° = studied decisions + deliberate execution. The scope adapts to a client; the standard cannot.&rdquo;
                 </p>
               </blockquote>
 

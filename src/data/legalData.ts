@@ -14,12 +14,12 @@ export interface LegalDocument {
 }
 
 export const PRIVACY_POLICY: LegalDocument = {
-  markerLabel: "45° LEGAL // PRIVACY",
+  markerLabel: "45° Legal // Privacy",
   titleLineOne: "PRIVACY",
   titleLineTwo: "POLICY",
   subtitle:
     "How 45° collects, uses, stores, and protects information shared across our studio website and project inquiry channels.",
-  effectiveDate: "EFFECTIVE DECEMBER 2026",
+  effectiveDate: "Effective December 2026",
   sections: [
     {
       number: "01",
@@ -71,12 +71,12 @@ export const PRIVACY_POLICY: LegalDocument = {
 };
 
 export const TERMS_AND_CONDITIONS: LegalDocument = {
-  markerLabel: "45° LEGAL // TERMS",
+  markerLabel: "45° Legal // Terms",
   titleLineOne: "TERMS &",
   titleLineTwo: "CONDITIONS",
   subtitle:
     "The terms governing access to the 45° portfolio website and general studio engagement principles for creative media and software services.",
-  effectiveDate: "EFFECTIVE DECEMBER 2026",
+  effectiveDate: "Effective December 2026",
   sections: [
     {
       number: "01",

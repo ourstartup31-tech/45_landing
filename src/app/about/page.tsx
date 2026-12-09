@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { AboutDetailPage } from "@/components/AboutDetailPage";
 
 export const metadata: Metadata = {
-  title: "About 45° — Creative Media × Technology Solutions",
+  title: "About 45° — Studio Doctrine & Capabilities",
   description:
-    "45° combines creative thinking, visual storytelling and software engineering to transform ambitious ideas into measurable outcomes.",
+    "45° combines studied decisions, deliberate execution, visual storytelling, and software engineering so work is understood, felt, and remembered.",
 };
 
 export default function AboutPage() {
