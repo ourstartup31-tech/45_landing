@@ -114,7 +114,7 @@ export function InteractiveModals() {
             role="dialog"
             aria-modal="true"
             aria-label="45 degrees Approach Trajectory Showcase"
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--color-charcoal)]/85 backdrop-blur-md px-4 pt-8 pb-10 sm:pt-14 sm:px-6"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--color-charcoal)]/85 backdrop-blur-md px-3 sm:px-6 pt-4 pb-8 sm:pt-12"
             onClick={handleCloseApproach}
           >
             <motion.div
@@ -146,7 +146,7 @@ export function InteractiveModals() {
                 transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
               />
-              <div className="relative min-h-[420px] sm:min-h-[480px] p-8 sm:p-12 flex flex-col justify-between bg-[var(--color-charcoal)] overflow-hidden">
+              <div className="relative min-h-[380px] sm:min-h-[460px] p-5 sm:p-10 lg:p-12 flex flex-col justify-between bg-[var(--color-charcoal)] overflow-hidden">
                 <AnimatePresence mode="sync">
                   <motion.div
                     key={currentStage.image}
@@ -250,7 +250,7 @@ export function InteractiveModals() {
                 </AnimatePresence>
 
                 <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--color-ivory)]/15 pt-5">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                     {APPROACH_STAGES.map((stage, i) => (
                       <button
                         key={stage.number}
@@ -456,7 +456,7 @@ export function InteractiveModals() {
             role="dialog"
             aria-modal="true"
             aria-label="Start a Conversation with 45 degrees"
-            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--color-charcoal)]/82 backdrop-blur-md px-4 pt-8 pb-10 sm:pt-14 sm:px-6"
+            className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[var(--color-charcoal)]/82 backdrop-blur-md px-3 sm:px-6 pt-4 pb-8 sm:pt-12"
             onClick={handleCloseContact}
           >
             <motion.div

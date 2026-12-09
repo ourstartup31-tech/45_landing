@@ -60,7 +60,7 @@ export function ContactSection() {
         backgroundImage:
           "radial-gradient(ellipse 58% 55% at 78% 30%, rgba(182, 149, 83, 0.14), transparent 62%), radial-gradient(ellipse 50% 60% at 15% 82%, rgba(72, 87, 109, 0.18), transparent 64%), linear-gradient(145deg, #111317 0%, #171A21 52%, #0E1014 100%)",
       }}
-      className="relative overflow-hidden text-[var(--color-ivory)] border-t border-[var(--color-ivory)]/12 py-20 lg:py-28"
+      className="relative overflow-hidden text-[var(--color-ivory)] border-t border-[var(--color-ivory)]/12 py-16 sm:py-20 lg:py-28"
     >
       <svg
         className="pointer-events-none absolute right-0 top-0 h-full w-full lg:w-3/4 opacity-85"
@@ -121,7 +121,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Creative × Technology")}
-                className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
+                className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -143,7 +143,7 @@ export function ContactSection() {
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="inline-flex items-center gap-2.5 text-base sm:text-lg font-medium normal-case text-[var(--color-ivory)] hover:text-[var(--color-gold-bright)] transition-colors"
+                    className="inline-flex items-center gap-2.5 break-all text-sm sm:text-lg font-medium normal-case text-[var(--color-ivory)] hover:text-[var(--color-gold-bright)] transition-colors"
                   >
                     <Mail className="h-4 w-4 text-[var(--color-gold)] flex-shrink-0" />
                     <span>{emailAddress}</span>

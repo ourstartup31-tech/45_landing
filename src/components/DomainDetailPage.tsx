@@ -112,11 +112,11 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   </p>
                 </blockquote>
 
-                <div className="mt-9 flex flex-wrap items-center gap-4">
+                <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4">
                   <button
                     type="button"
                     onClick={() => openContactDrawer(domain.label)}
-                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                    className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                   >
                     <span>Discuss {isCreative ? "Creative Media" : "Technology"}</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -124,7 +124,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
 
                   <Link
                     href={`/domains/${otherDomain.slug}`}
-                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-paper)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors"
+                    className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--color-paper)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors"
                   >
                     <span>Switch to {otherDomain.index}</span>
                     <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />

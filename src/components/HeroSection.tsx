@@ -123,7 +123,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative lg:min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-24 pb-10 lg:py-0 flex items-center"
+      className="relative lg:min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-20 pb-8 sm:pt-24 sm:pb-10 lg:py-0 flex items-center"
     >
       <div
         data-hero-grid
@@ -344,7 +344,7 @@ export function HeroSection() {
                 />
               </div>
 
-              <h1 className="relative z-10 font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.95] text-[clamp(2.1rem,8.8vw,3.1rem)] lg:text-[clamp(2.35rem,4.5vw,4.25rem)]">
+              <h1 className="relative z-10 font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.95] text-[clamp(1.85rem,8.4vw,3.1rem)] lg:text-[clamp(2.35rem,4.5vw,4.25rem)]">
                 <span className="block overflow-hidden pb-1">
                   <span data-hero-line className="block">
                     IDEAS NEED
@@ -405,7 +405,7 @@ export function HeroSection() {
 
           <div
             data-hero-fade
-            className="lg:hidden relative h-[280px] sm:h-[360px] w-full overflow-hidden bg-[var(--color-charcoal)]"
+            className="lg:hidden relative h-[250px] sm:h-[340px] w-full overflow-hidden bg-[var(--color-charcoal)]"
           >
             <div
               style={{

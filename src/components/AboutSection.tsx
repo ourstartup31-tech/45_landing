@@ -118,10 +118,10 @@ export function AboutSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[600px] lg:min-h-[680px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[640px]">
           <div
             data-about-copy
-            className="lg:col-span-6 flex flex-col justify-between px-6 md:px-10 lg:px-14 py-20 lg:py-28"
+            className="lg:col-span-6 flex flex-col justify-between px-6 md:px-10 lg:px-14 py-14 sm:py-20 lg:py-24"
           >
             <div>
               <div className="mb-5 flex items-center gap-3">
@@ -192,7 +192,7 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative min-h-[420px] lg:min-h-full overflow-hidden">
+          <div className="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px] lg:min-h-full overflow-hidden">
             <svg
               className="pointer-events-none absolute inset-0 z-20 h-full w-full hidden lg:block"
               viewBox="0 0 720 680"
@@ -215,7 +215,7 @@ export function AboutSection() {
 
             <div
               data-about-image-panel
-              className="split-diagonal-right relative h-full w-full min-h-[420px] lg:min-h-[680px] overflow-hidden bg-[var(--color-charcoal)]"
+              className="split-diagonal-right relative h-full w-full min-h-[300px] sm:min-h-[380px] lg:min-h-[640px] overflow-hidden bg-[var(--color-charcoal)]"
             >
               <div data-about-parallax className="absolute -inset-6 overflow-hidden">
                 <Image

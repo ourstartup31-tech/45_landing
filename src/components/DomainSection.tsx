@@ -95,7 +95,7 @@ export function DomainSection() {
     <section
       id="domains"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[var(--color-charcoal)] text-[var(--color-ivory)] py-24 lg:py-32 border-t border-[var(--color-ivory)]/12"
+      className="relative overflow-hidden bg-[var(--color-charcoal)] text-[var(--color-ivory)] py-16 sm:py-20 lg:py-28 border-t border-[var(--color-ivory)]/12"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-domains-pattern"
@@ -161,7 +161,7 @@ export function DomainSection() {
                 data-domain-panel={domain.id}
                 onMouseMove={(e) => handleTiltMove(e, !prefersReducedMotion, 2)}
                 onMouseLeave={handleTiltLeave}
-                className={`card-3d group relative block min-h-[500px] sm:min-h-[580px] lg:min-h-[640px] overflow-hidden cursor-pointer hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
+                className={`card-3d group relative block min-h-[400px] sm:min-h-[500px] lg:min-h-[620px] overflow-hidden cursor-pointer hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
                   ? "domain-clip-creative bg-[var(--color-creative)] lg:-mr-[3.5%] z-10"
                   : "domain-clip-technology bg-[var(--color-technology)] lg:-ml-[3.5%] z-10"
                   }`}
@@ -213,7 +213,7 @@ export function DomainSection() {
                 </svg>
 
                 <div
-                  className={`relative z-20 flex h-full flex-col justify-between p-8 sm:p-11 lg:p-14 ${isCreative ? "lg:pr-20" : "lg:pl-20"
+                  className={`relative z-20 flex h-full flex-col justify-between p-6 sm:p-10 lg:p-14 ${isCreative ? "lg:pr-20" : "lg:pl-20"
                     }`}
                 >
                   <div className="flex items-center justify-between">
@@ -228,7 +228,7 @@ export function DomainSection() {
                     <CrosshairMarker variant="light" size={14} />
                   </div>
 
-                  <div className="mt-auto pt-16 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                  <div className="mt-auto pt-12 sm:pt-16 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
                     <div className="mb-3 flex items-center gap-2.5">
                       <span className="h-[1px] w-4 bg-[var(--color-gold)] transition-all duration-500 group-hover:w-10" />
                       <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
@@ -246,7 +246,7 @@ export function DomainSection() {
                       {domain.description}
                     </p>
 
-                    <div className="btn-trapezium mt-7 inline-flex items-center gap-3.5 bg-[var(--color-gold)] px-8 py-3.5 font-sans text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
+                    <div className="btn-trapezium mt-6 sm:mt-7 inline-flex items-center gap-3 bg-[var(--color-gold)] px-5 sm:px-8 py-3 sm:py-3.5 font-sans text-xs sm:text-[13px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
                       <span>{domain.cta}</span>
                       <span className="inline-flex h-6 w-6 items-center justify-center bg-[var(--color-charcoal)] text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-3.5 w-3.5" />

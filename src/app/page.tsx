@@ -14,7 +14,7 @@ import { InteractiveModals } from "@/components/InteractiveModals";
 export default function Home() {
   return (
     <AnimationProvider>
-      <div className="relative min-h-screen w-full overflow-x-hidden">
+      <div className="relative min-h-screen w-full overflow-x-clip">
         <Navbar />
         <main>
           <HeroSection />

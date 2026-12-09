@@ -68,7 +68,7 @@ export function Navbar() {
           : "bg-transparent py-5"
           }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-10 lg:px-14">
           <a
             href="#hero"
             onClick={(e) => {
@@ -83,7 +83,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 lg:gap-7"
+            className="hidden md:flex items-center gap-4 lg:gap-7"
           >
             {[
               { label: "Domains", id: "domains" },
@@ -120,7 +120,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => openContactDrawer("Creative × Technology")}
-              className="btn-trapezium cta-arrow-trigger hidden sm:inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] cursor-pointer"
+              className="btn-trapezium cta-arrow-trigger hidden sm:inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-5 lg:px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] cursor-pointer"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />

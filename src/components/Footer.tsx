@@ -40,7 +40,7 @@ export function Footer() {
               </p>
               <a
                 href="mailto:creativemedia45d@gmail.com"
-                className="inline-block font-mono text-xs sm:text-sm normal-case text-[var(--color-ivory)]/80 hover:text-[var(--color-gold)] transition-colors"
+                className="inline-block break-all font-mono text-xs sm:text-sm normal-case text-[var(--color-ivory)]/80 hover:text-[var(--color-gold)] transition-colors"
               >
                 creativemedia45d@gmail.com
               </a>

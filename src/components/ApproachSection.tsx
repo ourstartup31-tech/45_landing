@@ -246,7 +246,7 @@ export function ApproachSection() {
         <div
           ref={areaRef}
           data-blueprint-stage-area
-          className="relative mt-4 lg:-mt-36 pt-24 pb-4"
+          className="relative mt-6 lg:-mt-36 pt-4 lg:pt-24 pb-4"
         >
           <svg
             className="pointer-events-none absolute inset-0 h-full w-full hidden lg:block"
