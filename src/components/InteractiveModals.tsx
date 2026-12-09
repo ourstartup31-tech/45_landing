@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, X } from "lucide-react";
 import { APPROACH_STAGES } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
@@ -29,8 +29,38 @@ export function InteractiveModals() {
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+  const [briefCopied, setBriefCopied] = useState(false);
 
-  const effectiveTopic = selectedTopic ?? contactDefaultTopic;
+  const normalizeTopic = (raw: string) => {
+    if (raw === "CREATIVE MEDIA") return "Creative Media";
+    if (raw === "TECHNOLOGY SOLUTIONS") return "Technology Solutions";
+    return raw;
+  };
+
+  const effectiveTopic = selectedTopic ?? normalizeTopic(contactDefaultTopic);
+  const studioEmail = "creativemedia45d@gmail.com";
+
+  const copyStudioEmail = () => {
+    navigator.clipboard?.writeText(studioEmail);
+    setEmailCopied(true);
+    window.setTimeout(() => setEmailCopied(false), 2000);
+  };
+
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(`Project Inquiry — ${effectiveTopic}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nDirection: ${effectiveTopic}\n\nProject Overview:\n${brief || "(No details provided)"}`
+    );
+    return `mailto:${studioEmail}?subject=${subject}&body=${body}`;
+  };
+
+  const copySubmittedBrief = () => {
+    const text = `Name: ${name}\nEmail: ${email}\nDirection: ${effectiveTopic}\nProject Overview: ${brief}`;
+    navigator.clipboard?.writeText(text);
+    setBriefCopied(true);
+    window.setTimeout(() => setBriefCopied(false), 2000);
+  };
 
   const handleCloseContact = () => {
     setSelectedTopic(null);
@@ -450,7 +480,7 @@ export function InteractiveModals() {
               }}
               transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl bg-[var(--color-ink)] architectural-grid-dark text-[var(--color-ivory)] border border-[var(--color-ivory)]/20 shadow-[0_32px_90px_rgba(0,0,0,0.55)] overflow-hidden"
+              className="relative w-full max-w-4xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(0,0,0,0.48)] overflow-hidden"
             >
               <motion.div
                 initial={{ scaleX: 0 }}
@@ -459,202 +489,277 @@ export function InteractiveModals() {
                 className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
               />
 
-              <div className="p-6 sm:p-9 lg:p-10">
-                <div className="flex items-center justify-between border-b border-[var(--color-ivory)]/15 pb-4">
-                  <div className="flex items-center gap-3">
-                    <CrosshairMarker variant="gold" size={14} />
-                    <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
-                      Start a Conversation
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCloseContact}
-                    aria-label="Close inquiry modal"
-                    className="border border-[var(--color-ivory)]/20 p-2 text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                <div
+                  className="md:col-span-5 relative overflow-hidden p-6 sm:p-8 flex flex-col justify-between text-[var(--color-ivory)]"
+                  style={{
+                    backgroundColor: "#17181B",
+                    backgroundImage:
+                      "radial-gradient(circle at 85% 15%, rgba(182, 149, 83, 0.2), transparent 58%), radial-gradient(circle at 12% 88%, rgba(72, 87, 109, 0.24), transparent 60%), linear-gradient(155deg, #17181B 0%, #20242C 55%, #15171B 100%)",
+                  }}
+                >
+                  <svg
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                    viewBox="0 0 400 540"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    aria-hidden="true"
                   >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
+                    <line
+                      x1="0"
+                      y1="540"
+                      x2="400"
+                      y2="140"
+                      stroke="rgba(182, 149, 83, 0.22)"
+                      strokeWidth="1"
+                    />
+                  </svg>
 
-                {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-8 border border-[var(--color-gold)]/50 bg-[var(--color-charcoal)] p-8"
-                  >
-                    <div className="flex h-10 w-10 items-center justify-center bg-[var(--color-gold)] text-[var(--color-charcoal)]">
-                      <Check className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-5 font-display text-xl sm:text-2xl font-bold uppercase tracking-tight">
-                      BRIEF RECEIVED.
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-ivory)]/80">
-                      Thank you, {name}. Your trajectory note for{" "}
-                      <span className="text-[var(--color-gold)]">
-                        {effectiveTopic}
-                      </span>{" "}
-                      is prepared. For immediate studio correspondence, reach us directly at{" "}
-                      <a
-                        href="mailto:creativemedia45d@gmail.com"
-                        className="underline text-[var(--color-ivory)]"
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <CrosshairMarker variant="gold" size={14} />
+                        <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
+                          Start a Conversation
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleCloseContact}
+                        aria-label="Close inquiry modal"
+                        className="md:hidden border border-[var(--color-ivory)]/25 p-2 text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
                       >
-                        creativemedia45d@gmail.com
-                      </a>
-                      .
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <h3 className="mt-6 font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] leading-[1.06]">
+                      TELL US WHAT YOU&apos;RE BUILDING
+                      <span className="text-[var(--color-gold)]">.</span>
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--color-ivory)]/75">
+                      Share a quick overview of your idea. We review every angle and respond with a clear next step.
                     </p>
+
+                    <div className="mt-7 hidden md:block space-y-3 border-t border-[var(--color-ivory)]/12 pt-5">
+                      {[
+                        { step: "01", text: "Outline your goals or challenge" },
+                        { step: "02", text: "Receive a response within 24 hours" },
+                        { step: "03", text: "Align on scope, timeline & direction" },
+                      ].map((item) => (
+                        <div key={item.step} className="flex items-center gap-3 text-xs text-[var(--color-ivory)]/80">
+                          <span className="font-mono text-[11px] font-medium text-[var(--color-gold)]">
+                            {item.step}
+                          </span>
+                          <span className="h-[1px] w-3 bg-[var(--color-ivory)]/25" />
+                          <span>{item.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-7 pt-5 border-t border-[var(--color-ivory)]/15 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="block font-mono text-[11px] tracking-[0.06em] text-[var(--color-ivory)]/50">
+                        Direct Email
+                      </span>
+                      <a
+                        href={`mailto:${studioEmail}`}
+                        className="mt-0.5 block truncate font-mono text-xs normal-case text-[var(--color-ivory)] hover:text-[var(--color-gold)] transition-colors"
+                      >
+                        {studioEmail}
+                      </a>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => {
-                        setName("");
-                        setEmail("");
-                        setBrief("");
-                        handleCloseContact();
-                      }}
-                      className="btn-trapezium mt-7 bg-[var(--color-gold)] px-7 py-3 font-mono text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
+                      onClick={copyStudioEmail}
+                      aria-label="Copy studio email"
+                      className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
                     >
-                      Return to 45°
+                      {emailCopied ? (
+                        <Check className="h-3.5 w-3.5 text-[var(--color-gold)]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
                     </button>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleInquirySubmit} className="mt-6 space-y-5">
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.38, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  </div>
+                </div>
+
+                <div className="md:col-span-7 relative p-6 sm:p-8 lg:p-9">
+                  <div className="hidden md:flex justify-end mb-2">
+                    <button
+                      type="button"
+                      onClick={handleCloseContact}
+                      aria-label="Close inquiry modal"
+                      className="border border-[var(--color-charcoal)]/20 p-2 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
                     >
-                      <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] leading-[1.04]">
-                        TELL US WHAT YOU&apos;RE BUILDING
-                        <span className="text-[var(--color-gold)]">.</span>
-                      </h3>
-                      <p className="mt-2 text-sm text-[var(--color-ivory)]/72">
-                        Select a direction and outline your objectives.
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {submitted ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                      className="my-4 border border-[var(--color-charcoal)]/15 bg-white/70 p-6 sm:p-8"
+                    >
+                      <div className="flex h-10 w-10 items-center justify-center bg-[var(--color-gold)] text-[var(--color-charcoal)]">
+                        <Check className="h-5 w-5" />
+                      </div>
+                      <h4 className="mt-5 font-display text-xl font-bold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
+                        INQUIRY READY<span className="text-[var(--color-gold)]">.</span>
+                      </h4>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink)]/80">
+                        Thank you, <span className="font-medium text-[var(--color-charcoal)]">{name}</span>. Your summary for{" "}
+                        <span className="font-medium text-[#8A6D32]">{effectiveTopic}</span> is prepared. Send it straight via your email client or copy the details below.
                       </p>
-                    </motion.div>
 
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.38, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <span className="block font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]/60 mb-2.5">
-                        Direction
-                      </span>
-                      <div className="flex flex-wrap gap-2">
-                        {Array.from(
-                          new Set([
-                            "Creative × Technology",
-                            "Creative Media",
-                            "Technology Solutions",
-                            ...(contactDefaultTopic ? [contactDefaultTopic] : []),
-                          ])
-                        ).map((topic) => (
-                          <button
-                            key={topic}
-                            type="button"
-                            onClick={() => setSelectedTopic(topic)}
-                            className={`px-3.5 py-2 font-mono text-xs tracking-[0.04em] border transition-colors cursor-pointer ${effectiveTopic === topic
-                              ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-medium"
-                              : "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-ivory)]/45"
-                              }`}
-                          >
-                            {topic}
-                          </button>
-                        ))}
-                      </div>
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.38, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-                    >
-                      <div>
-                        <label
-                          htmlFor="inquiry-name"
-                          className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/65 mb-2"
-                        >
-                          Your Name
-                        </label>
-                        <input
-                          id="inquiry-name"
-                          type="text"
-                          required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Alex Mercer"
-                          className="w-full border border-[var(--color-ivory)]/20 bg-[var(--color-charcoal)]/75 px-4 py-3 text-sm text-[var(--color-ivory)] placeholder:text-[var(--color-ivory)]/30 focus:border-[var(--color-gold)] focus:outline-none"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="inquiry-email"
-                          className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/65 mb-2"
-                        >
-                          Email Address
-                        </label>
-                        <input
-                          id="inquiry-email"
-                          type="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="alex@company.com"
-                          className="w-full border border-[var(--color-ivory)]/20 bg-[var(--color-charcoal)]/75 px-4 py-3 text-sm text-[var(--color-ivory)] placeholder:text-[var(--color-ivory)]/30 focus:border-[var(--color-gold)] focus:outline-none"
-                        />
-                      </div>
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.38, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <label
-                        htmlFor="inquiry-brief"
-                        className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/65 mb-2"
-                      >
-                        Project Scope / Challenge
-                      </label>
-                      <textarea
-                        id="inquiry-brief"
-                        rows={3}
-                        value={brief}
-                        onChange={(e) => setBrief(e.target.value)}
-                        placeholder="Outline your film, platform, or custom software requirements..."
-                        className="w-full border border-[var(--color-ivory)]/20 bg-[var(--color-charcoal)]/75 px-4 py-3 text-sm text-[var(--color-ivory)] placeholder:text-[var(--color-ivory)]/30 focus:border-[var(--color-gold)] focus:outline-none resize-none"
-                      />
-                    </motion.div>
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.38, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2"
-                    >
-                      <span className="font-mono text-xs tracking-[0.04em] text-[var(--color-ivory)]/55">
-                        45° Studio //{" "}
+                      <div className="mt-6 flex flex-wrap items-center gap-3">
                         <a
-                          href="mailto:creativemedia45d@gmail.com"
-                          className="normal-case tracking-normal text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                          href={buildMailtoHref()}
+                          className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-6 py-3 font-sans text-xs font-semibold tracking-[0.12em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors"
                         >
-                          creativemedia45d@gmail.com
+                          <Mail className="h-3.5 w-3.5" />
+                          <span>Open Email App</span>
+                          <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />
                         </a>
-                      </span>
 
-                      <button
-                        type="submit"
-                        className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-8 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
-                      >
-                        <span>Send Trajectory Brief</span>
-                        <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
-                      </button>
+                        <button
+                          type="button"
+                          onClick={copySubmittedBrief}
+                          className="inline-flex items-center gap-2 border border-[var(--color-charcoal)]/20 bg-white/80 px-4 py-3 font-sans text-xs font-medium text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] transition-colors cursor-pointer"
+                        >
+                          {briefCopied ? (
+                            <Check className="h-3.5 w-3.5 text-[#8A6D32]" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                          <span>{briefCopied ? "Copied" : "Copy Details"}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setName("");
+                            setEmail("");
+                            setBrief("");
+                            handleCloseContact();
+                          }}
+                          className="px-3 py-2 text-xs font-medium text-[var(--color-charcoal)]/65 hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                        >
+                          Close
+                        </button>
+                      </div>
                     </motion.div>
-                  </form>
-                )}
+                  ) : (
+                    <form onSubmit={handleInquirySubmit} className="space-y-5">
+                      <div>
+                        <span className="block font-mono text-xs font-medium tracking-[0.04em] text-[var(--color-charcoal)]/80 mb-2.5">
+                          What are you looking for?
+                        </span>
+                        <div className="flex flex-wrap gap-2">
+                          {Array.from(
+                            new Set([
+                              "Creative × Technology",
+                              "Creative Media",
+                              "Technology Solutions",
+                              ...(contactDefaultTopic ? [normalizeTopic(contactDefaultTopic)] : []),
+                            ])
+                          ).map((topic) => (
+                            <button
+                              key={topic}
+                              type="button"
+                              onClick={() => setSelectedTopic(topic)}
+                              className={`px-3.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
+                                effectiveTopic === topic
+                                  ? "border-[var(--color-charcoal)] bg-[var(--color-charcoal)] text-[var(--color-ivory)]"
+                                  : "border-[var(--color-charcoal)]/18 bg-white/65 text-[var(--color-charcoal)]/80 hover:border-[var(--color-charcoal)]/45 hover:bg-white"
+                              }`}
+                            >
+                              {topic}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label
+                            htmlFor="inquiry-name"
+                            className="block font-mono text-xs font-medium tracking-[0.04em] text-[var(--color-charcoal)]/80 mb-1.5"
+                          >
+                            Your Name
+                          </label>
+                          <input
+                            id="inquiry-name"
+                            type="text"
+                            required
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Your full name"
+                            className="w-full border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-2.5 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="inquiry-email"
+                            className="block font-mono text-xs font-medium tracking-[0.04em] text-[var(--color-charcoal)]/80 mb-1.5"
+                          >
+                            Email Address
+                          </label>
+                          <input
+                            id="inquiry-email"
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@company.com"
+                            className="w-full border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-2.5 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="inquiry-brief"
+                          className="block font-mono text-xs font-medium tracking-[0.04em] text-[var(--color-charcoal)]/80 mb-1.5"
+                        >
+                          Project Details
+                        </label>
+                        <textarea
+                          id="inquiry-brief"
+                          rows={4}
+                          value={brief}
+                          onChange={(e) => setBrief(e.target.value)}
+                          placeholder="Tell us about your film, website, app, timeline, or goals..."
+                          className="w-full border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-3 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all resize-none"
+                        />
+                      </div>
+
+                      <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                        <span className="text-xs text-[var(--color-charcoal)]/60">
+                          Or email directly:{" "}
+                          <a
+                            href={`mailto:${studioEmail}`}
+                            className="font-medium text-[var(--color-charcoal)] underline underline-offset-4 hover:text-[#8A6D32] transition-colors"
+                          >
+                            {studioEmail}
+                          </a>
+                        </span>
+
+                        <button
+                          type="submit"
+                          className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                        >
+                          <span>SEND INQUIRY</span>
+                          <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

@@ -104,9 +104,11 @@ body {
 }
 
 .bg-connect-atmosphere {
+  background-color: #16181d;
   background-image:
-    radial-gradient(ellipse 65% 55% at 62% 82%, rgba(182, 149, 83, 0.11), transparent 65%),
-    radial-gradient(ellipse 50% 60% at 15% 20%, rgba(84, 103, 131, 0.16), transparent 60%);
+    radial-gradient(ellipse 56% 52% at 74% 38%, rgba(182, 149, 83, 0.15), transparent 64%),
+    radial-gradient(ellipse 54% 62% at 16% 78%, rgba(72, 87, 109, 0.22), transparent 66%),
+    linear-gradient(135deg, #16181d 0%, #1d2129 54%, #14161b 100%);
 }
 
 .bg-intersection-vectors {
