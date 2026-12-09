@@ -33,7 +33,7 @@ function LegalDocumentContent({ document, alternateLink }: LegalDocumentPageProp
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-charcoal)]/15 pb-5">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to 45° Home</span>
@@ -42,7 +42,7 @@ function LegalDocumentContent({ document, alternateLink }: LegalDocumentPageProp
               <CrosshairMarker variant="gold" label={document.markerLabel} />
             </div>
 
-            <p className="font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-gold)] font-semibold mb-4">
+            <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)] font-medium mb-4">
               {document.effectiveDate}
             </p>
 
@@ -64,8 +64,8 @@ function LegalDocumentContent({ document, alternateLink }: LegalDocumentPageProp
                   className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8"
                 >
                   <div className="md:col-span-4">
-                    <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)] font-semibold block mb-1.5">
-                      SECTION {section.number}
+                    <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)] font-medium block mb-1.5">
+                      Section {section.number}
                     </span>
                     <h2 className="font-display text-lg sm:text-xl font-semibold text-[var(--color-charcoal)]">
                       {section.heading}
@@ -84,7 +84,7 @@ function LegalDocumentContent({ document, alternateLink }: LegalDocumentPageProp
             <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-[var(--color-charcoal)]/15 pt-8">
               <Link
                 href={alternateLink.href}
-                className="font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
+                className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 {alternateLink.label} &rarr;
               </Link>

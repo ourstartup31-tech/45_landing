@@ -290,7 +290,7 @@ export function HeroSection() {
         <CrosshairMarker variant="gold" size={14} />
         <span className="relative inline-block px-3 py-1">
           <BrushHighlightStroke className="absolute -inset-x-2 -inset-y-1 z-0 h-[calc(100%+8px)] w-[calc(100%+16px)]" />
-          <span className="relative z-10 font-mono text-[14px] font-medium tracking-[0.17em] uppercase text-[var(--color-charcoal)]">
+          <span className="relative z-10 font-mono text-[14px] font-medium tracking-[0.06em] text-[var(--color-charcoal)]">
             Creative Media × Technology Solutions
           </span>
         </span>
@@ -301,10 +301,10 @@ export function HeroSection() {
         className="pointer-events-none absolute bottom-[12%] right-[6%] z-30 hidden lg:flex items-center gap-3"
       >
         <span className="h-[1px] w-8 bg-[var(--color-ivory)]/45" />
-        <span className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-[var(--color-ivory)]/90 leading-snug">
-          TECHNOLOGY
+        <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[var(--color-ivory)]/90 leading-snug">
+          Technology
           <br />
-          SOLUTIONS
+          Solutions
         </span>
       </div>
 
@@ -322,7 +322,7 @@ export function HeroSection() {
               <CrosshairMarker variant="gold" size={13} />
               <span className="relative inline-block px-2.5 py-0.5">
                 <BrushHighlightStroke className="absolute -inset-x-1.5 -inset-y-1 z-0 h-[calc(100%+8px)] w-[calc(100%+12px)]" />
-                <span className="relative z-10 font-mono text-[12px] sm:text-[13px] font-medium tracking-[0.14em] uppercase text-[var(--color-charcoal)]">
+                <span className="relative z-10 font-mono text-[12px] sm:text-[13px] font-medium tracking-[0.05em] text-[var(--color-charcoal)]">
                   Creative Media × Technology
                 </span>
               </span>
@@ -463,11 +463,11 @@ export function HeroSection() {
               />
             </svg>
 
-            <span className="absolute bottom-3 left-3.5 z-30 font-mono text-[9px] tracking-[0.16em] uppercase text-[var(--color-ivory)]/90">
-              CREATIVE MEDIA
+            <span className="absolute bottom-3 left-3.5 z-30 font-mono text-[10px] tracking-[0.06em] text-[var(--color-ivory)]/90">
+              Creative Media
             </span>
-            <span className="absolute bottom-3 right-3.5 z-30 font-mono text-[9px] tracking-[0.16em] uppercase text-[var(--color-ivory)]/90 text-right">
-              TECHNOLOGY SOLUTIONS
+            <span className="absolute bottom-3 right-3.5 z-30 font-mono text-[10px] tracking-[0.06em] text-[var(--color-ivory)]/90 text-right">
+              Technology Solutions
             </span>
           </div>
         </div>

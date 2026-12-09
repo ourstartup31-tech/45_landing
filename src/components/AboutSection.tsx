@@ -126,8 +126,8 @@ export function AboutSection() {
             <div>
               <div className="mb-5 flex items-center gap-3">
                 <CrosshairMarker variant="dark" size={14} />
-                <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-charcoal)]/75">
-                  ABOUT 45°
+                <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-charcoal)]/75">
+                  About 45°
                 </span>
               </div>
 
@@ -151,27 +151,27 @@ export function AboutSection() {
 
               <div className="mt-9 grid grid-cols-3 gap-4 max-w-md border-t border-[var(--color-charcoal)]/12 pt-5">
                 <div data-about-metric>
-                  <span className="font-display text-2xl font-bold text-[var(--color-charcoal)]">
+                  <span className="font-display text-2xl font-semibold text-[var(--color-charcoal)]">
                     02
                   </span>
-                  <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--color-charcoal)]/55">
-                    DISCIPLINES
+                  <p className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
+                    Disciplines
                   </p>
                 </div>
                 <div data-about-metric>
-                  <span className="font-display text-2xl font-bold text-[var(--color-charcoal)]">
+                  <span className="font-display text-2xl font-semibold text-[var(--color-charcoal)]">
                     04
                   </span>
-                  <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--color-charcoal)]/55">
-                    STAGES
+                  <p className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
+                    Stages
                   </p>
                 </div>
                 <div data-about-metric>
-                  <span className="font-display text-2xl font-bold text-[var(--color-gold)]">
+                  <span className="font-display text-2xl font-semibold text-[var(--color-gold)]">
                     45°
                   </span>
-                  <p className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--color-charcoal)]/55">
-                    TRAJECTORY
+                  <p className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
+                    Trajectory
                   </p>
                 </div>
               </div>
@@ -186,8 +186,8 @@ export function AboutSection() {
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
               </Link>
 
-              <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-charcoal)]/50">
-                PRECISION • CLARITY • CRAFT
+              <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--color-charcoal)]/85 border-b border-[var(--color-charcoal)]/30 pb-1">
+                Precision · Clarity · Craft
               </span>
             </div>
           </div>
@@ -231,11 +231,11 @@ export function AboutSection() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-charcoal)]/55 via-transparent to-transparent" />
 
               <div className="absolute bottom-8 right-8 z-20 border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/65 backdrop-blur-sm px-4 py-2.5">
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
-                  STUDIO PERSPECTIVE
+                <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
+                  Studio Perspective
                 </p>
-                <p className="mt-0.5 font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--color-ivory)]">
-                  DESIGN × ENGINEERING × FILM
+                <p className="mt-0.5 font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]">
+                  Design × Engineering × Film
                 </p>
               </div>
             </div>

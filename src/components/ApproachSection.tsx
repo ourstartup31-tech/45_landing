@@ -229,8 +229,8 @@ export function ApproachSection() {
         <div className="relative z-20 mb-8 lg:mb-0 max-w-xl">
           <div className="mb-4 flex items-center gap-3">
             <CrosshairMarker variant="gold" size={14} />
-            <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-ivory)]/80">
-              OUR APPROACH
+            <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-ivory)]/80">
+              Our Approach
             </span>
           </div>
 
@@ -354,12 +354,12 @@ export function ApproachSection() {
                           }`}
                       />
                     </span>
-                    <span className="font-mono text-xs font-semibold tracking-[0.22em] text-[var(--color-charcoal)]">
+                    <span className="font-mono text-xs font-medium tracking-[0.12em] text-[var(--color-charcoal)]/80">
                       {stage.number}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
+                  <h3 className="font-display text-lg sm:text-xl font-semibold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
                     {stage.number} — {stage.title}
                   </h3>
 
@@ -371,7 +371,7 @@ export function ApproachSection() {
                     {stage.detail}
                   </p>
 
-                  <div className="mt-4 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/45">
+                  <div className="mt-4 font-mono text-[11px] tracking-[0.08em] text-[var(--color-charcoal)]/55">
                     {stage.coordinate}
                   </div>
                 </div>

@@ -13,7 +13,7 @@ export function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
 
-  const emailAddress = "hello@45degrees.studio";
+  const emailAddress = "creativemedia45d@gmail.com";
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -106,8 +106,8 @@ export function ContactSection() {
             <div>
               <div className="mb-5 flex items-center gap-3">
                 <CrosshairMarker variant="gold" size={14} />
-                <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-ivory)]/70">
-                  LET&apos;S CONNECT
+                <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-ivory)]/70">
+                  Let&apos;s Connect
                 </span>
               </div>
 
@@ -125,28 +125,28 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => openContactDrawer("Creative × Technology")}
-                  className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
+                  className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
                 >
                   <span>Start a Conversation</span>
                   <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
                 </button>
 
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/65">
+                <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/70">
                   <span className="h-2 w-2 rounded-full bg-[var(--color-gold)] animate-pulse" />
-                  OPEN FOR CUSTOM PROJECTS
+                  Open for custom projects
                 </span>
               </div>
             </div>
 
             <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 gap-8 border-t border-[var(--color-ivory)]/15 pt-8">
               <div>
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/45">
-                  DIRECT INQUIRIES
+                <p className="font-mono text-[11px] tracking-[0.08em] text-[var(--color-ivory)]/50">
+                  Direct Inquiries
                 </p>
                 <div className="mt-2.5 flex items-center gap-2.5">
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="font-mono text-xs sm:text-sm text-[var(--color-ivory)] hover:text-[var(--color-gold)] transition-colors"
+                    className="font-mono text-xs sm:text-sm normal-case text-[var(--color-ivory)] hover:text-[var(--color-gold)] transition-colors"
                   >
                     {emailAddress}
                   </a>
@@ -171,10 +171,10 @@ export function ContactSection() {
               </div>
 
               <div>
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/45">
-                  CHANNELS
+                <p className="font-mono text-[11px] tracking-[0.08em] text-[var(--color-ivory)]/50">
+                  Channels
                 </p>
-                <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-[0.12em]">
+                <ul className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs tracking-[0.04em]">
                   {[
                     { name: "Instagram", href: "#contact" },
                     { name: "LinkedIn", href: "#contact" },

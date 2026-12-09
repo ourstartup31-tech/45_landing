@@ -25,7 +25,7 @@ function AboutDetailContent() {
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-charcoal)]/15 pb-5">
               <Link
                 href="/#about"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to About 45°</span>
@@ -50,8 +50,8 @@ function AboutDetailContent() {
                   key={domain.id}
                   className="border border-[var(--color-charcoal)]/15 bg-[var(--color-paper)]/45 p-6"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-gold)] font-semibold">
-                    {domain.index} / {domain.label}
+                  <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)] font-medium">
+                    {domain.index} / {domain.id === "creative" ? "Creative Media" : "Technology Solutions"}
                   </p>
                   <ul className="mt-4 space-y-2 text-sm text-[var(--color-ink)]/85">
                     {domain.services.map((s) => (

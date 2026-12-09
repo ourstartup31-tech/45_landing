@@ -101,9 +101,9 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
-                  className={`group relative py-1 font-sans text-xs tracking-[0.14em] uppercase transition-colors ${isActive
-                    ? "text-[var(--color-charcoal)] font-bold"
-                    : "font-semibold text-[var(--color-charcoal)]/75 hover:text-[var(--color-charcoal)]"
+                  className={`group relative py-1 font-sans text-[13px] tracking-[0.02em] transition-colors ${isActive
+                    ? "text-[var(--color-charcoal)] font-semibold"
+                    : "font-medium text-[var(--color-charcoal)]/75 hover:text-[var(--color-charcoal)]"
                     }`}
                 >
                   {item.label}
@@ -184,7 +184,7 @@ export function Navbar() {
                   onClick={() => scrollToSection(link.id)}
                   className="flex items-baseline justify-between border-b border-[var(--color-ivory)]/10 pb-3 text-left group cursor-pointer"
                 >
-                  <span className="font-display text-2xl font-bold uppercase tracking-tight group-hover:text-[var(--color-gold)] transition-colors">
+                  <span className="font-display text-2xl font-semibold tracking-tight group-hover:text-[var(--color-gold)] transition-colors">
                     {link.label}
                   </span>
                   <span className="font-mono text-xs text-[var(--color-gold)]">
@@ -206,8 +206,8 @@ export function Navbar() {
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/50 text-center">
-                CREATIVE MEDIA × TECHNOLOGY SOLUTIONS
+              <p className="font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/60 text-center">
+                Creative Media × Technology Solutions
               </p>
             </div>
           </motion.div>

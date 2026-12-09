@@ -120,8 +120,8 @@ export function IntersectionSection() {
           <div>
             <div className="mb-4 flex items-center gap-3">
               <CrosshairMarker variant="dark" size={14} />
-              <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-charcoal)]/80">
-                THE 45° INTERSECTION
+              <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-charcoal)]/80">
+                The 45° Intersection
               </span>
             </div>
 
@@ -153,12 +153,12 @@ export function IntersectionSection() {
                 >
                   <div className="flex items-center justify-between">
                     <span
-                      className={`font-mono text-[10px] tracking-[0.22em] uppercase ${isSelected
+                      className={`font-mono text-xs tracking-[0.08em] ${isSelected
                         ? "text-[var(--color-gold)]"
                         : "text-[var(--color-charcoal)]/60"
                         }`}
                     >
-                      COMBINATION {track.index}
+                      Combination {track.index}
                     </span>
                     <span
                       className={`h-2 w-2 rotate-45 transition-colors ${isSelected
@@ -167,7 +167,7 @@ export function IntersectionSection() {
                         }`}
                     />
                   </div>
-                  <h3 className="mt-2 font-display text-base sm:text-lg font-bold uppercase tracking-[-0.01em]">
+                  <h3 className="mt-2 font-display text-base sm:text-lg font-semibold uppercase tracking-[-0.01em]">
                     {track.title}
                   </h3>
                 </button>
@@ -193,13 +193,13 @@ export function IntersectionSection() {
                 >
                   <div>
                     <div className="flex items-center justify-between border-b border-[var(--color-ivory)]/15 pb-4">
-                      <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
-                        UNIFIED BUILD {activeTrack.index} {"//"} 45° CONVERGENCE
+                      <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
+                        Unified Build {activeTrack.index} {"//"} 45° Convergence
                       </span>
                       <CrosshairMarker variant="light" size={14} />
                     </div>
 
-                    <h3 className="mt-5 font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.015em]">
+                    <h3 className="mt-5 font-display text-xl sm:text-2xl font-semibold uppercase tracking-[-0.015em]">
                       {activeTrack.title}
                     </h3>
                     <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--color-ivory)]/80">
@@ -209,8 +209,8 @@ export function IntersectionSection() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-[var(--color-ivory)]/15 py-6">
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-creative)] mb-3">
-                        01 / CREATIVE MEDIA LAYER
+                      <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-creative)] mb-3">
+                        01 / Creative Media Layer
                       </p>
                       <ul className="space-y-2 text-sm text-[var(--color-ivory)]/85">
                         {activeTrack.creativeOutputs.map((item) => (
@@ -223,8 +223,8 @@ export function IntersectionSection() {
                     </div>
 
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-technology-light)] mb-3">
-                        02 / TECHNOLOGY LAYER
+                      <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-technology-light)] mb-3">
+                        02 / Technology Layer
                       </p>
                       <ul className="space-y-2 text-sm text-[var(--color-ivory)]/85">
                         {activeTrack.techOutputs.map((item) => (
@@ -241,8 +241,8 @@ export function IntersectionSection() {
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="block font-mono text-[9px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/45">
-                    TRAJECTORY OUTCOME
+                  <span className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/50">
+                    Trajectory Outcome
                   </span>
                   <span className="text-sm font-medium text-[var(--color-gold)]">
                     {activeTrack.outcome}
@@ -252,7 +252,7 @@ export function IntersectionSection() {
                 <button
                   type="button"
                   onClick={() => openContactDrawer("Creative × Technology")}
-                  className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
+                  className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
                 >
                   <span>Scope This Build</span>
                   <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

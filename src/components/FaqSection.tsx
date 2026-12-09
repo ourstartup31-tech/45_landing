@@ -30,8 +30,8 @@ export function FaqSection() {
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="mb-4 flex items-center gap-3">
               <CrosshairMarker variant="dark" size={14} />
-              <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-charcoal)]/75">
-                BRIEFING & CLARITY
+              <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-charcoal)]/75">
+                Briefing & Clarity
               </span>
             </div>
 
@@ -46,8 +46,8 @@ export function FaqSection() {
             </p>
 
             <div className="mt-8 border-t border-[var(--color-charcoal)]/15 pt-6 max-w-sm">
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/60 mb-3">
-                HAVE A SPECIFIC REQUIREMENT?
+              <p className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/65 mb-3">
+                Have a specific requirement?
               </p>
               <button
                 type="button"
@@ -76,14 +76,14 @@ export function FaqSection() {
                   >
                     <div className="flex items-baseline gap-4 sm:gap-6">
                       <span
-                        className={`font-mono text-xs tracking-[0.18em] transition-colors ${isOpen
-                          ? "text-[var(--color-gold)] font-semibold"
-                          : "text-[var(--color-charcoal)]/50"
+                        className={`font-mono text-xs tracking-[0.1em] transition-colors ${isOpen
+                          ? "text-[var(--color-gold)] font-medium"
+                          : "text-[var(--color-charcoal)]/55"
                           }`}
                       >
                         {item.index}
                       </span>
-                      <h3 className="font-display text-[15px] sm:text-[17px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--color-charcoal)] group-hover:text-[var(--color-technology)] transition-colors">
+                      <h3 className="font-display text-[15px] sm:text-[17px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--color-charcoal)] group-hover:text-[var(--color-technology)] transition-colors">
                         {item.question}
                       </h3>
                     </div>

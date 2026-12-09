@@ -1,7 +1,9 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PROJECTS } from "@/data/siteData";
 import { ProjectDetailPage } from "@/components/ProjectDetailPage";
+import { RouteShellFallback } from "@/components/RouteShellFallback";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ id: project.id }));
@@ -23,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function WorkProjectPage({
+async function WorkRouteContent({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -35,4 +37,23 @@ export default async function WorkProjectPage({
   }
 
   return <ProjectDetailPage project={project} />;
+}
+
+export default function WorkProjectPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <RouteShellFallback
+          backHref="/#work"
+          backLabel="Back to Selected Work"
+        />
+      }
+    >
+      <WorkRouteContent params={params} />
+    </Suspense>
+  );
 }

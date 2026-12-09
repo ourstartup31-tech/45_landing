@@ -19,19 +19,64 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
   const otherDomain = DOMAINS.find((d) => d.id !== domain.id) ?? DOMAINS[0];
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[var(--color-ivory)]">
       <main>
-        <section className="relative overflow-hidden bg-[var(--color-ivory)] paper-grain pt-12 pb-20 lg:pt-16 lg:pb-24 border-b border-[var(--color-charcoal)]/12">
+        <section
+          className={`relative overflow-hidden paper-grain pt-12 pb-20 lg:pt-16 lg:pb-24 border-b border-[var(--color-charcoal)]/15 ${
+            isCreative ? "bg-domain-hero-creative" : "bg-domain-hero-tech"
+          }`}
+        >
           <div
-            className="pointer-events-none absolute inset-0 architectural-grid"
+            className="pointer-events-none absolute inset-0 architectural-grid opacity-60"
             aria-hidden="true"
           />
+
+          <svg
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 1440 760"
+            preserveAspectRatio="xMidYMid slice"
+            fill="none"
+            aria-hidden="true"
+          >
+            <line
+              x1="540"
+              y1="760"
+              x2="1300"
+              y2="0"
+              stroke={isCreative ? "rgba(182,149,83,0.34)" : "rgba(72,87,109,0.32)"}
+              strokeWidth="1.25"
+            />
+            <line
+              x1="760"
+              y1="760"
+              x2="1440"
+              y2="80"
+              stroke="rgba(23,24,27,0.08)"
+              strokeWidth="1"
+              strokeDasharray="6 6"
+            />
+            <circle
+              cx="1020"
+              cy="380"
+              r="290"
+              stroke={isCreative ? "rgba(23,24,27,0.08)" : "rgba(72,87,109,0.14)"}
+              strokeWidth="1"
+            />
+            <circle
+              cx="1020"
+              cy="380"
+              r="210"
+              stroke="rgba(182,149,83,0.22)"
+              strokeWidth="1"
+              strokeDasharray="4 6"
+            />
+          </svg>
 
           <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/#domains"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to All Domains</span>
@@ -39,21 +84,21 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
 
               <CrosshairMarker
                 variant="dark"
-                label={`${domain.index} // ${domain.label}`}
+                label={`${domain.index} // ${isCreative ? "Creative Media" : "Technology Solutions"}`}
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6">
-                <div className="mb-5 inline-flex items-center gap-2.5 border border-[var(--color-charcoal)]/20 bg-[var(--color-paper)]/60 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-charcoal)]">
+                <div className="mb-4 inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.08em] text-[var(--color-charcoal)]/75">
                   <span
                     className="h-2 w-2"
                     style={{ backgroundColor: domain.accentColor }}
                   />
-                  {domain.index} / {domain.label}
+                  {domain.index} / {isCreative ? "Creative Media" : "Technology Solutions"}
                 </div>
 
-                <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(1.75rem,3.1vw,2.65rem)]">
+                <h1 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(1.75rem,3.1vw,2.65rem)]">
                   {domain.headline}
                 </h1>
 
@@ -71,9 +116,9 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   <button
                     type="button"
                     onClick={() => openContactDrawer(domain.label)}
-                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                   >
-                    <span>Discuss {domain.label}</span>
+                    <span>Discuss {isCreative ? "Creative Media" : "Technology"}</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
                   </button>
 
@@ -112,59 +157,95 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-[var(--color-charcoal)] text-[var(--color-ivory)] py-20 lg:py-28 border-t border-[var(--color-ivory)]/12">
-          <div
-            className="pointer-events-none absolute inset-0 bg-domains-pattern"
+        <section
+          className={`relative overflow-hidden paper-grain text-[var(--color-charcoal)] py-20 lg:py-28 ${
+            isCreative ? "bg-domain-deliver-creative" : "bg-domain-deliver-tech"
+          }`}
+        >
+          <svg
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            viewBox="0 0 1440 900"
+            preserveAspectRatio="none"
+            fill="none"
             aria-hidden="true"
-          />
+          >
+            <line
+              x1="-120"
+              y1="900"
+              x2="780"
+              y2="0"
+              stroke={isCreative ? "rgba(182,149,83,0.24)" : "rgba(72,87,109,0.22)"}
+              strokeWidth="1.2"
+            />
+            <line
+              x1="620"
+              y1="900"
+              x2="1520"
+              y2="0"
+              stroke="rgba(23,24,27,0.07)"
+              strokeWidth="1"
+            />
+          </svg>
 
           <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
             <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div>
                 <div className="mb-4 flex items-center gap-3">
-                  <CrosshairMarker variant="gold" size={14} />
-                  <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-ivory)]/75">
-                    CAPABILITIES SPECIFICATION
+                  <CrosshairMarker variant="dark" size={14} />
+                  <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-charcoal)]/75">
+                    Capabilities Specification
                   </span>
                 </div>
-                <h2 className="font-display font-bold uppercase text-[var(--color-ivory)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
+                <h2 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
                   WHAT WE DELIVER<span className="text-[var(--color-gold)]">.</span>
                 </h2>
               </div>
 
-              <span className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--color-gold)]">
-                {String(domain.serviceDetails.length).padStart(2, "0")} CORE SERVICES
+              <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-charcoal)]/70">
+                {String(domain.serviceDetails.length).padStart(2, "0")} Core Services
               </span>
             </div>
 
-            <div className="border-t border-[var(--color-ivory)]/18">
+            <div className="space-y-3">
               {domain.serviceDetails.map((service, idx) => (
                 <div
                   key={service.title}
-                  className="group relative border-b border-[var(--color-ivory)]/15 py-7 sm:py-8 px-2 sm:px-6 transition-colors duration-300 hover:bg-[var(--color-ink)]/75"
+                  className="group relative border border-[var(--color-charcoal)]/14 bg-[var(--color-ivory)]/72 backdrop-blur-sm py-6 sm:py-7 px-5 sm:px-7 transition-all duration-300 hover:bg-[var(--color-ivory)] hover:border-[var(--color-charcoal)]/28"
                 >
                   <span
-                    className="pointer-events-none absolute left-0 top-0 bottom-0 w-[3px] bg-[var(--color-gold)] scale-y-0 origin-top transition-transform duration-300 group-hover:scale-y-100"
+                    className={`pointer-events-none absolute left-0 top-0 bottom-0 w-[3px] scale-y-0 origin-top transition-transform duration-300 group-hover:scale-y-100 ${
+                      isCreative ? "bg-[var(--color-gold)]" : "bg-[var(--color-technology)]"
+                    }`}
                     aria-hidden="true"
                   />
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center">
                     <div className="lg:col-span-5 flex items-baseline gap-5">
-                      <span className="font-mono text-xs tracking-[0.2em] text-[var(--color-gold)]">
+                      <span
+                        className={`font-mono text-xs font-medium tracking-[0.12em] ${
+                          isCreative ? "text-[#8A6D32]" : "text-[var(--color-technology)]"
+                        }`}
+                      >
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[-0.015em] text-[var(--color-ivory)]">
+                      <h3 className="font-display text-lg sm:text-xl font-semibold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
                         {service.title}
                       </h3>
                     </div>
 
                     <div className="lg:col-span-5">
-                      <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--color-ivory)]/78">
+                      <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--color-ink)]/85">
                         {service.summary}
                       </p>
                     </div>
 
                     <div className="lg:col-span-2 lg:text-right">
-                      <span className="inline-block border border-[var(--color-ivory)]/20 px-3 py-1 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--color-gold)]">
+                      <span
+                        className={`inline-block font-mono text-xs tracking-[0.04em] ${
+                          isCreative
+                            ? "text-[var(--color-charcoal)]/70"
+                            : "text-[var(--color-technology)]"
+                        }`}
+                      >
                         {service.focus}
                       </span>
                     </div>

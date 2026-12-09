@@ -111,8 +111,8 @@ export function SelectedWorkSection() {
           <div>
             <div className="mb-4 flex items-center gap-3">
               <CrosshairMarker variant="dark" size={14} />
-              <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-charcoal)]/75">
-                SELECTED WORK
+              <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-charcoal)]/75">
+                Selected Work
               </span>
             </div>
 
@@ -139,7 +139,7 @@ export function SelectedWorkSection() {
                     setRailProgress(0);
                     railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                   }}
-                  className={`relative px-3.5 py-2 font-sans text-[11px] font-semibold tracking-[0.14em] uppercase transition-colors cursor-pointer ${active
+                  className={`relative px-3.5 py-2 font-sans text-xs font-medium tracking-[0.04em] transition-colors cursor-pointer ${active
                     ? "text-[var(--color-ivory)]"
                     : "text-[var(--color-charcoal)]/70 hover:text-[var(--color-charcoal)]"
                     }`}
@@ -158,11 +158,11 @@ export function SelectedWorkSection() {
           </div>
         </div>
 
-        <div className="mb-6 flex items-center justify-between border-b border-[var(--color-charcoal)]/12 pb-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55">
+        <div className="mb-6 flex items-center justify-between border-b border-[var(--color-charcoal)]/12 pb-3 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
           <span>
-            SHOWING {String(filteredProjects.length).padStart(2, "0")} / ILLUSTRATIVE PORTFOLIO CONCEPTS
+            Showing {String(filteredProjects.length).padStart(2, "0")} / Illustrative portfolio concepts
           </span>
-          <span className="hidden sm:inline">CLICK ANY PLATE FOR SPECIFICATION</span>
+          <span className="hidden sm:inline">Click any plate for specification</span>
         </div>
 
         <div
@@ -282,8 +282,8 @@ export function SelectedWorkSection() {
                     </svg>
 
                     <div className="absolute inset-x-5 bottom-5 flex items-center justify-end border-t border-[var(--color-ivory)]/25 pt-3">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--color-gold)] translate-y-1 opacity-85 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
-                        INSPECT
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-[var(--color-gold)] translate-y-1 opacity-85 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                        Inspect
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -292,16 +292,16 @@ export function SelectedWorkSection() {
                   <div className="mt-4 border-l-2 border-[var(--color-charcoal)]/20 pl-4 transition-colors duration-300 group-hover:border-[var(--color-gold)]">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`font-mono text-[10px] font-semibold tracking-[0.2em] uppercase ${isCreative
+                        className={`font-mono text-xs font-medium tracking-[0.06em] ${isCreative
                           ? "text-[var(--color-charcoal)]/65"
                           : "text-[var(--color-technology)]"
                           }`}
                       >
-                        {project.category}
+                        {isCreative ? "Creative Media" : "Technology Solutions"}
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 font-display text-lg sm:text-xl font-bold uppercase tracking-[-0.015em] leading-[1.15] text-[var(--color-charcoal)] group-hover:text-[var(--color-technology)] transition-colors">
+                    <h3 className="mt-1.5 font-display text-lg sm:text-xl font-semibold uppercase tracking-[-0.015em] leading-[1.15] text-[var(--color-charcoal)] group-hover:text-[var(--color-technology)] transition-colors">
                       {project.title}
                     </h3>
 
@@ -323,8 +323,8 @@ export function SelectedWorkSection() {
               style={{ width: `${Math.max(18, railProgress * 100)}%` }}
             />
           </div>
-          <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-charcoal)]/55">
-            DRAG OR SCROLL
+          <span className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
+            Drag or scroll
           </span>
         </div>
       </div>

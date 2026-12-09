@@ -33,7 +33,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       number: "02",
       heading: "How We Use Your Information",
       body: [
-        "Information shared through our inquiry forms or direct email (hello@45degrees.studio) is used exclusively to evaluate your brief, schedule discovery conversations, prepare tailored proposals, and deliver contracted creative or engineering work.",
+        "Information shared through our inquiry forms or direct email (creativemedia45d@gmail.com) is used exclusively to evaluate your brief, schedule discovery conversations, prepare tailored proposals, and deliver contracted creative or engineering work.",
         "We do not sell, rent, or trade your personal or organizational contact information to third-party data brokers or external marketing lists.",
       ],
     },
@@ -64,7 +64,7 @@ export const PRIVACY_POLICY: LegalDocument = {
       number: "06",
       heading: "Your Rights & Contact",
       body: [
-        "You may request access to, correction of, or deletion of personal information previously submitted to 45° at any time by writing to hello@45degrees.studio.",
+        "You may request access to, correction of, or deletion of personal information previously submitted to 45° at any time by writing to creativemedia45d@gmail.com.",
       ],
     },
   ],
@@ -118,7 +118,7 @@ export const TERMS_AND_CONDITIONS: LegalDocument = {
       number: "06",
       heading: "Updates & Contact",
       body: [
-        "45° reserves the right to revise these Terms & Conditions at any time by updating this page. Questions regarding legal terms, licensing, or studio agreements may be directed to hello@45degrees.studio.",
+        "45° reserves the right to revise these Terms & Conditions at any time by updating this page. Questions regarding legal terms, licensing, or studio agreements may be directed to creativemedia45d@gmail.com.",
       ],
     },
   ],

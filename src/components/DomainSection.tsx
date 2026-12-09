@@ -126,8 +126,8 @@ export function DomainSection() {
           <div>
             <div className="mb-4 flex items-center gap-3">
               <CrosshairMarker variant="gold" size={14} />
-              <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-ivory)]/75">
-                OUR DOMAINS
+              <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-ivory)]/75">
+                Our Domains
               </span>
             </div>
 
@@ -139,8 +139,8 @@ export function DomainSection() {
           </div>
 
           <div className="max-w-sm border-l border-[var(--color-ivory)]/20 pl-5">
-            <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[var(--color-gold)] mb-1.5">
-              DUAL-DISCIPLINE ARCHITECTURE
+            <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)] mb-1.5">
+              Dual-Discipline Architecture
             </p>
             <p className="text-sm leading-relaxed text-[var(--color-paper)]/85">
               Visual storytelling and custom engineering operating in two distinct directions, united by one shared philosophy.
@@ -217,12 +217,12 @@ export function DomainSection() {
                     }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2.5 border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/55 backdrop-blur-sm px-3.5 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-ivory)]">
+                    <span className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]/85">
                       <span
                         className="h-2 w-2"
                         style={{ backgroundColor: domain.accentColor }}
                       />
-                      {domain.index} / {domain.label}
+                      {domain.index} / {isCreative ? "Creative Media" : "Technology Solutions"}
                     </span>
 
                     <CrosshairMarker variant="light" size={14} />
@@ -231,10 +231,10 @@ export function DomainSection() {
                   <div className="mt-auto pt-16 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
                     <div className="mb-3 flex items-center gap-2.5">
                       <span className="h-[1px] w-4 bg-[var(--color-gold)] transition-all duration-500 group-hover:w-10" />
-                      <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
+                      <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
                         {isCreative
-                          ? "FILMS • POST-PRODUCTION • MOTION VFX"
-                          : "WEB SYSTEMS • CUSTOM APPS • SOFTWARE"}
+                          ? "Films · Post-Production · Motion VFX"
+                          : "Web Systems · Custom Apps · Software"}
                       </p>
                     </div>
 
@@ -246,7 +246,7 @@ export function DomainSection() {
                       {domain.description}
                     </p>
 
-                    <div className="btn-trapezium mt-7 inline-flex items-center gap-3.5 bg-[var(--color-gold)] px-8 py-3.5 font-sans text-xs sm:text-[13px] font-bold tracking-[0.15em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
+                    <div className="btn-trapezium mt-7 inline-flex items-center gap-3.5 bg-[var(--color-gold)] px-8 py-3.5 font-sans text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
                       <span>{domain.cta}</span>
                       <span className="inline-flex h-6 w-6 items-center justify-center bg-[var(--color-charcoal)] text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-3.5 w-3.5" />

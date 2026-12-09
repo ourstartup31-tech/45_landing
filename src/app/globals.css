@@ -123,6 +123,42 @@ body {
   background-size: 100% 136px;
 }
 
+.bg-domain-hero-creative {
+  background-color: #EFE5D8;
+  background-image:
+    radial-gradient(ellipse 58% 64% at 78% 42%, rgba(161, 159, 169, 0.28), transparent 68%),
+    radial-gradient(ellipse 46% 52% at 14% 82%, rgba(182, 149, 83, 0.16), transparent 64%),
+    linear-gradient(135deg, #F3E5D5 0%, #EAE0D4 48%, #DDD2C8 100%);
+}
+
+.bg-domain-hero-tech {
+  background-color: #E7E5E0;
+  background-image:
+    radial-gradient(ellipse 60% 66% at 80% 42%, rgba(72, 87, 109, 0.24), transparent 68%),
+    radial-gradient(ellipse 44% 50% at 14% 84%, rgba(182, 149, 83, 0.13), transparent 64%),
+    linear-gradient(135deg, #F3E5D5 0%, #E6E4DF 46%, #D3DCE5 100%);
+}
+
+.bg-domain-deliver-creative {
+  background-color: #DFD4C8;
+  background-image:
+    radial-gradient(ellipse 55% 50% at 86% 16%, rgba(182, 149, 83, 0.17), transparent 64%),
+    radial-gradient(ellipse 50% 55% at 12% 88%, rgba(161, 159, 169, 0.24), transparent 66%),
+    repeating-linear-gradient(135deg, rgba(23, 24, 27, 0.032) 0 1px, transparent 1px 64px),
+    linear-gradient(135deg, #E8DDD0 0%, #DDD0C3 52%, #CFC2B7 100%);
+}
+
+.bg-domain-deliver-tech {
+  background-color: #D5DDE6;
+  background-image:
+    radial-gradient(ellipse 58% 52% at 85% 18%, rgba(72, 87, 109, 0.22), transparent 65%),
+    radial-gradient(ellipse 48% 54% at 14% 86%, rgba(182, 149, 83, 0.13), transparent 64%),
+    linear-gradient(to right, rgba(72, 87, 109, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(72, 87, 109, 0.07) 1px, transparent 1px),
+    linear-gradient(135deg, #E4E6E4 0%, #D5DDE7 54%, #C7D2DF 100%);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px, 100% 100%;
+}
+
 .bg-faq-margin {
   background-image: linear-gradient(to right,
       transparent 0,

@@ -28,19 +28,30 @@ export function Footer() {
             <Link href="/" aria-label="45 degrees home">
               <BrandMark inverted />
             </Link>
-            <p className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--color-ivory)]/70">
-              CREATIVE MEDIA × TECHNOLOGY SOLUTIONS
+            <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]/70">
+              Creative Media × Technology Solutions
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-[var(--color-ivory)]/60">
               We study every angle, find the right trajectory and take ideas further.
             </p>
+            <div className="pt-2 space-y-1">
+              <p className="font-mono text-[11px] tracking-[0.1em] text-[var(--color-gold)]">
+                Direct Email
+              </p>
+              <a
+                href="mailto:creativemedia45d@gmail.com"
+                className="inline-block font-mono text-xs sm:text-sm normal-case text-[var(--color-ivory)]/80 hover:text-[var(--color-gold)] transition-colors"
+              >
+                creativemedia45d@gmail.com
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
-              NAVIGATION
+            <p className="font-mono text-[11px] tracking-[0.1em] text-[var(--color-gold)]">
+              Navigation
             </p>
-            <ul className="space-y-2 font-mono text-xs tracking-[0.14em] uppercase">
+            <ul className="space-y-2 font-mono text-xs tracking-[0.04em]">
               {[
                 { label: "Domains", id: "domains" },
                 { label: "Selected Work", id: "work" },
@@ -68,19 +79,19 @@ export function Footer() {
 
           <div className="md:col-span-4 space-y-6">
             <div className="space-y-3">
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
-                PRACTICE AREAS
+              <p className="font-mono text-[11px] tracking-[0.1em] text-[var(--color-gold)]">
+                Practice Areas
               </p>
               <div className="space-y-2.5">
                 <Link
                   href="/domains/creative-media"
-                  className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                  className="block font-mono text-xs tracking-[0.04em] text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
                 >
                   01 / Creative Media &rarr;
                 </Link>
                 <Link
                   href="/domains/technology-solutions"
-                  className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                  className="block font-mono text-xs tracking-[0.04em] text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
                 >
                   02 / Technology Solutions &rarr;
                 </Link>
@@ -88,19 +99,19 @@ export function Footer() {
             </div>
 
             <div className="space-y-3">
-              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-gold)]">
-                LEGAL
+              <p className="font-mono text-[11px] tracking-[0.1em] text-[var(--color-gold)]">
+                Legal
               </p>
               <div className="space-y-2.5">
                 <Link
                   href="/privacy-policy"
-                  className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                  className="block font-mono text-xs tracking-[0.04em] text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
                 >
                   Privacy Policy &rarr;
                 </Link>
                 <Link
                   href="/terms-and-conditions"
-                  className="block font-mono text-xs tracking-[0.14em] uppercase text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                  className="block font-mono text-xs tracking-[0.04em] text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
                 >
                   Terms &amp; Conditions &rarr;
                 </Link>
@@ -110,11 +121,11 @@ export function Footer() {
         </div>
 
         <div className="mt-10 pt-6 border-t border-[var(--color-ivory)]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--color-ivory)]/45">
-            © 2026 45° — ALL TRAJECTORIES RESERVED.
+          <p className="font-mono text-[11px] tracking-[0.06em] text-[var(--color-ivory)]/50">
+            © 2026 45° — All trajectories reserved.
           </p>
 
-          <div className="flex flex-wrap items-center gap-6 font-mono text-[10px] tracking-[0.2em] uppercase">
+          <div className="flex flex-wrap items-center gap-6 font-mono text-[11px] tracking-[0.06em]">
             <Link
               href="/privacy-policy"
               className="text-[var(--color-ivory)]/65 hover:text-[var(--color-gold)] transition-colors"

@@ -116,18 +116,7 @@ export function InteractiveModals() {
                 transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="h-[2.5px] w-full origin-left bg-[var(--color-gold)]"
               />
-              <div className="flex items-center justify-end border-b border-[var(--color-ivory)]/15 px-6 py-3.5">
-                <button
-                  type="button"
-                  onClick={handleCloseApproach}
-                  aria-label="Close approach showcase"
-                  className="border border-[var(--color-ivory)]/20 p-1.5 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="relative min-h-[360px] sm:min-h-[420px] p-8 sm:p-12 flex flex-col justify-between bg-[var(--color-charcoal)] overflow-hidden">
+              <div className="relative min-h-[420px] sm:min-h-[480px] p-8 sm:p-12 flex flex-col justify-between bg-[var(--color-charcoal)] overflow-hidden">
                 <AnimatePresence mode="sync">
                   <motion.div
                     key={currentStage.image}
@@ -186,13 +175,21 @@ export function InteractiveModals() {
                 </svg>
 
                 <div
-                  className={`relative z-10 flex items-center ${
-                    isRightAligned ? "justify-start" : "justify-end"
+                  className={`relative z-20 flex items-center gap-4 ${
+                    isRightAligned ? "justify-between" : "justify-end"
                   }`}
                 >
-                  <span className="font-mono text-xs tracking-[0.2em] text-[var(--color-ivory)]/55">
-                    FRAME {currentStage.number} / 04
+                  <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]/65">
+                    Frame {currentStage.number} / 04
                   </span>
+                  <button
+                    type="button"
+                    onClick={handleCloseApproach}
+                    aria-label="Close approach showcase"
+                    className="border border-[var(--color-ivory)]/25 bg-[var(--color-ink)]/55 backdrop-blur-sm p-1.5 text-[var(--color-ivory)]/85 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
                 </div>
 
                 <AnimatePresence mode="wait">
@@ -206,8 +203,8 @@ export function InteractiveModals() {
                       isRightAligned ? "ml-auto text-right" : "text-left"
                     }`}
                   >
-                    <span className="font-mono text-xs tracking-[0.26em] uppercase text-[var(--color-gold)]">
-                      STAGE {currentStage.number}
+                    <span className="font-mono text-xs tracking-[0.1em] text-[var(--color-gold)]">
+                      Stage {currentStage.number}
                     </span>
                     <h3 className="mt-2 font-display text-2xl sm:text-4xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
                       {currentStage.title}
@@ -232,12 +229,12 @@ export function InteractiveModals() {
                           setReelChapter(i);
                           setAutoAdvance(false);
                         }}
-                        className={`px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] uppercase border transition-colors cursor-pointer ${reelChapter === i
-                          ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-semibold"
-                          : "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/70 hover:border-[var(--color-ivory)]/50"
+                        className={`px-3 py-1.5 font-mono text-xs tracking-[0.04em] border transition-colors cursor-pointer ${reelChapter === i
+                          ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-medium"
+                          : "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-ivory)]/50"
                           }`}
                       >
-                        {stage.number} {stage.title}
+                        {stage.number} · {stage.title.charAt(0) + stage.title.slice(1).toLowerCase()}
                       </button>
                     ))}
                   </div>
@@ -245,7 +242,7 @@ export function InteractiveModals() {
                   <button
                     type="button"
                     onClick={() => openContactDrawer("Approach Inquiry")}
-                    className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-gold)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.14em] uppercase text-[var(--color-gold)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
                   >
                     <span>Start a Project</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -304,8 +301,8 @@ export function InteractiveModals() {
                 <div className="flex items-center justify-between border-b border-[var(--color-charcoal)]/15 pb-4">
                   <div className="flex items-center gap-3">
                     <CrosshairMarker variant="gold" size={14} />
-                    <span className="font-mono text-xs tracking-[0.22em] uppercase text-[var(--color-charcoal)]/75">
-                      {activeDomain.index} / {activeDomain.label}
+                    <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-charcoal)]/75">
+                      {activeDomain.index} / {activeDomain.id === "creative" ? "Creative Media" : "Technology Solutions"}
                     </span>
                   </div>
                   <button
@@ -367,8 +364,8 @@ export function InteractiveModals() {
                       </motion.p>
 
                       <div className="mt-6 border-t border-[var(--color-charcoal)]/15 pt-5">
-                        <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[var(--color-charcoal)]/55 mb-3.5">
-                          CORE CAPABILITIES
+                        <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-charcoal)]/60 mb-3.5">
+                          Core Capabilities
                         </p>
                         <ul className="space-y-2.5">
                           {activeDomain.services.map((service, i) => (
@@ -466,8 +463,8 @@ export function InteractiveModals() {
                 <div className="flex items-center justify-between border-b border-[var(--color-ivory)]/15 pb-4">
                   <div className="flex items-center gap-3">
                     <CrosshairMarker variant="gold" size={14} />
-                    <span className="font-mono text-xs tracking-[0.22em] uppercase text-[var(--color-gold)]">
-                      START A CONVERSATION
+                    <span className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
+                      Start a Conversation
                     </span>
                   </div>
                   <button
@@ -500,10 +497,10 @@ export function InteractiveModals() {
                       </span>{" "}
                       is prepared. For immediate studio correspondence, reach us directly at{" "}
                       <a
-                        href="mailto:hello@45degrees.studio"
+                        href="mailto:creativemedia45d@gmail.com"
                         className="underline text-[var(--color-ivory)]"
                       >
-                        hello@45degrees.studio
+                        creativemedia45d@gmail.com
                       </a>
                       .
                     </p>
@@ -541,15 +538,15 @@ export function InteractiveModals() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.38, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <span className="block font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/55 mb-2.5">
-                        DIRECTION
+                      <span className="block font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]/60 mb-2.5">
+                        Direction
                       </span>
                       <div className="flex flex-wrap gap-2">
                         {Array.from(
                           new Set([
                             "Creative × Technology",
-                            "CREATIVE MEDIA",
-                            "TECHNOLOGY SOLUTIONS",
+                            "Creative Media",
+                            "Technology Solutions",
                             ...(contactDefaultTopic ? [contactDefaultTopic] : []),
                           ])
                         ).map((topic) => (
@@ -557,8 +554,8 @@ export function InteractiveModals() {
                             key={topic}
                             type="button"
                             onClick={() => setSelectedTopic(topic)}
-                            className={`px-3.5 py-2 font-mono text-[10px] tracking-[0.16em] uppercase border transition-colors cursor-pointer ${effectiveTopic === topic
-                              ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-semibold"
+                            className={`px-3.5 py-2 font-mono text-xs tracking-[0.04em] border transition-colors cursor-pointer ${effectiveTopic === topic
+                              ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-medium"
                               : "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-ivory)]/45"
                               }`}
                           >
@@ -577,9 +574,9 @@ export function InteractiveModals() {
                       <div>
                         <label
                           htmlFor="inquiry-name"
-                          className="block font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/55 mb-2"
+                          className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/65 mb-2"
                         >
-                          YOUR NAME
+                          Your Name
                         </label>
                         <input
                           id="inquiry-name"
@@ -595,9 +592,9 @@ export function InteractiveModals() {
                       <div>
                         <label
                           htmlFor="inquiry-email"
-                          className="block font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/55 mb-2"
+                          className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/65 mb-2"
                         >
-                          EMAIL ADDRESS
+                          Email Address
                         </label>
                         <input
                           id="inquiry-email"
@@ -618,9 +615,9 @@ export function InteractiveModals() {
                     >
                       <label
                         htmlFor="inquiry-brief"
-                        className="block font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/55 mb-2"
+                        className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/65 mb-2"
                       >
-                        PROJECT SCOPE / CHALLENGE
+                        Project Scope / Challenge
                       </label>
                       <textarea
                         id="inquiry-brief"
@@ -638,8 +635,14 @@ export function InteractiveModals() {
                       transition={{ duration: 0.38, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2"
                     >
-                      <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--color-ivory)]/45">
-                        45° STUDIO // hello@45degrees.studio
+                      <span className="font-mono text-xs tracking-[0.04em] text-[var(--color-ivory)]/55">
+                        45° Studio //{" "}
+                        <a
+                          href="mailto:creativemedia45d@gmail.com"
+                          className="normal-case tracking-normal text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                        >
+                          creativemedia45d@gmail.com
+                        </a>
                       </span>
 
                       <button

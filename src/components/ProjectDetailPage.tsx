@@ -35,7 +35,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/#work"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
+                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Selected Work</span>
@@ -43,13 +43,13 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
 
               <CrosshairMarker
                 variant="dark"
-                label={project.category}
+                label={isCreative ? "Creative Media" : "Technology Solutions"}
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6">
-                <div className="mb-5 inline-flex items-center gap-2.5 border border-[var(--color-charcoal)]/20 bg-[var(--color-paper)]/60 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--color-charcoal)]">
+                <div className="mb-4 inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75">
                   <span
                     className="h-2 w-2"
                     style={{ backgroundColor: matchedDomain.accentColor }}
@@ -57,7 +57,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                   {project.subtitle}
                 </div>
 
-                <h1 className="font-display font-extrabold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(1.75rem,3vw,2.55rem)]">
+                <h1 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.03em] leading-[0.98] text-[clamp(1.75rem,3vw,2.55rem)]">
                   {project.title}
                 </h1>
 
@@ -72,14 +72,14 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                 </blockquote>
 
                 <div className="mt-8 border-t border-[var(--color-charcoal)]/15 pt-5">
-                  <p className="font-mono text-[10px] tracking-[0.24em] uppercase text-[var(--color-charcoal)]/60 mb-3">
-                    KEY DELIVERABLES
+                  <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-charcoal)]/65 mb-3">
+                    Key Deliverables
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     {project.deliverables.map((item) => (
                       <span
                         key={item}
-                        className="border border-[var(--color-charcoal)]/20 bg-[var(--color-paper)]/70 px-3 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--color-charcoal)]"
+                        className="border border-[var(--color-charcoal)]/18 px-3 py-1.5 font-mono text-xs tracking-[0.03em] text-[var(--color-charcoal)]"
                       >
                         {item}
                       </span>
@@ -91,7 +91,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                   <button
                     type="button"
                     onClick={() => openContactDrawer(project.category)}
-                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                   >
                     <span>Start Similar Brief</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -101,7 +101,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                     href={`/domains/${matchedDomain.slug}`}
                     className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-paper)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors"
                   >
-                    <span>Explore {matchedDomain.label}</span>
+                    <span>Explore {matchedDomain.id === "creative" ? "Creative Media" : "Technology"}</span>
                     <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -146,12 +146,12 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
 
           <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div>
-              <span className="block font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--color-ivory)]/60">
-                NEXT PORTFOLIO CONCEPT
+              <span className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/60">
+                Next Portfolio Concept
               </span>
               <Link
                 href={`/work/${nextProject.id}`}
-                className="cta-arrow-trigger mt-1 inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold uppercase text-[var(--color-ivory)] hover:text-[var(--color-gold)] transition-colors"
+                className="cta-arrow-trigger mt-1 inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-semibold uppercase text-[var(--color-ivory)] hover:text-[var(--color-gold)] transition-colors"
               >
                 <span>{nextProject.title}</span>
                 <ArrowUpRight className="cta-arrow-icon h-5 w-5 text-[var(--color-gold)]" />
@@ -160,7 +160,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
 
             <Link
               href="/#work"
-              className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-bold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors"
+              className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors"
             >
               <span>All Selected Work</span>
               <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

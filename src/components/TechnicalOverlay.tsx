@@ -41,7 +41,7 @@ export function CrosshairMarker({
       </svg>
       {label && (
         <span
-          className={`font-mono text-[10px] tracking-[0.2em] uppercase ${variant === "gold"
+          className={`font-mono text-[11px] tracking-[0.08em] ${variant === "gold"
             ? "text-[var(--color-gold)]"
             : variant === "light"
               ? "text-[var(--color-ivory)]/60"
@@ -140,7 +140,7 @@ export function MeasurementTickBar({
 
   return (
     <div
-      className={`pointer-events-none flex items-center justify-between border-t pt-2 font-mono text-[10px] tracking-[0.2em] uppercase select-none ${borderColor} ${className}`}
+      className={`pointer-events-none flex items-center justify-between border-t pt-2 font-mono text-[11px] tracking-[0.08em] select-none ${borderColor} ${className}`}
       aria-hidden="true"
     >
       <span>{leftLabel}</span>

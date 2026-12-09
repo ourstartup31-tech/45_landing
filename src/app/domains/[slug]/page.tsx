@@ -1,7 +1,9 @@
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DOMAINS } from "@/data/siteData";
 import { DomainDetailPage } from "@/components/DomainDetailPage";
+import { RouteShellFallback } from "@/components/RouteShellFallback";
 
 export function generateStaticParams() {
   return DOMAINS.map((domain) => ({ slug: domain.slug }));
@@ -23,7 +25,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function DomainPage({
+async function DomainRouteContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -35,4 +37,23 @@ export default async function DomainPage({
   }
 
   return <DomainDetailPage domain={domain} />;
+}
+
+export default function DomainPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <RouteShellFallback
+          backHref="/#domains"
+          backLabel="Back to All Domains"
+        />
+      }
+    >
+      <DomainRouteContent params={params} />
+    </Suspense>
+  );
 }
