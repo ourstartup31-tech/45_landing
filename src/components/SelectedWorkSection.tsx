@@ -6,13 +6,17 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS } from "@/data/siteData";
 import { CrosshairMarker } from "./TechnicalOverlay";
 import { useSite, type WorkFilter } from "./AnimationProvider";
 import { handleTiltLeave, handleTiltMove } from "@/lib/tilt3d";
 
-const FILTERS: WorkFilter[] = ["ALL", "CREATIVE MEDIA", "TECHNOLOGY SOLUTIONS"];
+const FILTERS: Array<{ value: WorkFilter; label: string }> = [
+  { value: "ALL", label: "All Work" },
+  { value: "CREATIVE MEDIA", label: "Creative Media" },
+  { value: "TECHNOLOGY SOLUTIONS", label: "Technology Solutions" },
+];
 
 export function SelectedWorkSection() {
   const {
@@ -96,20 +100,20 @@ export function SelectedWorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[var(--color-paper)] paper-grain pt-24 pb-12 lg:pt-28 lg:pb-14 border-t border-[var(--color-charcoal)]/15"
+      className="relative overflow-hidden bg-[var(--color-paper)] paper-grain pt-20 pb-12 sm:pt-24 lg:pt-28 lg:pb-16 border-t border-[var(--color-charcoal)]/15"
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-gallery-rails"
+        className="pointer-events-none absolute inset-0 architectural-grid opacity-45"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
         <div
           data-work-header
-          className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
+          className="mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-10"
         >
           <div>
-            <div className="mb-4 flex items-center gap-3">
+            <div className="mb-3.5 flex items-center gap-3">
               <CrosshairMarker variant="dark" size={14} />
               <span className="font-mono text-xs tracking-[0.12em] text-[var(--color-charcoal)]/75">
                 Selected Work
@@ -124,45 +128,49 @@ export function SelectedWorkSection() {
           <div
             role="tablist"
             aria-label="Filter projects by domain"
-            className="flex flex-wrap items-center gap-2 border border-[var(--color-charcoal)]/15 bg-[var(--color-ivory)]/80 p-1.5"
+            className="no-scrollbar flex items-center gap-5 sm:gap-7 overflow-x-auto border-b border-[var(--color-charcoal)]/15 w-full lg:w-auto"
           >
             {FILTERS.map((filter) => {
-              const active = workFilter === filter;
+              const active = workFilter === filter.value;
+
               return (
                 <button
-                  key={filter}
+                  key={filter.value}
                   type="button"
                   role="tab"
                   aria-selected={active}
                   onClick={() => {
-                    setWorkFilter(filter);
+                    setWorkFilter(filter.value);
                     setRailProgress(0);
                     railRef.current?.scrollTo({ left: 0, behavior: "smooth" });
                   }}
-                  className={`relative px-3.5 py-2 font-sans text-xs font-medium tracking-[0.04em] transition-colors cursor-pointer ${active
-                    ? "text-[var(--color-ivory)]"
-                    : "text-[var(--color-charcoal)]/70 hover:text-[var(--color-charcoal)]"
-                    }`}
+                  className={`relative pb-3 pt-1 inline-flex items-center whitespace-nowrap font-sans text-sm sm:text-[15px] transition-colors cursor-pointer ${
+                    active
+                      ? "font-semibold text-[var(--color-charcoal)]"
+                      : "font-medium text-[var(--color-charcoal)]/85 hover:text-[var(--color-charcoal)]"
+                  }`}
                 >
+                  <span>{filter.label}</span>
                   {active && (
                     <motion.span
-                      layoutId="activeWorkFilterBg"
+                      layoutId="activeWorkFilterBar"
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 bg-[var(--color-charcoal)]"
+                      className="absolute left-0 right-0 -bottom-[1px] h-[2.5px] bg-[var(--color-gold)]"
                     />
                   )}
-                  <span className="relative z-10">{filter}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mb-6 flex items-center justify-between border-b border-[var(--color-charcoal)]/12 pb-3 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
-          <span>
-            Showing {String(filteredProjects.length).padStart(2, "0")} / Illustrative portfolio concepts
+        <div className="mb-6 flex items-center justify-between text-xs tracking-[0.04em] text-[var(--color-charcoal)]/60">
+          <span className="font-mono">
+            Showing {String(filteredProjects.length).padStart(2, "0")} illustrative concepts
           </span>
-          <span className="hidden sm:inline">Click any plate for specification</span>
+          <span className="hidden sm:inline font-mono">
+            Select any card for details
+          </span>
         </div>
 
         <div
@@ -206,7 +214,7 @@ export function SelectedWorkSection() {
           onMouseLeave={() => {
             dragState.current.active = false;
           }}
-          className="no-scrollbar flex gap-6 lg:gap-8 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth select-none cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-gold)]"
+          className="no-scrollbar flex gap-4 sm:gap-6 lg:gap-8 overflow-x-auto pb-4 sm:pb-6 snap-x snap-mandatory scroll-smooth select-none cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-gold)]"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
@@ -224,7 +232,7 @@ export function SelectedWorkSection() {
                     delay: index * 0.04,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="group relative flex-shrink-0 w-[82vw] sm:w-[340px] lg:w-[390px] snap-start"
+                  className="group relative flex-shrink-0 w-[64vw] max-w-[248px] sm:max-w-none sm:w-[330px] lg:w-[375px] snap-start"
                 >
                   <Link
                     href={`/work/${project.id}`}
@@ -244,13 +252,13 @@ export function SelectedWorkSection() {
                       clipPath:
                         "polygon(0 0, 86% 0, 100% 11%, 100% 100%, 0 100%)",
                     }}
-                    className="card-3d relative aspect-[3/4] w-full overflow-hidden bg-[var(--color-ink)]"
+                    className="card-3d relative aspect-[4/4.1] sm:aspect-[3/4] w-full overflow-hidden bg-[var(--color-ink)]"
                   >
                     <Image
                       src={project.image}
                       alt={project.imageAlt}
                       fill
-                      sizes="(max-width: 640px) 82vw, 390px"
+                      sizes="(max-width: 640px) 64vw, 390px"
                       className={`object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${isCreative
                         ? "photo-treatment-creative"
                         : "photo-treatment-tech"
@@ -281,18 +289,20 @@ export function SelectedWorkSection() {
                       />
                     </svg>
 
-                    <div className="absolute inset-x-5 bottom-5 flex items-center justify-end border-t border-[var(--color-ivory)]/25 pt-3">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-[var(--color-gold)] translate-y-1 opacity-85 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
-                        Inspect
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                    <div className="absolute inset-x-4 bottom-3.5 sm:inset-x-5 sm:bottom-5 flex items-center justify-end">
+                      <span className="cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-ivory)]/95 px-3.5 py-2 sm:px-4 font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--color-charcoal)] shadow-[0_8px_22px_rgba(0,0,0,0.32)] transition-all duration-300 group-hover:bg-[var(--color-gold)] group-hover:-translate-y-0.5">
+                        <span>VIEW PROJECT</span>
+                        <span className="inline-flex h-4 w-4 items-center justify-center bg-[var(--color-charcoal)] text-[var(--color-ivory)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="h-3 w-3" />
+                        </span>
                       </span>
                     </div>
                   </div>
 
-                  <div className="mt-4 border-l-2 border-[var(--color-charcoal)]/20 pl-4 transition-colors duration-300 group-hover:border-[var(--color-gold)]">
+                  <div className="mt-3 sm:mt-4 border-l-2 border-[var(--color-charcoal)]/20 pl-3.5 sm:pl-4 transition-colors duration-300 group-hover:border-[var(--color-gold)]">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`font-mono text-xs font-medium tracking-[0.06em] ${isCreative
+                        className={`font-mono text-[11px] sm:text-xs font-medium tracking-[0.06em] ${isCreative
                           ? "text-[var(--color-charcoal)]/65"
                           : "text-[var(--color-technology)]"
                           }`}
@@ -301,11 +311,11 @@ export function SelectedWorkSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 font-display text-lg sm:text-xl font-semibold uppercase tracking-[-0.015em] leading-[1.15] text-[var(--color-charcoal)] group-hover:text-[var(--color-technology)] transition-colors">
+                    <h3 className="mt-1 sm:mt-1.5 font-display text-base sm:text-xl font-semibold uppercase tracking-[-0.015em] leading-[1.15] text-[var(--color-charcoal)] group-hover:text-[var(--color-technology)] transition-colors">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink)]/75 line-clamp-2">
+                    <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed text-[var(--color-ink)]/75 line-clamp-2">
                       {project.description}
                     </p>
                   </div>
@@ -316,16 +326,32 @@ export function SelectedWorkSection() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-6">
+        <div className="mt-5 flex items-center justify-between gap-4 sm:gap-6">
           <div className="relative h-[2px] flex-1 bg-[var(--color-charcoal)]/15 overflow-hidden">
             <div
               className="absolute inset-y-0 left-0 bg-[var(--color-gold)] transition-all duration-150"
               style={{ width: `${Math.max(18, railProgress * 100)}%` }}
             />
           </div>
-          <span className="font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/60">
-            Drag or scroll
-          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollRail("prev")}
+              aria-label="Scroll previous projects"
+              className="inline-flex h-8 w-8 items-center justify-center border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollRail("next")}
+              aria-label="Scroll next projects"
+              className="inline-flex h-8 w-8 items-center justify-center border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
