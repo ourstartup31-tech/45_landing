@@ -9,7 +9,7 @@ import { Footer } from "./Footer";
 import { InteractiveModals } from "./InteractiveModals";
 import { CrosshairMarker } from "./TechnicalOverlay";
 
-const DOCTRINE_PILLARS = [
+const STUDIO_PILLARS = [
   {
     number: "01",
     title: "THE 45° PRINCIPLE",
@@ -84,20 +84,16 @@ function AboutDetailContent() {
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-ivory)]/12 pb-5">
               <Link
                 href="/#about"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                aria-label="Back to About 45°"
+                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to About 45°</span>
+                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
 
-              <CrosshairMarker variant="gold" label="45° Studio Dossier" />
+              <CrosshairMarker variant="gold" label="About 45°" />
             </div>
 
             <div className="max-w-3xl">
-              <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold-bright)] font-medium mb-4">
-                The 45° Doctrine
-              </p>
-
               <h1 className="font-display text-2xl sm:text-[2.45rem] font-bold uppercase tracking-[-0.025em] leading-[0.98] text-[var(--color-ivory)]">
                 CREATIVE THINKING<span className="text-[var(--color-gold)]">.</span>
                 <br />
@@ -139,7 +135,7 @@ function AboutDetailContent() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {DOCTRINE_PILLARS.map((pillar) => (
+                {STUDIO_PILLARS.map((pillar) => (
                   <article
                     key={pillar.number}
                     className="border border-[var(--color-ivory)]/12 bg-[#161920]/75 backdrop-blur-sm p-6 sm:p-7 transition-colors hover:border-[var(--color-gold)]/45"

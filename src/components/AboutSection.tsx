@@ -6,7 +6,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
-import { CrosshairMarker } from "./TechnicalOverlay";
+import { BrushHighlightStroke, CrosshairMarker } from "./TechnicalOverlay";
 import { useSite } from "./AnimationProvider";
 
 export function AboutSection() {
@@ -186,8 +186,11 @@ export function AboutSection() {
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
               </Link>
 
-              <span className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--color-charcoal)]/85 border-b border-[var(--color-charcoal)]/30 pb-1">
-                Precision · Clarity · Craft
+              <span className="relative inline-block px-3 py-1">
+                <BrushHighlightStroke className="absolute -inset-x-2 -inset-y-1 z-0 h-[calc(100%+8px)] w-[calc(100%+16px)]" />
+                <span className="relative z-10 font-mono text-xs font-medium tracking-[0.06em] text-[var(--color-charcoal)]">
+                  Precision · Clarity · Craft
+                </span>
               </span>
             </div>
           </div>
@@ -219,16 +222,15 @@ export function AboutSection() {
             >
               <div data-about-parallax className="absolute -inset-6 overflow-hidden">
                 <Image
-                  src="/images/about-architecture.jpg"
-                  alt="Monumental architectural concrete facade with geometric diagonal shadows"
+                  src="/images/about-studio.jpg"
+                  alt="Creative director and software technologist collaborating in a sunlit loft studio alongside a cinema camera rig, color-grading display, and system architecture laptop"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover photo-treatment-creative"
+                  className="object-cover object-[56%_center]"
                 />
               </div>
 
-              <div className="absolute inset-0 bg-[var(--color-taupe)]/20 mix-blend-color" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-charcoal)]/55 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-charcoal)]/60 via-transparent to-transparent" />
 
               <div className="absolute bottom-8 right-8 z-20 border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/65 backdrop-blur-sm px-4 py-2.5">
                 <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">

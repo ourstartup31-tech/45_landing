@@ -43,10 +43,10 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-ivory)]/12 pb-5">
               <Link
                 href="/#work"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/75 hover:text-[var(--color-gold)] transition-colors"
+                aria-label="Back to Selected Work"
+                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to Selected Work</span>
+                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
 
               <div className="flex items-center gap-4 font-mono text-xs tracking-[0.06em]">

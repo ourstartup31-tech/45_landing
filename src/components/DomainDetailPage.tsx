@@ -4,10 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import {
-  DOMAINS,
-  type DomainItem,
-} from "@/data/siteData";
+import { type DomainItem } from "@/data/siteData";
 import { AnimationProvider, useSite } from "./AnimationProvider";
 import { Footer } from "./Footer";
 import { InteractiveModals } from "./InteractiveModals";
@@ -16,7 +13,6 @@ import { CrosshairMarker } from "./TechnicalOverlay";
 function DomainDetailContent({ domain }: { domain: DomainItem }) {
   const { openContactDrawer } = useSite();
   const isCreative = domain.id === "creative";
-  const otherDomain = DOMAINS.find((d) => d.id !== domain.id) ?? DOMAINS[0];
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[var(--color-ivory)]">
@@ -76,10 +72,10 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/#domains"
-                className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] text-[var(--color-charcoal)]/75 hover:text-[var(--color-gold)] transition-colors"
+                aria-label="Back to All Domains"
+                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Back to All Domains</span>
+                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
 
               <CrosshairMarker
@@ -112,7 +108,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   </p>
                 </blockquote>
 
-                <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3.5 sm:gap-4">
+                <div className="mt-9">
                   <button
                     type="button"
                     onClick={() => openContactDrawer(domain.label)}
@@ -121,14 +117,6 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                     <span>Discuss {isCreative ? "Creative Media" : "Technology"}</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
                   </button>
-
-                  <Link
-                    href={`/domains/${otherDomain.slug}`}
-                    className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--color-paper)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors"
-                  >
-                    <span>Switch to {otherDomain.index}</span>
-                    <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />
-                  </Link>
                 </div>
               </div>
 

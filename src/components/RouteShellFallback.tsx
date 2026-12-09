@@ -27,14 +27,14 @@ export function RouteShellFallback({
         <div className="mb-10 flex items-center justify-between">
           <Link
             href={backHref}
-            className={`inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em] ${
+            aria-label={backLabel}
+            className={`inline-flex h-9 w-9 items-center justify-center border ${
               isDark
-                ? "text-[var(--color-ivory)]/75"
-                : "text-[var(--color-charcoal)]/75"
+                ? "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80"
+                : "border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/80"
             }`}
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{backLabel}</span>
+            <ArrowLeft className="h-4 w-4" />
           </Link>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

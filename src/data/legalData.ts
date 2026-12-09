@@ -9,7 +9,6 @@ export interface LegalDocument {
   titleLineOne: string;
   titleLineTwo: string;
   subtitle: string;
-  effectiveDate: string;
   sections: LegalSection[];
 }
 
@@ -19,7 +18,6 @@ export const PRIVACY_POLICY: LegalDocument = {
   titleLineTwo: "POLICY",
   subtitle:
     "How 45° collects, uses, stores, and protects information shared across our studio website and project inquiry channels.",
-  effectiveDate: "Effective December 2026",
   sections: [
     {
       number: "01",
@@ -76,7 +74,6 @@ export const TERMS_AND_CONDITIONS: LegalDocument = {
   titleLineTwo: "CONDITIONS",
   subtitle:
     "The terms governing access to the 45° portfolio website and general studio engagement principles for creative media and software services.",
-  effectiveDate: "Effective December 2026",
   sections: [
     {
       number: "01",
