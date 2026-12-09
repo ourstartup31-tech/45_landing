@@ -4,6 +4,7 @@ import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
+import { ContentProtection } from "@/components/ContentProtection";
 import { IntroSplash } from "@/components/IntroSplash";
 import "./globals.css";
 
@@ -20,7 +21,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-[var(--color-ivory)] text-[var(--color-charcoal)] font-sans selection:bg-[var(--color-gold)] selection:text-[var(--color-charcoal)]">
+      <body className="min-h-full bg-[var(--color-ivory)] text-[var(--color-charcoal)] font-sans select-none">
+        <ContentProtection />
         <IntroSplash />
         {children}
       </body>

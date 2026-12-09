@@ -53,7 +53,7 @@ export const DOMAINS: DomainItem[] = [
     slug: "creative-media",
     index: "01",
     label: "CREATIVE MEDIA",
-    headline: "Shape how the world sees you.",
+    headline: "Shape how the world sees you",
     description:
       "We create visual experiences through storytelling, editing, production and creative execution.",
     cta: "Explore Creative Media",
@@ -115,7 +115,7 @@ export const DOMAINS: DomainItem[] = [
     slug: "technology-solutions",
     index: "02",
     label: "TECHNOLOGY SOLUTIONS",
-    headline: "Build what moves business.",
+    headline: "Build what moves business",
     description:
       "We design and develop websites, applications and custom software solutions around real business requirements.",
     cta: "Explore Technology Solutions",

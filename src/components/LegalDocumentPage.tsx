@@ -61,7 +61,6 @@ function LegalDocumentContent({ document }: LegalDocumentPageProps) {
               {document.titleLineOne}
               <br />
               {document.titleLineTwo}
-              <span className="text-[var(--color-gold)]">.</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--color-ivory)]/78">

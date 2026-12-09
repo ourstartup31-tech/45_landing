@@ -357,7 +357,7 @@ export function HeroSection() {
                 </span>
                 <span className="block overflow-hidden pb-1">
                   <span data-hero-line className="block">
-                    TRAJECTORY<span className="text-[var(--color-gold)]">.</span>
+                    TRAJECTORY
                   </span>
                 </span>
               </h1>

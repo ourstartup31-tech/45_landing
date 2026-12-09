@@ -38,7 +38,7 @@ export function FaqSection() {
             <h2 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
               COMMON
               <br />
-              QUESTIONS<span className="text-[var(--color-gold)]">.</span>
+              QUESTIONS
             </h2>
 
             <p className="mt-6 max-w-sm text-sm sm:text-base leading-relaxed text-[var(--color-ink)]/82">

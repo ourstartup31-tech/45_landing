@@ -237,9 +237,9 @@ export function ApproachSection() {
           <h2 className="font-display font-bold uppercase text-[var(--color-ivory)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
             ONE
             <br />
-            TRAJECTORY<span className="text-[var(--color-gold)]">.</span>
+            TRAJECTORY
             <br />
-            FOUR STAGES<span className="text-[var(--color-gold)]">.</span>
+            FOUR STAGES
           </h2>
         </div>
 

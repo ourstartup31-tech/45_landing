@@ -218,7 +218,7 @@ export function IntersectionSection() {
             <h2 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
               WHERE STORY
               <br />
-              MEETS SYSTEM<span className="text-[var(--color-gold)]">.</span>
+              MEETS SYSTEM
             </h2>
           </div>
 

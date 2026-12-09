@@ -136,7 +136,7 @@ export function AboutSection() {
                 <br />
                 TECHNOLOGY
                 <br />
-                COMPANY<span className="text-[var(--color-gold)]">.</span>
+                COMPANY
               </h2>
 
               <p className="mt-6 max-w-md text-[15px] sm:text-base leading-relaxed text-[var(--color-ink)]/85">

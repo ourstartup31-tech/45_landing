@@ -238,7 +238,6 @@ export function InteractiveModals() {
                     </span>
                     <h3 className="mt-2 font-display text-2xl sm:text-4xl font-bold uppercase tracking-[-0.025em] leading-[0.98]">
                       {currentStage.title}
-                      <span className="text-[var(--color-gold)]">.</span>
                     </h3>
                     <p className="mt-4 text-lg sm:text-xl font-medium text-[var(--color-ivory)]">
                       {currentStage.summary}
@@ -535,7 +534,6 @@ export function InteractiveModals() {
 
                     <h3 className="mt-6 font-display text-xl sm:text-2xl font-bold uppercase tracking-[-0.02em] leading-[1.06]">
                       TELL US WHAT YOU&apos;RE BUILDING
-                      <span className="text-[var(--color-gold)]">.</span>
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--color-ivory)]/75">
                       Share a quick overview of your idea. We review every angle and respond with a clear next step.
@@ -608,7 +606,7 @@ export function InteractiveModals() {
                         <Check className="h-5 w-5" />
                       </div>
                       <h4 className="mt-5 font-display text-xl font-bold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
-                        INQUIRY READY<span className="text-[var(--color-gold)]">.</span>
+                        INQUIRY READY
                       </h4>
                       <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink)]/80">
                         Thank you, <span className="font-medium text-[var(--color-charcoal)]">{name}</span>. Your summary for{" "}

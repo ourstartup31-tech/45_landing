@@ -121,7 +121,7 @@ export function SelectedWorkSection() {
             </div>
 
             <h2 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
-              IDEAS IN ACTION<span className="text-[var(--color-gold)]">.</span>
+              IDEAS IN ACTION
             </h2>
           </div>
 

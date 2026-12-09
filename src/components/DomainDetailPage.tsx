@@ -185,7 +185,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   </span>
                 </div>
                 <h2 className="font-display font-bold uppercase text-[var(--color-charcoal)] tracking-[-0.025em] leading-[0.98] text-[clamp(1.65rem,2.7vw,2.45rem)]">
-                  WHAT WE DELIVER<span className="text-[var(--color-gold)]">.</span>
+                  WHAT WE DELIVER
                 </h2>
               </div>
 

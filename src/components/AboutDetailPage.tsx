@@ -95,9 +95,9 @@ function AboutDetailContent() {
 
             <div className="max-w-3xl">
               <h1 className="font-display text-2xl sm:text-[2.45rem] font-bold uppercase tracking-[-0.025em] leading-[0.98] text-[var(--color-ivory)]">
-                CREATIVE THINKING<span className="text-[var(--color-gold)]">.</span>
+                CREATIVE THINKING
                 <br />
-                ENGINEERED PRECISION<span className="text-[var(--color-gold)]">.</span>
+                ENGINEERED PRECISION
               </h1>
 
               <p className="mt-6 text-base sm:text-lg leading-relaxed text-[var(--color-ivory)]/82">
