@@ -121,7 +121,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
               </div>
 
               <div className="lg:col-span-6 relative">
-                <div className="split-diagonal-right relative aspect-[4/3] lg:aspect-[5/4] w-full overflow-hidden bg-[var(--color-ink)] shadow-2xl">
+                <div className="split-diagonal-right relative aspect-[4/3] lg:aspect-[5/4] w-full rounded-2xl overflow-hidden bg-[var(--color-ink)] shadow-2xl">
                   <Image
                     src={domain.image}
                     alt={domain.imageAlt}
@@ -198,7 +198,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
               {domain.serviceDetails.map((service, idx) => (
                 <div
                   key={service.title}
-                  className="group relative border border-[var(--color-charcoal)]/14 bg-[var(--color-ivory)]/72 backdrop-blur-sm py-6 sm:py-7 px-5 sm:px-7 transition-all duration-300 hover:bg-[var(--color-ivory)] hover:border-[var(--color-charcoal)]/28"
+                  className="group relative rounded-xl overflow-hidden border border-[var(--color-charcoal)]/14 bg-[var(--color-ivory)]/72 backdrop-blur-sm py-6 sm:py-7 px-5 sm:px-7 transition-all duration-300 hover:bg-[var(--color-ivory)] hover:border-[var(--color-charcoal)]/28"
                 >
                   <span
                     className={`pointer-events-none absolute left-0 top-0 bottom-0 w-[3px] scale-y-0 origin-top transition-transform duration-300 group-hover:scale-y-100 ${

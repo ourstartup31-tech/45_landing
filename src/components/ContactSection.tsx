@@ -135,7 +135,7 @@ export function ContactSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="mx-auto max-w-lg lg:ml-auto border border-[var(--color-ivory)]/14 bg-[#181B22]/85 backdrop-blur-md p-7 sm:p-9 shadow-[0_24px_64px_rgba(0,0,0,0.45)] divide-y divide-[var(--color-ivory)]/12">
+            <div className="mx-auto max-w-lg lg:ml-auto rounded-2xl border border-[var(--color-ivory)]/14 bg-[#181B22]/85 backdrop-blur-md p-7 sm:p-9 shadow-[0_24px_64px_rgba(0,0,0,0.45)] divide-y divide-[var(--color-ivory)]/12">
               <div className="pb-6">
                 <span className="block font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/55">
                   Direct Inquiries

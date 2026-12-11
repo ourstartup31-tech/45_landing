@@ -252,7 +252,7 @@ export function SelectedWorkSection() {
                       clipPath:
                         "polygon(0 0, 86% 0, 100% 11%, 100% 100%, 0 100%)",
                     }}
-                    className="card-3d relative aspect-[4/4.1] sm:aspect-[3/4] w-full overflow-hidden bg-[var(--color-ink)]"
+                    className="card-3d relative aspect-[4/4.1] sm:aspect-[3/4] w-full rounded-xl overflow-hidden bg-[var(--color-ink)]"
                   >
                     <Image
                       src={project.image}

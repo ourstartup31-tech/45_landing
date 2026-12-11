@@ -138,7 +138,7 @@ export function InteractiveModals() {
               }}
               transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl border border-[var(--color-ivory)]/20 bg-[var(--color-ink)] text-[var(--color-ivory)] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
+              className="relative w-full max-w-4xl rounded-2xl border border-[var(--color-ivory)]/20 bg-[var(--color-ink)] text-[var(--color-ivory)] overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.55)]"
             >
               <motion.div
                 initial={{ scaleX: 0 }}
@@ -317,7 +317,7 @@ export function InteractiveModals() {
               }}
               transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(23,24,27,0.45)] overflow-hidden"
+              className="relative w-full max-w-4xl rounded-2xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(23,24,27,0.45)] overflow-hidden"
             >
               <motion.div
                 initial={{ scaleX: 0 }}
@@ -479,7 +479,7 @@ export function InteractiveModals() {
               }}
               transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(0,0,0,0.48)] overflow-hidden"
+              className="relative w-full max-w-4xl rounded-2xl bg-[var(--color-ivory)] paper-grain text-[var(--color-charcoal)] border border-[var(--color-charcoal)]/22 shadow-[0_32px_90px_rgba(0,0,0,0.48)] overflow-hidden"
             >
               <motion.div
                 initial={{ scaleX: 0 }}
@@ -600,9 +600,9 @@ export function InteractiveModals() {
                       initial={{ opacity: 0, y: 14 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-                      className="my-4 border border-[var(--color-charcoal)]/15 bg-white/70 p-6 sm:p-8"
+                      className="my-4 rounded-xl border border-[var(--color-charcoal)]/15 bg-white/70 p-6 sm:p-8"
                     >
-                      <div className="flex h-10 w-10 items-center justify-center bg-[var(--color-gold)] text-[var(--color-charcoal)]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--color-gold)] text-[var(--color-charcoal)]">
                         <Check className="h-5 w-5" />
                       </div>
                       <h4 className="mt-5 font-display text-xl font-bold uppercase tracking-[-0.015em] text-[var(--color-charcoal)]">
@@ -696,7 +696,7 @@ export function InteractiveModals() {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Your full name"
-                            className="w-full border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-2.5 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all"
+                            className="w-full rounded-lg border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-2.5 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all"
                           />
                         </div>
 
@@ -714,7 +714,7 @@ export function InteractiveModals() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="you@company.com"
-                            className="w-full border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-2.5 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all"
+                            className="w-full rounded-lg border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-2.5 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all"
                           />
                         </div>
                       </div>
@@ -732,7 +732,7 @@ export function InteractiveModals() {
                           value={brief}
                           onChange={(e) => setBrief(e.target.value)}
                           placeholder="Tell us about your film, website, app, timeline, or goals..."
-                          className="w-full border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-3 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all resize-none"
+                          className="w-full rounded-lg border border-[var(--color-charcoal)]/18 bg-white/80 px-4 py-3 text-sm text-[var(--color-charcoal)] placeholder:text-[var(--color-charcoal)]/40 focus:border-[var(--color-gold)] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--color-gold)]/20 transition-all resize-none"
                         />
                       </div>
 

@@ -85,7 +85,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                   </p>
                 </blockquote>
 
-                <div className="mt-8 border border-[var(--color-ivory)]/12 bg-white/[0.03] backdrop-blur-sm p-5 sm:p-6">
+                <div className="mt-8 rounded-xl border border-[var(--color-ivory)]/12 bg-white/[0.03] backdrop-blur-sm p-5 sm:p-6">
                   <p className="font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/55 mb-3.5">
                     Scope &amp; Deliverables
                   </p>
@@ -131,7 +131,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                       clipPath:
                         "polygon(0 0, 88% 0, 100% 12%, 100% 100%, 0 100%)",
                     }}
-                    className="relative aspect-[4/3] lg:aspect-[5/4] w-full overflow-hidden border border-[var(--color-ivory)]/15 bg-[#121418] shadow-[0_32px_80px_rgba(0,0,0,0.55)]"
+                    className="relative aspect-[4/3] lg:aspect-[5/4] w-full rounded-2xl overflow-hidden border border-[var(--color-ivory)]/15 bg-[#121418] shadow-[0_32px_80px_rgba(0,0,0,0.55)]"
                   >
                     <Image
                       src={project.image}

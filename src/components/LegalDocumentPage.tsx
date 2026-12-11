@@ -67,7 +67,7 @@ function LegalDocumentContent({ document }: LegalDocumentPageProps) {
               {document.subtitle}
             </p>
 
-            <div className="mt-10 border border-[var(--color-ivory)]/12 bg-[#161920]/75 backdrop-blur-sm px-6 sm:px-9 divide-y divide-[var(--color-ivory)]/12">
+            <div className="mt-10 rounded-2xl border border-[var(--color-ivory)]/12 bg-[#161920]/75 backdrop-blur-sm px-6 sm:px-9 divide-y divide-[var(--color-ivory)]/12">
               {document.sections.map((section) => (
                 <article
                   key={section.number}

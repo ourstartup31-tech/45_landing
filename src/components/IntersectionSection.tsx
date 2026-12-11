@@ -47,7 +47,7 @@ function IntersectionTrackLayers({
       </p>
 
       <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="border border-[var(--color-ivory)]/12 bg-white/[0.03] p-4 sm:p-5">
+        <div className="rounded-xl border border-[var(--color-ivory)]/12 bg-white/[0.03] p-4 sm:p-5">
           <p className="font-mono text-xs font-medium tracking-[0.06em] text-[var(--color-creative)] mb-3 flex items-center gap-2">
             <span className="h-1.5 w-1.5 rotate-45 bg-[var(--color-creative)]" />
             <span>Creative Media</span>
@@ -62,7 +62,7 @@ function IntersectionTrackLayers({
           </ul>
         </div>
 
-        <div className="border border-[var(--color-ivory)]/12 bg-white/[0.03] p-4 sm:p-5">
+        <div className="rounded-xl border border-[var(--color-ivory)]/12 bg-white/[0.03] p-4 sm:p-5">
           <p className="font-mono text-xs font-medium tracking-[0.06em] text-[#8FA3BF] mb-3 flex items-center gap-2">
             <span className="h-1.5 w-1.5 rotate-45 bg-[var(--color-technology-light)]" />
             <span>Technology Solutions</span>
@@ -229,7 +229,7 @@ export function IntersectionSection() {
 
         <div
           data-intersection-reveal
-          className="border border-[var(--color-charcoal)]/15 bg-white/50 shadow-[0_24px_64px_rgba(23,24,27,0.08)] overflow-hidden"
+          className="rounded-2xl border border-[var(--color-charcoal)]/15 bg-white/50 shadow-[0_24px_64px_rgba(23,24,27,0.08)] overflow-hidden"
         >
           <div className="lg:hidden divide-y divide-[var(--color-charcoal)]/14">
             {INTERSECTION_TRACKS.map((track, idx) => {

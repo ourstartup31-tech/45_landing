@@ -105,7 +105,7 @@ function AboutDetailContent() {
               </p>
             </div>
 
-            <div className="mt-9 border border-[var(--color-ivory)]/14 bg-[#161920]/80 backdrop-blur-sm px-5 sm:px-7 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="mt-9 rounded-xl border border-[var(--color-ivory)]/14 bg-[#161920]/80 backdrop-blur-sm px-5 sm:px-7 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <span className="font-mono text-xs tracking-[0.06em] text-[var(--color-ivory)]/55">
                 How every piece works
               </span>
@@ -138,7 +138,7 @@ function AboutDetailContent() {
                 {STUDIO_PILLARS.map((pillar) => (
                   <article
                     key={pillar.number}
-                    className="border border-[var(--color-ivory)]/12 bg-[#161920]/75 backdrop-blur-sm p-6 sm:p-7 transition-colors hover:border-[var(--color-gold)]/45"
+                    className="rounded-xl border border-[var(--color-ivory)]/12 bg-[#161920]/75 backdrop-blur-sm p-6 sm:p-7 transition-colors hover:border-[var(--color-gold)]/45"
                   >
                     <div className="flex items-center justify-between gap-3 mb-3">
                       <span className="font-mono text-xs font-medium tracking-[0.08em] text-[var(--color-gold-bright)]">
@@ -179,7 +179,7 @@ function AboutDetailContent() {
                   return (
                     <div
                       key={domain.id}
-                      className="border border-[var(--color-ivory)]/14 bg-[#161920]/75 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between"
+                      className="rounded-xl border border-[var(--color-ivory)]/14 bg-[#161920]/75 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between"
                     >
                       <div>
                         <div className="flex items-center justify-between border-b border-[var(--color-ivory)]/12 pb-4">

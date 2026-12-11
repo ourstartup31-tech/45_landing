@@ -328,7 +328,7 @@ export function ApproachSection() {
                       setActiveStageIndex(idx);
                     }
                   }}
-                  className={`card-3d group relative border bg-[var(--color-ivory)]/96 backdrop-blur-sm p-6 sm:p-7 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] overflow-hidden ${offsetClass} ${isCurrent
+                  className={`card-3d group relative rounded-xl border bg-[var(--color-ivory)]/96 backdrop-blur-sm p-6 sm:p-7 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] overflow-hidden ${offsetClass} ${isCurrent
                     ? "border-[var(--color-gold)] shadow-[0_20px_48px_rgba(23,24,27,0.28)]"
                     : isActive
                       ? "border-[var(--color-ivory)]/60"

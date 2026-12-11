@@ -232,7 +232,7 @@ export function AboutSection() {
 
               <div className="absolute inset-0 bg-gradient-to-tr from-[var(--color-charcoal)]/60 via-transparent to-transparent" />
 
-              <div className="absolute bottom-8 right-8 z-20 border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/65 backdrop-blur-sm px-4 py-2.5">
+              <div className="absolute bottom-8 right-8 z-20 rounded-lg border border-[var(--color-ivory)]/25 bg-[var(--color-charcoal)]/65 backdrop-blur-sm px-4 py-2.5">
                 <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
                   Studio Perspective
                 </p>

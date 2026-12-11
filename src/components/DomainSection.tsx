@@ -161,7 +161,7 @@ export function DomainSection() {
                 data-domain-panel={domain.id}
                 onMouseMove={(e) => handleTiltMove(e, !prefersReducedMotion, 2)}
                 onMouseLeave={handleTiltLeave}
-                className={`card-3d group relative block min-h-[400px] sm:min-h-[500px] lg:min-h-[620px] overflow-hidden cursor-pointer hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
+                className={`card-3d group relative block min-h-[400px] sm:min-h-[500px] lg:min-h-[620px] rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)] ${isCreative
                   ? "domain-clip-creative bg-[var(--color-creative)] lg:-mr-[3.5%] z-10"
                   : "domain-clip-technology bg-[var(--color-technology)] lg:-ml-[3.5%] z-10"
                   }`}
