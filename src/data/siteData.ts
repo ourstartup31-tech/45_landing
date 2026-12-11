@@ -301,54 +301,54 @@ export const INTERSECTION_TRACKS: IntersectionTrack[] = [
     index: "01",
     title: "LAUNCH FILM × DIGITAL FLAGSHIP",
     summary:
-      "Cinematic brand storytelling and custom web architecture conceived from a single storyboard—so the motion language on screen extends seamlessly into the browser.",
+      "Story-led brand films and custom websites planned from one shared idea—so the look and feel on screen carry right into your website.",
     creativeOutputs: [
       "Brand & Product Films",
-      "Color Grading & Sound Post",
+      "Color Grading & Sound Mixing",
       "Motion Graphics & VFX",
     ],
     techOutputs: [
       "Website Design & Development",
-      "Editorial Scroll Choreography",
-      "High-Performance Frontend",
+      "Smooth Scroll Experience",
+      "Fast Modern Frontend",
     ],
-    outcome: "Unified visual authority across every launch touchpoint.",
+    outcome: "A strong, consistent brand look across every screen.",
   },
   {
     id: "story-application",
     index: "02",
     title: "PRODUCT STORY × CUSTOM APPLICATION",
     summary:
-      "High-craft visual demonstration paired directly with interactive product experiences, tailored web applications, and custom client-facing tools.",
+      "Clear product videos paired directly with interactive websites, custom web apps, and tools built for your customers.",
     creativeOutputs: [
       "Cinematic Video Production",
       "Creative Visual Storytelling",
-      "Macro & Studio Captures",
+      "Product & Studio Shoots",
     ],
     techOutputs: [
       "Custom Web Applications",
-      "Interactive Product Systems",
-      "Bespoke UX Architecture",
+      "Interactive Product Views",
+      "User-Friendly Experience",
     ],
-    outcome: "Complex products made intuitive, tangible, and memorable.",
+    outcome: "Complex products made simple, clear, and easy to remember.",
   },
   {
     id: "campaign-software",
     index: "03",
     title: "CAMPAIGN ENGINE × BUSINESS SOFTWARE",
     summary:
-      "Modular short-form media pipelines engineered alongside business-specific software and internal digital tools built around real operational workflows.",
+      "Steady short-form video content built alongside custom software and everyday digital tools tailored to how your team works.",
     creativeOutputs: [
-      "Short-Form Content Systems",
+      "Short-Form Video Content",
       "Professional Video Editing",
-      "Multi-Format Post-Production",
+      "Multi-Format Finishing",
     ],
     techOutputs: [
       "Software Development",
       "Business-Specific Solutions",
-      "Custom Technology Architecture",
+      "Custom Technical Setup",
     ],
-    outcome: "Creative momentum supported by durable technical infrastructure.",
+    outcome: "Ongoing marketing momentum backed by reliable tools.",
   },
 ];
 
@@ -357,37 +357,37 @@ export const FAQ_ITEMS: FaqItem[] = [
     index: "01",
     question: "Can we work with 45° for only Creative Media or only Technology Solutions?",
     answer:
-      "Yes. While our dual-discipline projects combine both practices, many clients engage 45° specifically for cinematic video production, editing, and post-production—or solely for custom websites, web applications, and tailored software development.",
+      "Yes. While many projects combine both, clients often work with 45° just for video production, editing, and post-production—or only for websites, web apps, and custom software.",
   },
   {
     index: "02",
-    question: "What is the advantage of combining Creative Media and Technology under one roof?",
+    question: "What is the benefit of combining Creative Media and Technology under one roof?",
     answer:
-      "When film, motion graphics, and digital engineering are directed together, nothing gets lost in handoff between separate agencies. The pacing, visual framing, typography, and interactive behavior share one coherent trajectory.",
+      "When video, motion design, and software are made by one team, nothing gets lost between separate agencies. The look, timing, and feel stay connected from start to finish.",
   },
   {
     index: "03",
-    question: "How do you approach custom software and business-specific digital solutions?",
+    question: "How do you build custom software and business digital solutions?",
     answer:
-      "We never force off-the-shelf templates onto unique workflows. During Stage 01 (Study) and Stage 02 (Shape), we map your actual operational requirements, data flows, and user constraints before architecting custom web applications or software.",
+      "We do not force one-size-fits-all templates onto unique businesses. In Study and Shape, we learn how your team works and what your users need before building custom web apps or software.",
   },
   {
     index: "04",
-    question: "What does your Creative Media post-production and editing workflow include?",
+    question: "What does your video editing and post-production service include?",
     answer:
-      "From raw footage assembly and rhythmic editorial cutting to color grading, sound design, motion graphics, visual effects, and multi-aspect short-form deliverables, we handle end-to-end finishing as well as full production.",
+      "We handle everything from raw footage editing and pacing to color work, sound mixing, motion graphics, visual effects, and ready-to-post short videos—either on their own or as part of a full shoot.",
   },
   {
     index: "05",
-    question: "How are engagements structured across Study, Shape, Create, and Deliver?",
+    question: "How do projects move through Study, Shape, Create, and Deliver?",
     answer:
-      "Every project moves through four calibrated stages: studying the problem and requirements, shaping the creative and technical direction, executing production or code in tight sprints, and refining every detail before launch.",
+      "Every project follows four simple steps: studying your problem and goals, shaping a clear creative and tech plan, creating the media or software together, and testing everything closely before launch.",
   },
   {
     index: "06",
     question: "What should we prepare before starting a conversation?",
     answer:
-      "A brief note on what you are building, your core objective, and any timeline constraints is plenty. Even if the exact solution isn't defined yet, Stage 01 exists to help study the challenge and identify the right trajectory.",
+      "Just a quick note about what you want to make, your main goal, and your timeline is enough. Even if your plan is still rough, our first step is helping you find the right path.",
   },
 ];
 
@@ -397,9 +397,9 @@ export const APPROACH_STAGES: ApproachStage[] = [
     title: "STUDY",
     summary: "Understand the challenge.",
     detail:
-      "We examine business objectives, audience nuance, technical constraints and creative opportunity from every vantage point before making a mark.",
+      "We look at your business goals, your audience, technical limits, and creative ideas from every angle before we begin.",
     degree: "11.25°",
-    coordinate: "Axis 01 / Discovery",
+    coordinate: "Stage 01 / Discovery",
     image: "/images/approach-01-study.jpg",
     imageAlt:
       "Two strategists collaborating at an oak studio table with handwritten discovery notes, printed research sheets, camera lens, and laptop in natural window light",
@@ -409,9 +409,9 @@ export const APPROACH_STAGES: ApproachStage[] = [
     title: "SHAPE",
     summary: "Find the right direction.",
     detail:
-      "We establish the narrative spine, visual grammar and system architecture—filtering noise until a clear 45° trajectory emerges.",
+      "We plan the story, visual style, and software structure together—removing extra noise until one clear path stands out.",
     degree: "22.50°",
-    coordinate: "Axis 02 / Direction",
+    coordinate: "Stage 02 / Direction",
     image: "/images/approach-02-shape.jpg",
     imageAlt:
       "Warm oak studio desk and linen moodboard featuring printed storyboard frames, tactile fabric swatches, and a hand-drawn system architecture flow diagram",
@@ -419,11 +419,11 @@ export const APPROACH_STAGES: ApproachStage[] = [
   {
     number: "03",
     title: "CREATE",
-    summary: "Turn ideas into execution.",
+    summary: "Turn ideas into reality.",
     detail:
-      "Directors, editors, designers and engineers execute in tight alignment—crafting cinema-grade media and custom software as one unified build.",
+      "Our directors, editors, designers, and developers work side by side—making quality films and custom software together.",
     degree: "33.75°",
-    coordinate: "Axis 03 / Execution",
+    coordinate: "Stage 03 / Creation",
     image: "/images/approach-03-create.jpg",
     imageAlt:
       "Daylight brick studio behind-the-scenes production with crew calibrating a cinema camera beside creatives reviewing film edits on a laptop",
@@ -431,11 +431,11 @@ export const APPROACH_STAGES: ApproachStage[] = [
   {
     number: "04",
     title: "DELIVER",
-    summary: "Refine and realise the potential.",
+    summary: "Polish and launch with care.",
     detail:
-      "Every frame, interaction and deployment is calibrated for precision, performance and lasting commercial impact.",
+      "Every video frame, interaction, and launch step is checked carefully for quality, speed, and lasting business value.",
     degree: "45.00°",
-    coordinate: "Axis 04 / Launch",
+    coordinate: "Stage 04 / Launch",
     image: "/images/approach-04-deliver.jpg",
     imageAlt:
       "Sunlit studio workspace with a calibrated monitor presenting a launched brand website, laptop interface wireframes, and finished print lookbooks",

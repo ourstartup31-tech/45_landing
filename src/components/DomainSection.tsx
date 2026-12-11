@@ -171,29 +171,20 @@ export function DomainSection() {
                   className="absolute -inset-6 overflow-hidden"
                 >
                   <Image
-                    src={domain.image}
+                    src={
+                      isCreative
+                        ? "/images/domain-creative-light.jpg"
+                        : "/images/domain-tech-light.jpg"
+                    }
                     alt={domain.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 52vw"
-                    className={`object-cover object-[center_36%] transition-transform duration-700 ease-out group-hover:scale-105 ${isCreative
-                      ? "photo-treatment-creative"
-                      : "photo-treatment-tech"
-                      }`}
+                    className="object-cover object-[center_36%] brightness-[1.03] transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
 
                 <div
-                  className={`absolute inset-0 mix-blend-color transition-opacity duration-500 ${isCreative
-                    ? "bg-[var(--color-creative)]/45 group-hover:opacity-75"
-                    : "bg-[var(--color-technology)]/55 group-hover:opacity-75"
-                    }`}
-                />
-
-                <div
-                  className={`absolute inset-0 ${isCreative
-                    ? "bg-gradient-to-t from-[var(--color-charcoal)]/92 via-[var(--color-charcoal)]/45 to-[var(--color-charcoal)]/15"
-                    : "bg-gradient-to-t from-[var(--color-ink)]/94 via-[var(--color-ink)]/48 to-[var(--color-technology)]/20"
-                    }`}
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-[#121419]/50 via-[#121419]/18 to-transparent"
                 />
 
                 <svg
@@ -217,40 +208,44 @@ export function DomainSection() {
                     }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]/85">
+                    <span className="inline-flex items-center gap-2.5 rounded-full border border-[var(--color-ivory)]/20 bg-[#14161A]/65 backdrop-blur-md px-3.5 py-1.5 font-mono text-xs tracking-[0.08em] text-[var(--color-ivory)]">
                       <span
-                        className="h-2 w-2"
+                        className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: domain.accentColor }}
                       />
                       {domain.index} / {isCreative ? "Creative Media" : "Technology Solutions"}
                     </span>
 
-                    <CrosshairMarker variant="light" size={14} />
+                    <span className="inline-flex items-center justify-center rounded-full border border-[var(--color-ivory)]/20 bg-[#14161A]/55 backdrop-blur-md p-2">
+                      <CrosshairMarker variant="light" size={14} />
+                    </span>
                   </div>
 
-                  <div className="mt-auto pt-12 sm:pt-16 transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
-                    <div className="mb-3 flex items-center gap-2.5">
-                      <span className="h-[1px] w-4 bg-[var(--color-gold)] transition-all duration-500 group-hover:w-10" />
-                      <p className="font-mono text-xs tracking-[0.08em] text-[var(--color-gold)]">
-                        {isCreative
-                          ? "Films · Post-Production · Motion VFX"
-                          : "Web Systems · Custom Apps · Software"}
+                  <div className="mt-auto pt-32 sm:pt-44">
+                    <div className="rounded-xl border border-[var(--color-ivory)]/16 bg-[#121419]/82 backdrop-blur-md p-4 sm:p-5 shadow-[0_18px_44px_rgba(0,0,0,0.34)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+                      <div className="mb-2 flex items-center gap-2">
+                        <span className="h-[1px] w-3.5 bg-[var(--color-gold-bright)] transition-all duration-500 group-hover:w-8" />
+                        <p className="font-mono text-[11px] tracking-[0.07em] text-[var(--color-gold-bright)]">
+                          {isCreative
+                            ? "Films · Post-Production · Motion VFX"
+                            : "Web Systems · Custom Apps · Software"}
+                        </p>
+                      </div>
+
+                      <h3 className="font-display text-base sm:text-lg lg:text-xl font-bold uppercase leading-[1.12] tracking-[-0.015em] text-[var(--color-ivory)]">
+                        {domain.headline}
+                      </h3>
+
+                      <p className="mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-[var(--color-ivory)]/88">
+                        {domain.description}
                       </p>
-                    </div>
 
-                    <h3 className="font-display text-xl sm:text-[1.5rem] lg:text-[1.65rem] font-bold uppercase leading-[1.08] tracking-[-0.02em] text-[var(--color-ivory)]">
-                      {domain.headline}
-                    </h3>
-
-                    <p className="mt-3.5 max-w-md text-sm sm:text-[15px] leading-relaxed text-[var(--color-ivory)]/82 transition-all duration-500 group-hover:text-[var(--color-ivory)]">
-                      {domain.description}
-                    </p>
-
-                    <div className="mt-6 sm:mt-7 inline-flex items-center gap-3 rounded-lg bg-[var(--color-gold)] px-5 sm:px-8 py-3 sm:py-3.5 font-sans text-xs sm:text-[13px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
-                      <span>{domain.cta}</span>
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[var(--color-charcoal)] text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </span>
+                      <div className="mt-4 inline-flex items-center gap-2.5 rounded-lg bg-[var(--color-gold)] px-4 sm:px-5 py-2 sm:py-2.5 font-sans text-[11px] font-semibold tracking-[0.11em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 group-hover:bg-[var(--color-ivory)]">
+                        <span>{domain.cta}</span>
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-charcoal)] text-[var(--color-gold)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="h-3 w-3" />
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
