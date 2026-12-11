@@ -3,13 +3,14 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import {
   DOMAINS,
   PROJECTS,
   type ProjectItem,
 } from "@/data/siteData";
 import { AnimationProvider, useSite } from "./AnimationProvider";
+import { BackButton } from "./BackButton";
 import { Footer } from "./Footer";
 import { InteractiveModals } from "./InteractiveModals";
 
@@ -41,13 +42,11 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
         >
           <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-ivory)]/12 pb-5">
-              <Link
-                href="/#work"
-                aria-label="Back to Selected Work"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
-              >
-                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-              </Link>
+              <BackButton
+                fallbackHref="/#work"
+                ariaLabel="Back to Selected Work"
+                tone="dark"
+              />
 
               <div className="flex items-center gap-4 font-mono text-xs tracking-[0.06em]">
                 <span className="inline-flex items-center gap-2 text-[var(--color-ivory)]/80">

@@ -13,6 +13,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { DomainCategory, DomainItem } from "@/data/siteData";
 import { DOMAINS } from "@/data/siteData";
+import { syncRouteScrollOnMount } from "./ScrollReset";
 
 export type WorkFilter = "ALL" | DomainCategory;
 
@@ -70,10 +71,7 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   const [contactDefaultTopic, setContactDefaultTopic] = useState("Creative × Technology");
 
   useLayoutEffect(() => {
-    if (window.location.hash || window.location.pathname === "/") return;
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+    syncRouteScrollOnMount();
   }, []);
 
   useEffect(() => {

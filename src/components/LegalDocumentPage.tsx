@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { LegalDocument } from "@/data/legalData";
 import { AnimationProvider, useSite } from "./AnimationProvider";
+import { BackButton } from "./BackButton";
 import { Footer } from "./Footer";
 import { InteractiveModals } from "./InteractiveModals";
 import { CrosshairMarker } from "./TechnicalOverlay";
@@ -46,13 +46,11 @@ function LegalDocumentContent({ document }: LegalDocumentPageProps) {
 
           <div className="relative z-10 mx-auto max-w-4xl px-6 md:px-10">
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-ivory)]/12 pb-5">
-              <Link
-                href="/"
-                aria-label="Back to 45° Home"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
-              >
-                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-              </Link>
+              <BackButton
+                fallbackHref="/"
+                ariaLabel="Back to 45° Home"
+                tone="dark"
+              />
 
               <CrosshairMarker variant="gold" label={document.markerLabel} />
             </div>

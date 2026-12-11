@@ -2,10 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { type DomainItem } from "@/data/siteData";
 import { AnimationProvider, useSite } from "./AnimationProvider";
+import { BackButton } from "./BackButton";
 import { Footer } from "./Footer";
 import { InteractiveModals } from "./InteractiveModals";
 import { CrosshairMarker } from "./TechnicalOverlay";
@@ -70,13 +70,11 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
 
           <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-10 lg:px-14">
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/#domains"
-                aria-label="Back to All Domains"
-                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
-              >
-                <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-              </Link>
+              <BackButton
+                fallbackHref="/#domains"
+                ariaLabel="Back to All Domains"
+                tone="light"
+              />
 
               <CrosshairMarker
                 variant="dark"
