@@ -123,7 +123,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative lg:min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-20 pb-8 sm:pt-24 sm:pb-10 lg:py-0 flex items-center"
+      className="relative lg:min-h-screen overflow-hidden bg-[var(--color-ivory)] paper-grain pt-24 pb-8 sm:pt-24 sm:pb-10 lg:pt-16 lg:pb-6 flex items-center"
     >
       <div
         data-hero-grid
@@ -132,7 +132,7 @@ export function HeroSection() {
       />
 
       <div
-        className="pointer-events-none absolute inset-x-6 top-20 bottom-6 border border-[var(--color-charcoal)]/10 hidden lg:block z-20"
+        className="pointer-events-none absolute inset-x-6 top-24 bottom-6 border border-[var(--color-charcoal)]/10 hidden lg:block z-20"
         aria-hidden="true"
       >
         <div className="absolute -top-2.5 left-1/4 h-2 w-[1px] bg-[var(--color-charcoal)]/25" />

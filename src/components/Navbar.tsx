@@ -63,9 +63,9 @@ export function Navbar() {
     <>
       <header
         data-hero-nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${scrolled
-          ? "bg-[var(--color-ivory)]/92 backdrop-blur-md border-b border-[var(--color-charcoal)]/12 py-3.5"
-          : "bg-transparent py-5"
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#14161A] border-b border-[var(--color-ivory)]/12 ${scrolled
+          ? "py-3 shadow-[0_10px_30px_rgba(0,0,0,0.32)]"
+          : "py-3.5"
           }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-10 lg:px-14">
@@ -78,7 +78,7 @@ export function Navbar() {
             aria-label="45 degrees home"
             className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold)]"
           >
-            <BrandMark />
+            <BrandMark inverted />
           </a>
 
           <nav
@@ -102,8 +102,8 @@ export function Navbar() {
                     scrollToSection(item.id);
                   }}
                   className={`group relative py-1 font-sans text-[13px] tracking-[0.02em] transition-colors ${isActive
-                    ? "text-[var(--color-charcoal)] font-semibold"
-                    : "font-medium text-[var(--color-charcoal)]/75 hover:text-[var(--color-charcoal)]"
+                    ? "text-[var(--color-ivory)] font-semibold"
+                    : "font-medium text-[var(--color-ivory)]/72 hover:text-[var(--color-ivory)]"
                     }`}
                 >
                   {item.label}
@@ -120,7 +120,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => openContactDrawer("Creative × Technology")}
-              className="btn-trapezium cta-arrow-trigger hidden sm:inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-5 lg:px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] cursor-pointer"
+              className="btn-trapezium cta-arrow-trigger hidden sm:inline-flex items-center gap-2 bg-[var(--color-gold)] px-5 lg:px-7 py-2.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="cta-arrow-icon h-3.5 w-3.5" />
@@ -131,7 +131,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="inline-flex md:hidden items-center justify-center rounded-lg border border-[var(--color-charcoal)]/25 p-2 text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] cursor-pointer"
+              className="inline-flex md:hidden items-center justify-center rounded-lg border border-[var(--color-ivory)]/25 p-2 text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

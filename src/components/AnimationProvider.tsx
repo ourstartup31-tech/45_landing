@@ -4,6 +4,7 @@ import React, {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useState,
   useCallback,
   useSyncExternalStore,
@@ -67,6 +68,13 @@ export function AnimationProvider({ children }: { children: React.ReactNode }) {
   const [activeDomain, setActiveDomain] = useState<DomainItem | null>(null);
   const [contactDrawerOpen, setContactDrawerOpen] = useState(false);
   const [contactDefaultTopic, setContactDefaultTopic] = useState("Creative × Technology");
+
+  useLayoutEffect(() => {
+    if (window.location.hash || window.location.pathname === "/") return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);

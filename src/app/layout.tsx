@@ -6,6 +6,7 @@ import "@fontsource/manrope/700.css";
 import "@fontsource/manrope/800.css";
 import { ContentProtection } from "@/components/ContentProtection";
 import { IntroSplash } from "@/components/IntroSplash";
+import { ScrollReset } from "@/components/ScrollReset";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full bg-[var(--color-ivory)] text-[var(--color-charcoal)] font-sans select-none">
         <ContentProtection />
+        <ScrollReset />
         <IntroSplash />
         {children}
       </body>
