@@ -28,7 +28,7 @@ export function RouteShellFallback({
           <Link
             href={backHref}
             aria-label={backLabel}
-            className={`inline-flex h-9 w-9 items-center justify-center border ${
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border ${
               isDark
                 ? "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80"
                 : "border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/80"

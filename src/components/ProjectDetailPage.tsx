@@ -44,7 +44,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
               <Link
                 href="/#work"
                 aria-label="Back to Selected Work"
-                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
@@ -106,7 +106,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
                   <button
                     type="button"
                     onClick={() => openContactDrawer(project.category)}
-                    className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-gold)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
+                    className="cta-arrow-trigger inline-flex items-center gap-2.5 rounded-lg bg-[var(--color-gold)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
                   >
                     <span>Start Similar Brief</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -114,7 +114,7 @@ function ProjectDetailContent({ project }: { project: ProjectItem }) {
 
                   <Link
                     href={`/domains/${matchedDomain.slug}`}
-                    className="inline-flex items-center gap-2 border border-[var(--color-ivory)]/25 bg-white/[0.03] px-6 py-3.5 font-sans text-xs font-semibold tracking-[0.12em] uppercase text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-ivory)]/25 bg-white/[0.03] px-6 py-3.5 font-sans text-xs font-semibold tracking-[0.12em] uppercase text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
                   >
                     <span>
                       Explore {isCreative ? "Creative Media" : "Technology"}

@@ -121,7 +121,7 @@ export function ContactSection() {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Creative × Technology")}
-                className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
+                className="cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-lg bg-[var(--color-gold)] px-8 py-4 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] transition-colors duration-300 hover:bg-[var(--color-ivory)] cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -153,7 +153,7 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 border border-[var(--color-ivory)]/20 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--color-ivory)]/20 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>

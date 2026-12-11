@@ -131,7 +131,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="inline-flex md:hidden items-center justify-center border border-[var(--color-charcoal)]/25 p-2 text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] cursor-pointer"
+              className="inline-flex md:hidden items-center justify-center rounded-lg border border-[var(--color-charcoal)]/25 p-2 text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -163,7 +163,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="border border-[var(--color-ivory)]/25 p-2 text-[var(--color-ivory)] cursor-pointer"
+                className="rounded-lg border border-[var(--color-ivory)]/25 p-2 text-[var(--color-ivory)] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -201,7 +201,7 @@ export function Navbar() {
                   setMobileOpen(false);
                   openContactDrawer("Creative × Technology");
                 }}
-                className="btn-trapezium w-full flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[var(--color-gold)] px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.2em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-4 w-4" />

@@ -49,7 +49,7 @@ function LegalDocumentContent({ document }: LegalDocumentPageProps) {
               <Link
                 href="/"
                 aria-label="Back to 45° Home"
-                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
@@ -95,7 +95,7 @@ function LegalDocumentContent({ document }: LegalDocumentPageProps) {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Legal & Studio Inquiry")}
-                className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] text-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
+                className="cta-arrow-trigger inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-gold)] text-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[var(--color-ivory)] transition-colors cursor-pointer"
               >
                 <span>Contact Studio</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

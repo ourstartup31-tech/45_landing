@@ -85,7 +85,7 @@ function AboutDetailContent() {
               <Link
                 href="/#about"
                 aria-label="Back to About 45°"
-                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
@@ -223,7 +223,7 @@ function AboutDetailContent() {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Creative × Technology")}
-                className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] text-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[var(--color-ivory)] transition-colors cursor-pointer flex-shrink-0"
+                className="cta-arrow-trigger inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-gold)] text-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[var(--color-ivory)] transition-colors cursor-pointer flex-shrink-0"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

@@ -91,7 +91,7 @@ function IntersectionTrackLayers({
         <button
           type="button"
           onClick={onDiscuss}
-          className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[var(--color-gold)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer flex-shrink-0"
+          className="cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-gold)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-ivory)] transition-colors cursor-pointer flex-shrink-0"
         >
           <span>Discuss This Project</span>
           <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -262,7 +262,7 @@ export function IntersectionSection() {
                     </div>
 
                     <span
-                      className={`flex h-7 w-7 flex-shrink-0 items-center justify-center border transition-all duration-300 ${
+                      className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border transition-all duration-300 ${
                         isOpen
                           ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] rotate-45"
                           : "border-[var(--color-charcoal)]/25 text-[var(--color-charcoal)]"

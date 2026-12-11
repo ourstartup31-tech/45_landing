@@ -216,7 +216,7 @@ export function InteractiveModals() {
                     type="button"
                     onClick={handleCloseApproach}
                     aria-label="Close approach showcase"
-                    className="border border-[var(--color-ivory)]/25 bg-[var(--color-ink)]/55 backdrop-blur-sm p-1.5 text-[var(--color-ivory)]/85 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+                    className="rounded-lg border border-[var(--color-ivory)]/25 bg-[var(--color-ink)]/55 backdrop-blur-sm p-1.5 text-[var(--color-ivory)]/85 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -258,7 +258,7 @@ export function InteractiveModals() {
                           setReelChapter(i);
                           setAutoAdvance(false);
                         }}
-                        className={`px-3 py-1.5 font-mono text-xs tracking-[0.04em] border transition-colors cursor-pointer ${reelChapter === i
+                        className={`rounded-md px-3 py-1.5 font-mono text-xs tracking-[0.04em] border transition-colors cursor-pointer ${reelChapter === i
                           ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] font-medium"
                           : "border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-ivory)]/50"
                           }`}
@@ -338,7 +338,7 @@ export function InteractiveModals() {
                     type="button"
                     onClick={closeDomainDrawer}
                     aria-label="Close domain modal"
-                    className="border border-[var(--color-charcoal)]/25 p-2 hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
+                    className="rounded-lg border border-[var(--color-charcoal)]/25 p-2 hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -423,7 +423,7 @@ export function InteractiveModals() {
                       <button
                         type="button"
                         onClick={() => navigateToWorkWithFilter(activeDomain.label)}
-                        className="btn-trapezium cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 bg-[var(--color-paper)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
+                        className="cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-paper)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase text-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
                       >
                         <span>View Related Work</span>
                         <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -431,7 +431,7 @@ export function InteractiveModals() {
                       <button
                         type="button"
                         onClick={() => openContactDrawer(activeDomain.label)}
-                        className="btn-trapezium cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                        className="cta-arrow-trigger flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-charcoal)] text-[var(--color-ivory)] px-6 py-3.5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                       >
                         <span>Discuss Project</span>
                         <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -526,7 +526,7 @@ export function InteractiveModals() {
                         type="button"
                         onClick={handleCloseContact}
                         aria-label="Close inquiry modal"
-                        className="md:hidden border border-[var(--color-ivory)]/25 p-2 text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+                        className="md:hidden rounded-lg border border-[var(--color-ivory)]/25 p-2 text-[var(--color-ivory)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -572,7 +572,7 @@ export function InteractiveModals() {
                       type="button"
                       onClick={copyStudioEmail}
                       aria-label="Copy studio email"
-                      className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
+                      className="inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md border border-[var(--color-ivory)]/20 text-[var(--color-ivory)]/75 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors cursor-pointer"
                     >
                       {emailCopied ? (
                         <Check className="h-3.5 w-3.5 text-[var(--color-gold)]" />
@@ -589,7 +589,7 @@ export function InteractiveModals() {
                       type="button"
                       onClick={handleCloseContact}
                       aria-label="Close inquiry modal"
-                      className="border border-[var(--color-charcoal)]/20 p-2 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
+                      className="rounded-lg border border-[var(--color-charcoal)]/20 p-2 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:bg-[var(--color-charcoal)] hover:text-[var(--color-ivory)] transition-colors cursor-pointer"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -616,7 +616,7 @@ export function InteractiveModals() {
                       <div className="mt-6 flex flex-wrap items-center gap-3">
                         <a
                           href={buildMailtoHref()}
-                          className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-charcoal)] px-6 py-3 font-sans text-xs font-semibold tracking-[0.12em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors"
+                          className="cta-arrow-trigger inline-flex items-center gap-2 rounded-lg bg-[var(--color-charcoal)] px-6 py-3 font-sans text-xs font-semibold tracking-[0.12em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors"
                         >
                           <Mail className="h-3.5 w-3.5" />
                           <span>Open Email App</span>
@@ -626,7 +626,7 @@ export function InteractiveModals() {
                         <button
                           type="button"
                           onClick={copySubmittedBrief}
-                          className="inline-flex items-center gap-2 border border-[var(--color-charcoal)]/20 bg-white/80 px-4 py-3 font-sans text-xs font-medium text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-charcoal)]/20 bg-white/80 px-4 py-3 font-sans text-xs font-medium text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] transition-colors cursor-pointer"
                         >
                           {briefCopied ? (
                             <Check className="h-3.5 w-3.5 text-[#8A6D32]" />
@@ -669,7 +669,7 @@ export function InteractiveModals() {
                               key={topic}
                               type="button"
                               onClick={() => setSelectedTopic(topic)}
-                              className={`px-3.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
+                              className={`rounded-md px-3.5 py-2 text-xs font-medium border transition-all cursor-pointer ${
                                 effectiveTopic === topic
                                   ? "border-[var(--color-charcoal)] bg-[var(--color-charcoal)] text-[var(--color-ivory)]"
                                   : "border-[var(--color-charcoal)]/18 bg-white/65 text-[var(--color-charcoal)]/80 hover:border-[var(--color-charcoal)]/45 hover:bg-white"
@@ -749,7 +749,7 @@ export function InteractiveModals() {
 
                         <button
                           type="submit"
-                          className="btn-trapezium cta-arrow-trigger inline-flex items-center justify-center gap-2 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                          className="cta-arrow-trigger inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                         >
                           <span>SEND INQUIRY</span>
                           <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

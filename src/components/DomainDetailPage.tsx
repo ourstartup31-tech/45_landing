@@ -73,7 +73,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
               <Link
                 href="/#domains"
                 aria-label="Back to All Domains"
-                className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
+                className="group inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/80 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] transition-colors"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
               </Link>
@@ -112,7 +112,7 @@ function DomainDetailContent({ domain }: { domain: DomainItem }) {
                   <button
                     type="button"
                     onClick={() => openContactDrawer(domain.label)}
-                    className="btn-trapezium cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                    className="cta-arrow-trigger w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-lg bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
                   >
                     <span>Discuss {isCreative ? "Creative Media" : "Technology"}</span>
                     <ArrowUpRight className="cta-arrow-icon h-4 w-4" />

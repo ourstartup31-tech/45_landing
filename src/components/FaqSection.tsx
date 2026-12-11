@@ -52,7 +52,7 @@ export function FaqSection() {
               <button
                 type="button"
                 onClick={() => openContactDrawer("Creative × Technology")}
-                className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-2.5 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+                className="cta-arrow-trigger inline-flex items-center gap-2.5 rounded-lg bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
               >
                 <span>Ask Directly</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
@@ -89,7 +89,7 @@ export function FaqSection() {
                     </div>
 
                     <span
-                      className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center border transition-all duration-300 ${isOpen
+                      className={`mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-md border transition-all duration-300 ${isOpen
                         ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-charcoal)] rotate-45"
                         : "border-[var(--color-charcoal)]/25 text-[var(--color-charcoal)] group-hover:border-[var(--color-charcoal)]"
                         }`}

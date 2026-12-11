@@ -290,9 +290,9 @@ export function SelectedWorkSection() {
                     </svg>
 
                     <div className="absolute inset-x-4 bottom-3.5 sm:inset-x-5 sm:bottom-5 flex items-center justify-end">
-                      <span className="cta-arrow-trigger inline-flex items-center gap-2 bg-[var(--color-ivory)]/95 px-3.5 py-2 sm:px-4 font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--color-charcoal)] shadow-[0_8px_22px_rgba(0,0,0,0.32)] transition-all duration-300 group-hover:bg-[var(--color-gold)] group-hover:-translate-y-0.5">
+                      <span className="cta-arrow-trigger inline-flex items-center gap-2 rounded-lg bg-[var(--color-ivory)]/95 px-3.5 py-2 sm:px-4 font-sans text-[11px] font-semibold tracking-[0.12em] uppercase text-[var(--color-charcoal)] shadow-[0_8px_22px_rgba(0,0,0,0.32)] transition-all duration-300 group-hover:bg-[var(--color-gold)] group-hover:-translate-y-0.5">
                         <span>VIEW PROJECT</span>
-                        <span className="inline-flex h-4 w-4 items-center justify-center bg-[var(--color-charcoal)] text-[var(--color-ivory)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <span className="inline-flex h-4 w-4 items-center justify-center rounded-[4px] bg-[var(--color-charcoal)] text-[var(--color-ivory)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                           <ArrowUpRight className="h-3 w-3" />
                         </span>
                       </span>
@@ -339,7 +339,7 @@ export function SelectedWorkSection() {
               type="button"
               onClick={() => scrollRail("prev")}
               aria-label="Scroll previous projects"
-              className="inline-flex h-8 w-8 items-center justify-center border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
             </button>
@@ -347,7 +347,7 @@ export function SelectedWorkSection() {
               type="button"
               onClick={() => scrollRail("next")}
               aria-label="Scroll next projects"
-              className="inline-flex h-8 w-8 items-center justify-center border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-charcoal)]/20 text-[var(--color-charcoal)]/75 hover:border-[var(--color-charcoal)] hover:text-[var(--color-charcoal)] transition-colors cursor-pointer"
             >
               <ArrowRight className="h-3.5 w-3.5" />
             </button>

@@ -180,7 +180,7 @@ export function AboutSection() {
             <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--color-charcoal)]/12 pt-7">
               <Link
                 href="/about"
-                className="btn-trapezium cta-arrow-trigger inline-flex items-center gap-3 bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)]"
+                className="cta-arrow-trigger inline-flex items-center gap-3 rounded-lg bg-[var(--color-charcoal)] px-7 py-3.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase text-[var(--color-ivory)] transition-colors duration-300 hover:bg-[var(--color-gold)] hover:text-[var(--color-charcoal)]"
               >
                 <span>Know More</span>
                 <ArrowUpRight className="cta-arrow-icon h-4 w-4" />
